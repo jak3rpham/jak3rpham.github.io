@@ -7,3 +7,6 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 artifacts/
+
+# graphify: đồ thị code sinh lại bằng `graphify update .`, không commit
+graphify-out/

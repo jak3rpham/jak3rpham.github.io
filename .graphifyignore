@@ -1,0 +1,20 @@
+# graphify: bỏ qua thứ không phải mã nguồn (graphify tự đọc .gitignore)
+.claude/
+graphify-out/
+node_modules/
+.next/
+out/
+dist/
+build/
+package-lock.json
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp4
+*.woff2
+.superpowers/
+.worktrees/
+artifacts/
+assets-src/
+public/
