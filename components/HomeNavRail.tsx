@@ -14,7 +14,9 @@ const ITEMS = [
   { id: "terra", label: "terra" },
   { id: "systems", label: "Systems" },
   { id: "work", label: "Products" },
+  { id: "keypals", label: "Keypals" },
   { id: "nhaminh", label: "Nhà Mình" },
+  { id: "messtar", label: "Messtar" },
   { id: "vitalite", label: "Vitalité" },
   { id: "aru", label: "AI film" },
   { id: "bong", label: "Bóng Vespera" },
@@ -88,9 +90,8 @@ export function HomeNavRail() {
           >
             <span
               className={`whitespace-nowrap font-mono t-micro uppercase tracking-[0.1em] transition-all duration-300 ${
-                on
-                  ? "text-forest opacity-100"
-                  : "translate-x-1 text-sand opacity-0 group-hover:translate-x-0 group-hover:opacity-70"
+                on ? "text-forest" : "text-sand"
+              } translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100
               }`}
             >
               {it.label}

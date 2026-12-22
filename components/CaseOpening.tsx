@@ -18,8 +18,16 @@ export function CaseOpening({ project }: { project: keyof typeof cases }) {
 export function CaseChapters({ links }: { links: [string, string][] }) {
   return <nav className={s.chapters} aria-label="Case study chapters">{links.map(([href, label], i) => <a href={href} key={href}><small>0{i + 1}</small>{label} ↓</a>)}</nav>;
 }
-export function NextCase({ project }: { project: keyof typeof cases | "aru" | "bong" | "video" }) {
-  const item = project in cases ? cases[project as keyof typeof cases] : project === "aru" ? { next: "/bong-vespera", nextTitle: "Bóng Vespera", nextImage: "/images/vng-demo/stills/kf3-path-of-guardians.webp" } : { next: "/terra", nextTitle: "terra", nextImage: "/images/terra-outsourcing-preview.webp" };
+const after = {
+  aru: { next: "/bong-vespera", nextTitle: "Bóng Vespera", nextImage: "/images/vng-demo/stills/kf3-path-of-guardians.webp" },
+  bong: { next: "/keypals", nextTitle: "Keypals", nextImage: "/images/keypals/hero-poster.webp" },
+  keypals: { next: "/messtar", nextTitle: "Messtar", nextImage: "/images/messtar/preview.webp" },
+  messtar: { next: "/vitalite", nextTitle: "Vitalité", nextImage: "/images/vitalite/hero.webp" },
+  vitalite: { next: "/terra", nextTitle: "terra", nextImage: "/images/terra-outsourcing-preview.webp" },
+  video: { next: "/terra", nextTitle: "terra", nextImage: "/images/terra-outsourcing-preview.webp" },
+};
+export function NextCase({ project }: { project: keyof typeof cases | keyof typeof after }) {
+  const item = project in cases ? cases[project as keyof typeof cases] : after[project as keyof typeof after];
   return <a className={s.next} href={item.next}><div><span className={s.label}>Keep exploring</span><h2>{item.nextTitle} ↗</h2><p>A different project. Another side of the work.</p></div><img src={item.nextImage} alt={`${item.nextTitle} preview`} loading="lazy" /></a>;
 }
 

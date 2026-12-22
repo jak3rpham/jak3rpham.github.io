@@ -7,14 +7,14 @@ import { VideoLightbox } from "../VideoLightbox";
 import s from "./Stories.module.css";
 import { ProcessIllustration } from './ProcessIllustrations';
 
-export function Story({ children, next }: { children: ReactNode; next: "terra" | "nha" | "ielts" | "aru" | "bong" | "video" }) {
+export function Story({ children, next, initial = "dark" }: { children: ReactNode; next: "terra" | "nha" | "ielts" | "aru" | "bong" | "keypals" | "messtar" | "vitalite" | "video"; initial?: "dark" | "light" }) {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => entry.target.setAttribute("data-in-view", String(entry.isIntersecting))), { threshold: .08 });
     root.current?.querySelectorAll("section").forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
-  return <div ref={root} className={s.story} data-project={next}><FlowGround /><ThemeFlow initial="dark">{children}<section data-zone="dark" className={s.ending}><NextCase project={next} /><Footer /></section></ThemeFlow></div>;
+  return <div ref={root} className={s.story} data-project={next}><FlowGround /><ThemeFlow initial={initial}>{children}<section data-zone="dark" className={s.ending}><NextCase project={next} /><Footer /></section></ThemeFlow></div>;
 }
 export function Chapter({ id, light = false, children, className = "" }: { id: string; light?: boolean; children: ReactNode; className?: string }) {
   return <section id={id} data-zone={light ? "light" : "dark"} className={`${s.chapter} ${className}`}>{children}</section>;

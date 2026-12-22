@@ -22,7 +22,7 @@ try {
   await page.getByRole('button',{name:/Watch the reel/}).click(); await page.waitForTimeout(400);
   assert.equal(await page.locator('video source[src*="tatsuki-reel-2026"]').count(),2,'Reel player opens with AV1 and H.264 sources');
   assert.equal(await page.locator('#hero video').evaluate(v=>v.paused),true,'Hero reel pauses behind the open player');
-  await page.keyboard.press('Escape'); await page.waitForTimeout(500);
+  await page.keyboard.press('Escape'); await page.waitForFunction(()=>!document.querySelector('video source[src*="tatsuki-reel-2026"]'),null,{timeout:5000}).catch(()=>{});
   assert.equal(await page.locator('video source[src*="tatsuki-reel-2026"]').count(),0,'Reel player closes on Escape');
   await page.evaluate(()=>scrollTo(0,450)); await page.waitForTimeout(300);
   await page.setViewportSize({width,height:850}); await page.waitForTimeout(300);

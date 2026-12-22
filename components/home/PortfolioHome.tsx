@@ -44,8 +44,16 @@ export function PortfolioHome() {
   const preview = useShowcase(screens.length);
   const screen = preview.index;
   const setScreen = preview.select;
+  const keypalsFilm = useRef<HTMLVideoElement>(null);
   const [film, setFilm] = useState(false);
   const [reel, setReel] = useState(false);
+  useEffect(() => {
+    const video = keypalsFilm.current;
+    if (!video || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) video.pause(); else if (!video.ended) void video.play().catch(() => {}); }, { threshold: .4 });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const stop = onScrollFrame((y, vh) => {
@@ -78,7 +86,19 @@ export function PortfolioHome() {
     </section>
     <section id="work" data-zone="light" className={`${s.products} ${s.section}`}>
       <div className={s.sectionTop}><span className={s.eyebrow}>02 / Ideas you can use</span><span className={s.eyebrow}>Product thinking × AI direction</span></div><h2 data-reveal>Not concepts.<br /><em>Things you can open.</em></h2>
+      <article id="keypals" className={s.keypals} aria-labelledby="keypals-home-title">
+        <a className={s.keypalsScene} href="/keypals.html" aria-label="Explore the Keypals case study">
+          <video ref={keypalsFilm} muted playsInline preload="metadata" poster="/images/keypals/hero-poster.webp" src="/videos/keypals/hero.mp4" aria-hidden="true" tabIndex={-1} />
+        </a>
+        <div className={s.keypalsCopy}><h3 id="keypals-home-title">Keypals</h3><p>A 3D cat that lives on your desktop and plays a sound for every key you press.</p><Link href="/keypals.html">Explore Keypals</Link></div>
+        <a className={s.keypalsCoats} href="/keypals.html#press" aria-label="Try the cat coats">{["cam", "den", "sua", "tamthe"].map(c => <span key={c}><img src={`/images/keypals/coat-${c}.webp`} alt="" width="864" height="1072" loading="lazy" /></span>)}</a>
+      </article>
       <article id="nhaminh" className={s.nha} data-reveal><div className={s.nhaCopy}><span className={s.eyebrow}>Nhà Mình / Family care · 2026 · solo build, live app</span><h3>A little closer.<br />Even from afar.</h3><p>An AI-assisted care experience designed around Vietnamese parents and the children looking out for them.</p><div className={s.tabs} role="tablist" aria-label="Nhà Mình product previews" onFocusCapture={preview.stop} onKeyDown={e => { const delta = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!delta && e.key !== "Home" && e.key !== "End") return; e.preventDefault(); const next = e.key === "Home" ? 0 : e.key === "End" ? screens.length - 1 : (screen + delta + screens.length) % screens.length; setScreen(next); document.getElementById(`preview-tab-${next}`)?.focus(); }}>{screens.map((item, i) => <button key={item.label} id={`preview-tab-${i}`} role="tab" tabIndex={screen === i ? 0 : -1} aria-selected={screen === i} aria-controls="nha-preview" onClick={() => setScreen(i)}>{item.label}{screen===i&&<span className={s.tabProgress} style={{animation:"none",transform:`scaleX(${preview.progress})`}} aria-hidden="true"/>}</button>)}</div><button className={s.previewPause} onClick={preview.toggle} aria-pressed={preview.paused} disabled={preview.reduced}>{preview.reduced?"Auto-switch off":preview.paused?"Resume showcase ↗":"Pause showcase Ⅱ"}</button><p className={s.screenCaption}>{screens[screen].caption}</p><Link href="/nha-minh">Explore Nhà Mình</Link></div><div id="nha-preview" role="tabpanel" aria-labelledby={`preview-tab-${screen}`} className={s.nhaScreen}><div ref={preview.ref} className={s.cleanPreview}>{screens.map((item,i)=><img key={item.src} src={item.src} alt={`Nhà Mình · ${item.label} interface`} aria-hidden={screen!==i} style={{gridArea:"1 / 1",opacity:screen===i?1:0,transition:"opacity 240ms ease-out"}} loading="lazy" />)}</div><CareIllustration /></div></article>
+      <article id="messtar" className={s.messtar} aria-labelledby="messtar-home-title">
+        <img className={s.messtarRings} src="/images/messtar/armillary.webp" alt="" loading="lazy" />
+        <div className={s.messtarCopy}><h3 id="messtar-home-title">Messtar</h3><p>Six astrology traditions in one app. The code computes the chart, the AI writes the reading, and a checker rejects anything the facts do not support.</p><Link href="/messtar.html">Explore Messtar</Link></div>
+        <a className={s.messtarScreens} href="/messtar.html" aria-label="Explore the Messtar case study">{[["chart", "Natal chart in Messtar"], ["tarot", "Daily tarot card in Messtar"]].map(([src, alt]) => <img key={src} src={`/images/messtar/${src}.webp`} alt={alt} width="640" height="1391" loading="lazy" />)}</a>
+      </article>
       <article id="vitalite" className={s.vitalite} aria-labelledby="vitalite-home-title">
         <div className={s.vitaliteTop}><span className={s.eyebrow}>Vitalité / Fashion e-commerce</span><span className={s.eyebrow}>Design & development</span></div>
         <a href="/vitalite.html" className={s.vitaliteScene} aria-label="Explore the Vitalité case study">

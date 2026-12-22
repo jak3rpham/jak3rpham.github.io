@@ -4,24 +4,30 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 
-const TRACKED = ["about", "nhaminh", "terra", "aru", "bong", "work", "video", "contact"] as const;
+const TRACKED = ["about", "nhaminh", "keypals", "messtar", "vitalite", "terra", "aru", "bong", "work", "video", "contact"] as const;
 type Tracked = (typeof TRACKED)[number];
-const WORK_SECTIONS: Tracked[] = ["nhaminh", "terra", "aru", "bong", "work"];
+const WORK_SECTIONS: Tracked[] = ["nhaminh", "keypals", "messtar", "vitalite", "terra", "aru", "bong", "work"];
 
 const WORK_ITEMS: { href: string; label: string; sub: string }[] = [
   { href: "/terra", label: "terra-plat.vn", sub: "B2B SaaS growth · 22 mo" },
   { href: "/nha-minh", label: "Nhà Mình", sub: "AI Riser 2026 · Healthcare AI" },
+  { href: "/keypals", label: "Keypals", sub: "Desktop app, 3D cat" },
+  { href: "/messtar", label: "Messtar", sub: "Astrology app, checked AI" },
+  { href: "/vitalite", label: "Vitalité", sub: "Fashion e-commerce" },
   { href: "/aru-otoko", label: "ある男", sub: "AI music video" },
   { href: "/bong-vespera", label: "Bóng Vespera", sub: "AI creative pipeline" },
   { href: "/ielts-studio", label: "IELTS Studio", sub: "Product build · AI grading" },
   { href: "#work", label: "Selected builds", sub: "Badminton · uphub" },
 ];
-const CASE_PATHS = ["/terra", "/nha-minh", "/aru-otoko", "/bong-vespera", "/ielts-studio"];
+const CASE_PATHS = ["/terra", "/nha-minh", "/keypals", "/messtar", "/vitalite", "/aru-otoko", "/bong-vespera", "/ielts-studio"];
 
 const MOBILE_LINKS: { href: string; label: string }[] = [
   { href: "#about", label: "About" },
   { href: "/terra", label: "terra-plat.vn growth" },
   { href: "/nha-minh", label: "Nhà Mình · AI Healthcare" },
+  { href: "/keypals", label: "Keypals" },
+  { href: "/messtar", label: "Messtar" },
+  { href: "/vitalite", label: "Vitalité" },
   { href: "/aru-otoko", label: "ある男 · AI video" },
   { href: "/bong-vespera", label: "Bóng Vespera" },
   { href: "/ielts-studio", label: "IELTS Studio · build" },
@@ -108,7 +114,7 @@ function WorkMenu({ active, isHome }: { active: boolean; isHome: boolean }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute right-0 top-[calc(100%+8px)] w-[260px] overflow-hidden rounded-[14px] border border-panel-border bg-ink/90 p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-md"
+            className="absolute right-0 top-[calc(100%+8px)] grid w-[500px] grid-cols-2 overflow-hidden rounded-[14px] border border-panel-border bg-ink p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
           >
             {WORK_ITEMS.map((it) => (
               <NavItem
@@ -201,7 +207,7 @@ function MobileMenu({ isLight, isHome }: { isLight: boolean; isHome: boolean }) 
 }
 
 export function Nav() {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\.html$/, "");
   const isHome = pathname === "/";
   const isNhaMinh = pathname === "/nha-minh";
   const [active, setActive] = useState<Tracked | null>(null);

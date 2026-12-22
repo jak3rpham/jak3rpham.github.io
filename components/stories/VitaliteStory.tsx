@@ -23,7 +23,7 @@ export function VitaliteStory() {
     }, () => { top = el.getBoundingClientRect().top + window.scrollY; });
   }, []);
 
-  return <Story next="video">
+  return <Story next="vitalite">
     <div className={v.showcase}>
       <section data-zone="dark" className={`${s.cinematicHero} ${v.hero}`} id="hero">
         <img src={`${IMG}/hero.webp`} alt="Model wearing a Vitalité hoodie" fetchPriority="high" width="1440" height="900" />

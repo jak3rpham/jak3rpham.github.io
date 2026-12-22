@@ -713,3 +713,26 @@ to{opacity:1;
 @media(hover:hover){.vitaliteScene:hover .vitaliteCampaign{transform:scale(1.035)}.vitaliteScene:hover .vitaliteArrow{transform:rotate(45deg)}.vitaliteScreen:hover{transform:rotate(0deg) translateY(-5px)}}
 @media(max-width:759px){.vitalite{margin:60px -12px 70px}.vitaliteTop{padding:20px;flex-direction:column;gap:5px}.vitaliteTop .eyebrow{font-size:11px}.vitaliteScene{aspect-ratio:.85}.vitaliteCampaign{object-position:60% center}.vitaliteTitle{left:6%;bottom:12%}.home .vitaliteTitle h3{font-size:clamp(54px,15vw,90px)}.vitaliteTitle>span{font-size:16px}.vitaliteBottom{grid-template-columns:1fr;padding:0 7% 32px;gap:28px}.vitaliteScreen{grid-row:1;margin-top:-22px}.vitaliteCopy{padding-top:0;gap:18px}.vitaliteCopy p{font-size:20px}.vitaliteArrow{width:44px;height:44px;font-size:24px}}
 @media(prefers-reduced-motion:reduce){.vitaliteCampaign,.vitaliteArrow,.vitaliteScreen{transition:none}.vitaliteScene:hover .vitaliteCampaign{transform:none}.vitaliteScreen:hover{transform:rotate(-3deg)}}
+.keypals{margin:0 0 120px;background:#f3eadf;color:#2b2420;--color-cream:#2b2420;--color-ink:#fff8ef;--color-forest:#9a4a22;position:relative;overflow:hidden;border-radius:20px}
+.keypalsScene{display:block;aspect-ratio:1.9;overflow:hidden}
+.keypalsScene video{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.keypalsCopy{position:absolute;left:5%;top:0;aspect-ratio:auto;height:min(37vw,560px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;pointer-events:none}
+.keypalsCopy a{pointer-events:auto}
+.home .keypalsCopy h3{font-size:clamp(56px,8vw,124px);line-height:.95;margin:0}
+.keypalsCopy p{font-size:22px;line-height:1.4;max-width:24ch;color:#5d5048}
+.keypalsCoats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden}
+.keypalsCoats span{overflow:hidden;aspect-ratio:1/1.05}
+.keypalsCoats img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform-origin:50% 100%;transition:transform 320ms cubic-bezier(.23,1,.32,1)}
+.messtar{margin:100px 0 0;background:#0b0a12;color:#f0ead9;--color-cream:#e5c45c;--color-ink:#0b0a12;--color-forest:#e5c45c;position:relative;overflow:hidden;border-radius:20px;display:grid;grid-template-columns:.95fr 1.05fr;gap:4%;padding:0 5%;height:clamp(560px,52vw,760px)}
+.messtarRings{position:absolute;left:30%;top:-6%;height:112%;width:auto;max-width:none;opacity:.42}
+.messtarCopy{position:relative;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.home .messtarCopy h3{font-size:clamp(56px,8vw,124px);line-height:.95;margin:0}
+.messtarCopy p{font-size:20px;line-height:1.5;max-width:34ch;color:#c9c2b2}
+.messtarScreens{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;padding-left:8%}
+.messtarScreens img{display:block;width:100%;height:auto;border-radius:26px;box-shadow:0 0 0 6px #1f1c2b,0 0 0 7px #3a3547,0 30px 70px #05040acc;transition:transform 320ms cubic-bezier(.23,1,.32,1)}
+.messtarScreens img:first-child{margin-top:70px}
+.messtarScreens img:last-child{margin-top:-90px}
+@media(hover:hover) and (pointer:fine){.keypalsCoats span:hover img{transform:scale(1.05)}.messtarScreens:hover img{transform:translateY(-10px)}}
+@media(max-width:759px){.keypals{margin:0 -12px 70px}.keypalsCopy{position:static;height:auto;padding:44px 24px 0;gap:16px}.keypalsCopy p{font-size:19px}.keypals{display:flex;flex-direction:column}.keypalsCopy{order:-1}.keypalsScene{aspect-ratio:1.15}.keypalsScene video{object-position:88% 50%}.keypalsCoats{grid-template-columns:1fr 1fr}.messtar{margin:60px -12px 0;grid-template-columns:1fr;height:auto;padding:52px 24px 0;gap:36px}.messtarRings{left:-20%;top:auto;bottom:-6%;height:70%}.messtarCopy p{font-size:18px}.messtarScreens{padding:0 4%;gap:18px;height:400px}.messtarScreens img{border-radius:20px}.messtarScreens img:first-child{margin-top:0}.messtarScreens img:last-child{margin-top:50px}}
+@media(prefers-reduced-motion:reduce){.keypalsCoats img,.messtarScreens img{transition:none}}
+.product[data-product="Badminton Club"] .productImage img{object-position:0 0}
