@@ -16,7 +16,7 @@ export const WORK: Record<string, Work> = {
   nhaminh: { id: "nhaminh", name: "Nhà Mình", kind: "Family care app", year: "2026", line: "A care app for Vietnamese parents and the children looking out for them.", href: "/nha-minh", cta: "Explore Nhà Mình" },
   messtar: { id: "messtar", name: "Messtar", kind: "Astrology app", year: "", line: "Six astrology traditions in one app. Code computes the chart, AI writes the reading.", href: "/messtar.html", cta: "Explore Messtar" },
   vitalite: { id: "vitalite", name: "Vitalité", kind: "Fashion e-commerce", year: "", line: "A digital storefront for a Saigon streetwear label.", href: "/vitalite.html", cta: "Explore Vitalité" },
-  ielts: { id: "ielts", name: "IELTS Studio", kind: "Learning platform", year: "2026", line: "An IELTS practice platform with AI-assisted feedback and a personal learning path.", href: "/ielts-studio", cta: "Explore IELTS Studio" },
+  ielts: { id: "ielts", name: "IELTS Studio", kind: "Learning platform", year: "2026", line: "An IELTS practice site with AI-graded writing.", href: "/ielts-studio", cta: "Explore IELTS Studio" },
   uphub: { id: "uphub", name: "UpHub", kind: "Business website", year: "2025", line: "A business website that brings the company, its services and enquiries into one place.", href: "https://uphub.vn", cta: "Visit UpHub" },
   badminton: { id: "badminton", name: "Badminton Club", kind: "Club app", year: "2026", line: "A club management app that makes organising badminton sessions easier.", href: "https://badminton-app-weld.vercel.app/", cta: "Open the app" },
   aru: { id: "aru", name: "Aru Otoko", kind: "AI music video", year: "2026", line: "AI generates the frames. I direct what they become.", href: "/aru-otoko", cta: "Behind the film" },

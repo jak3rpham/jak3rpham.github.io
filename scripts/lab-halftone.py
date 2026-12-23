@@ -12,7 +12,7 @@ JOBS = [  # name, source, crop (l,t,r,b as fractions), width, dot pitch, gamma
     ("keypals", "keypals/hero-poster.webp", (0, 0, 1, 1), 1400, 8, 1.15),
     ("cat", "keypals/coat-tuxedo.webp", (0, 0, 1, 1), 864, 8, 1.1),
     ("nhaminh", "nha-minh/12-hai-man-hinh.png", (0, 0, 1, 1), 1400, 6, 1.5),
-    ("terra", "terra-outsourcing-preview.webp", (0, 0, 1, .42), 1100, 6, 1.0),
+    ("terra", "terra-outsourcing-preview.webp", (0, 0, 1, .494), 1100, 6, 1.0),
     ("press", "visuals/publishing-machine.webp", (0, 0, 1, 1), 1200, 8, .75),
     ("ielts", "ielts-preview.webp", (0, 0, 1, 1), 1100, 6, 1.3),
     ("uphub", "uphub.webp", (0, 0, 1, 1), 1100, 6, 1.0),

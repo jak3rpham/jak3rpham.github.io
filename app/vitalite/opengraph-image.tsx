@@ -7,10 +7,10 @@ export const alt = "Vitalité, a storefront for a Saigon streetwear label";
 
 export default function Image() {
   return ogCard({
-    eyebrow: "Case study · Fashion e-commerce",
+    eyebrow: "Online shop",
     title: "Vitalité",
     accent: "on screen",
-    subtitle: "A WordPress and WooCommerce storefront with a custom theme, designed and built solo.",
-    stats: [["Solo", "Design and build"], ["Custom", "WooCommerce theme"]],
+    subtitle: "I designed and built this online shop for a Saigon streetwear label.",
+    stats: [["Solo", "Design and build"], ["WooCommerce", "Built on"]],
   });
 }

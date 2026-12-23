@@ -75,7 +75,7 @@ export function ChungCu({ lab = false }: { lab?: boolean }) {
 
       <section id="f5" className={`${s.floor} ${s.f46}`}>
         <Unit w={WORK.messtar} sign="sMesstar" fit="10/9" rail="brick" className={s.mes}><img className={s.orb} src="/images/messtar/armillary.webp" alt="Golden armillary sphere from the Messtar artwork" loading="lazy" /><img className={s.phone} src="/images/messtar/chart.webp" alt="Natal chart screen in Messtar" loading="lazy" /></Unit>
-        <Unit w={WORK.vitalite} sign="sVita" fit="16/9" awning="aBlack"><img className={`${s.media} ${s.trimmed}`} src="/images/vitalite/hero.webp" alt="Vitalité hoodie campaign, a model in sunglasses on a city street" loading="lazy" /></Unit>
+        <Unit w={WORK.vitalite} sign="sVita" fit="16/9" awning="aBlack"><img className={`${s.media} ${s.trimmed}`} src="/images/vitalite/hero.webp" alt="Vitalité hoodie campaign, a model in sunglasses in a concrete hall" loading="lazy" /></Unit>
       </section>
 
       <section id="terra" className={`${s.floor} ${s.office}`}>
@@ -83,7 +83,7 @@ export function ChungCu({ lab = false }: { lab?: boolean }) {
         <div className={s.glass}>
           <a className={s.long} data-door style={door("terra")} href={WORK.terra.href} aria-label="Inside the terra work"><img src="/images/terra-outsourcing-preview.webp" alt="terra outsourcing landing page" loading="lazy" /></a>
           <div className={s.figures}><p>{WORK.terra.line}</p><dl>{NUMBERS.map(x => <div key={x.t}><dd>{x.n.replace("→", "to").replace("×", "x")}</dd><dt>{x.t}</dt></div>)}</dl></div>
-          <figure><svg viewBox="0 0 600 180" preserveAspectRatio="none" role="img" aria-label="Monthly organic clicks for terra, rising from Dec 2024 to Apr 2026"><path d={`${CHART} L600,180 L0,180 Z`} fill="#0b6b60" /><path d={CHART} fill="none" stroke="#f6d02f" strokeWidth="5" vectorEffect="non-scaling-stroke" /></svg><figcaption>{CHART_NOTE}</figcaption></figure>
+          <figure><svg viewBox="0 0 600 168" preserveAspectRatio="none" role="img" aria-label="Monthly organic clicks for terra, rising from Dec 2024 to Apr 2026"><path d={`${CHART} L600,168 L0,168 Z`} fill="#0b6b60" /><path d={CHART} fill="none" stroke="#f6d02f" strokeWidth="5" vectorEffect="non-scaling-stroke" /></svg><figcaption>{CHART_NOTE}</figcaption></figure>
         </div>
         <a className={s.plate} href={WORK.terra.href}>{WORK.terra.cta}</a>
       </section>
