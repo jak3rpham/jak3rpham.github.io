@@ -10,12 +10,12 @@ import s from "./Keypals.module.css";
 const IMG = "/images/keypals", VID = "/videos/keypals", SITE = "https://keypals.app/en/";
 const NAME = "KEYPALS".split("");
 const COATS = [
-  { id: "cam", name: "Orange", bg: "#8fa582" }, { id: "den", name: "Black", bg: "#e9b44c" },
-  { id: "ragblue", name: "Blue ragdoll", bg: "#d97a4a" }, { id: "tamthe", name: "Calico", bg: "#7f9db5" },
-  { id: "xam", name: "Grey", bg: "#f3e3cf" }, { id: "tuxedo", name: "Tuxedo", bg: "#eebfae" },
-  { id: "ragflame", name: "Flame ragdoll", bg: "#8fa582" }, { id: "ragseal", name: "Seal ragdoll", bg: "#e9b44c" },
-  { id: "sua", name: "Milk", bg: "#d97a4a" }, { id: "trang", name: "White", bg: "#7f9db5" },
-  { id: "vang", name: "Golden", bg: "#eebfae" }, { id: "xiem", name: "Siamese", bg: "#8fa582" },
+  { id: "cam", name: "Orange", bg: "#90a583" }, { id: "den", name: "Black", bg: "#e9b34d" },
+  { id: "ragblue", name: "Blue ragdoll", bg: "#d97b4b" }, { id: "tamthe", name: "Calico", bg: "#7f9eb6" },
+  { id: "xam", name: "Grey", bg: "#f2e3cf" }, { id: "tuxedo", name: "Tuxedo", bg: "#efbfaf" },
+  { id: "ragflame", name: "Flame ragdoll", bg: "#90a583" }, { id: "ragseal", name: "Seal ragdoll", bg: "#e9b34d" },
+  { id: "sua", name: "Milk", bg: "#d97b4b" }, { id: "trang", name: "White", bg: "#7f9eb6" },
+  { id: "vang", name: "Golden", bg: "#efbfaf" }, { id: "xiem", name: "Siamese", bg: "#90a583" },
 ];
 const PACKS = [{ id: "kalimba", name: "Kalimba" }, { id: "rain", name: "Rain" }, { id: "bit8", name: "8-bit" }];
 const BOARDS = ["Cream keycaps on a wooden keyboard", "Keycaps printed with pink paw prints", "Grey and white keycaps with a yellow escape key", "Chocolate-coloured keycaps"];
@@ -98,7 +98,7 @@ export function Keypals() {
       <section id="keyboard" className={s.keyboard}>
         <div className={s.copy}>
           <h2>Change the board, change the sound.</h2>
-          <p>The keycaps and the switch parts are modelled in 3D, and each one changes what you hear. Ten presets set up the whole board in one click.</p>
+          <p>Every keycap and switch part changes what you hear.</p>
         </div>
         <Loop className={s.swap} src={`${VID}/swap.mp4`} poster={`${IMG}/swap-poster.webp`} label="keycaps lift off and a new set drops in" />
       </section>
@@ -121,9 +121,9 @@ export function Keypals() {
       <section id="making" className={s.making}>
         <div className={s.sheet}>
           <h2>Built and launched in December 2026.</h2>
-          <h3>The cat</h3><p>Modelled and rigged in Blender by script, with 17 coats and 30 animations.</p>
-          <h3>The sound</h3><p>A small audio engine written in Rust plays each key and mixes it with four background loops.</p>
-          <h3>The shop</h3><p>The core app is free. The full version is a one-time purchase, and its licence is checked offline.</p>
+          <h3>The cat</h3><p>Made in Blender by script, with 17 coats and 30 animations.</p>
+          <h3>The sound</h3><p>An audio engine in Rust, with four background loops.</p>
+          <h3>The shop</h3><p>The core app is free. The full version is a one-time purchase.</p>
         </div>
         <Loose className={`${s.piece} ${s.coats}`}><Loop src={`${VID}/coats.mp4`} poster={`${IMG}/coats-poster.webp`} label="the same cat in four different coats" /></Loose>
       </section>
@@ -137,7 +137,7 @@ export function Keypals() {
 
       <section id="privacy" className={s.night}>
         <Loop className={s.nightFilm} src={`${VID}/night.mp4`} poster={`${IMG}/night-poster.webp`} label="the cat asleep on a rug at night while it rains outside" />
-        <div className={s.nightCopy}><h2>It hears your keys. It never reads your words.</h2><p>Keypals only knows what kind of key was pressed. It works offline and there is no account to create.</p></div>
+        <div className={s.nightCopy}><h2>It hears your keys. It never reads your words.</h2><p>Works offline. No account.</p></div>
       </section>
     </main>
     <SiteEnd project="keypals" /></>;
