@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
-import { MesstarStory } from "@/components/stories/MesstarStory";
+import { Alegreya_Sans, Old_Standard_TT } from "next/font/google";
+import { Messtar } from "@/components/desk/Messtar";
 
-const title = "Messtar case study · Six astrology traditions, one checked reading · Pham Ngoc Thanh";
+const text = Alegreya_Sans({ weight: ["400", "500", "700", "800"], subsets: ["latin", "vietnamese"], variable: "--f-text" });
+const display = Old_Standard_TT({ weight: "400", subsets: ["latin", "vietnamese"], variable: "--f-display" });
+
+const title = "Messtar, an astrology app · Pham Ngoc Thanh";
 const description =
-  "An astrology app where code computes the chart, AI writes the reading, and a checker rejects any sentence the facts do not support. Positions tested against NASA JPL Horizons.";
+  "An astrology app by Pham Ngoc Thanh, covering Western astrology, Tử Vi, numerology, tarot, I Ching and the lunar calendar.";
 
 export const metadata: Metadata = {
   title,
@@ -13,4 +17,4 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export default function Page() { return <MesstarStory />; }
+export default function Page() { return <div className={`${text.variable} ${display.variable}`}><Messtar /></div>; }

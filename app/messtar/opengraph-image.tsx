@@ -10,7 +10,7 @@ export default function Image() {
     eyebrow: "Case study · Product build",
     title: "Messtar",
     accent: "checked readings",
-    subtitle: "The code computes the chart. The AI only writes. A checker rejects what the facts do not support.",
+    subtitle: "An astrology app I built, covering six traditions.",
     stats: [["6", "Traditions"], ["130", "Checks vs NASA JPL"], ["78", "Tarot cards"], ["2", "Languages"]],
   });
 }
