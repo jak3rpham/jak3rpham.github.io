@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Host_Grotesk } from "next/font/google";
+import { Bagel_Fat_One, National_Park } from "next/font/google";
 import { Keypals } from "@/components/desk/Keypals";
 
-const text = Host_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--f-text" });
+const text = National_Park({ subsets: ["latin"], variable: "--f-text" });
+const display = Bagel_Fat_One({ weight: "400", subsets: ["latin"], variable: "--f-display" });
 
 const title = "Keypals case study · A 3D desktop cat with a sound for every key · Pham Ngoc Thanh";
 const description =
@@ -16,4 +17,4 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export default function Page() { return <div className={text.variable}><Keypals /></div>; }
+export default function Page() { return <div className={`${text.variable} ${display.variable}`}><Keypals /></div>; }

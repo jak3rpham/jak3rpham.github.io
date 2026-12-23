@@ -10,12 +10,12 @@ import s from "./Keypals.module.css";
 const IMG = "/images/keypals", VID = "/videos/keypals", SITE = "https://keypals.app/en/";
 const NAME = "KEYPALS".split("");
 const COATS = [
-  { id: "cam", name: "Orange", bg: "#8fa582" }, { id: "den", name: "Black", bg: "#e9b44c" },
-  { id: "ragblue", name: "Blue ragdoll", bg: "#d97a4a" }, { id: "tamthe", name: "Calico", bg: "#7f9db5" },
-  { id: "xam", name: "Grey", bg: "#f3e3cf" }, { id: "tuxedo", name: "Tuxedo", bg: "#eebfae" },
-  { id: "ragflame", name: "Flame ragdoll", bg: "#8fa582" }, { id: "ragseal", name: "Seal ragdoll", bg: "#e9b44c" },
-  { id: "sua", name: "Milk", bg: "#d97a4a" }, { id: "trang", name: "White", bg: "#7f9db5" },
-  { id: "vang", name: "Golden", bg: "#eebfae" }, { id: "xiem", name: "Siamese", bg: "#8fa582" },
+  { id: "cam", name: "Orange", bg: "#90a583" }, { id: "den", name: "Black", bg: "#e9b34d" },
+  { id: "ragblue", name: "Blue ragdoll", bg: "#d97b4b" }, { id: "tamthe", name: "Calico", bg: "#7f9eb6" },
+  { id: "xam", name: "Grey", bg: "#f2e3cf" }, { id: "tuxedo", name: "Tuxedo", bg: "#efbfaf" },
+  { id: "ragflame", name: "Flame ragdoll", bg: "#90a583" }, { id: "ragseal", name: "Seal ragdoll", bg: "#e9b34d" },
+  { id: "sua", name: "Milk", bg: "#d97b4b" }, { id: "trang", name: "White", bg: "#7f9eb6" },
+  { id: "vang", name: "Golden", bg: "#efbfaf" }, { id: "xiem", name: "Siamese", bg: "#90a583" },
 ];
 const PACKS = [{ id: "kalimba", name: "Kalimba" }, { id: "rain", name: "Rain" }, { id: "bit8", name: "8-bit" }];
 const BOARDS = ["Cream keycaps on a wooden keyboard", "Keycaps printed with pink paw prints", "Grey and white keycaps with a yellow escape key", "Chocolate-coloured keycaps"];
