@@ -1,0 +1,7 @@
+.bar{position:fixed;left:50%;bottom:14px;z-index:900;display:flex;gap:2px;padding:4px;transform:translateX(-50%);
+  background:#101114;color:#fff;border-radius:8px;font:500 13px/1 system-ui,sans-serif;box-shadow:0 8px 28px #0005;white-space:nowrap}
+.bar a{padding:10px 12px;border-radius:5px}
+.bar a:hover{background:#2c2e35}
+.bar a[aria-current]{background:#fff;color:#101114}
+.bar a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:700px){.bar span{display:none}.bar a{padding:12px 14px}}
