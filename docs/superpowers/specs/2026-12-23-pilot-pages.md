@@ -7,7 +7,7 @@ Three pilots come first. The other pages keep their old look until the pilots ar
 |---|---|---|
 | Homepage | Chung cu (apartment block) | built |
 | Keypals | Mat ban (desk) | built |
-| Aru Otoko | Noir (comic) | separate session, branch cut from `design-options` |
+| Aru Otoko | Noir (comic) | built in its own session, merged |
 
 Proposed for later: Noir for Video and Bong Vespera; Chung cu for Nha Minh and Vitalite; Mat ban for Messtar, terra and IELTS Studio.
 
@@ -29,6 +29,20 @@ The opt-in rule must stay inline in `<head>`: from a stylesheet it ran in only 3
 | Page title | RE-MECHANISM: seven keycaps that press and play |
 | Old site bar and case-study chrome | CUT, replaced by the shared frame |
 
+## Aru Otoko inventory
+
+| Element | Decision |
+|---|---|
+| Film, vertical cut, raw clips, process reel, production canvas, references and credit | KEEP |
+| Scroll-driven walk | KEEP, in square bordered panels |
+| Shot gallery | RE-MECHANISM: one viewer beside an uneven page of 11 panels; the three unused shots are black and white |
+| Edit timeline | RE-MECHANISM: slanted strip, narrower panel means faster playback |
+| Eight learnings | KEEP, as two columns of text |
+| Three closing reflections | MOVED next to the references, shots and edit they talk about |
+| Numbered chapters, eyebrows, two-tone headings, chapter nav | CUT |
+
+11 clips were generated and eight are in the film. Older copy called it "eleven generations"; the page now says both numbers.
+
 ## Checks
 
-`scripts/check-lab.mjs @` and `@keypals.html` take screenshots at 1440 and 390. `scripts/check-pilot.mjs` tests keys, coats, dragging, links, ten page changes and reduced motion.
+`scripts/check-lab.mjs @` and `@keypals.html` take screenshots at 1440 and 390. `scripts/check-pilot.mjs` tests the interactions on all three pages, 16 page changes, the bar at 320 to 390 px, and reduced motion.

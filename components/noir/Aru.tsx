@@ -157,7 +157,7 @@ export function Aru() {
           <span className={`${s.sfx} ${s.roar}`} lang="ja" aria-hidden="true">ゴォォ</span>
           <span className={`${s.sfx} ${s.hush}`} lang="ja" aria-hidden="true">シーン</span>
         </div>
-        <p className={s.caption}>Made in 2026, the film runs 33 seconds at 136 beats per minute and is cut from 11 generated clips, each 5.04 seconds long.</p>
+        <p className={s.caption}>Made in 2026, the film runs 33 seconds at 136 beats per minute. Eight of the 11 generated clips made the cut, each 5.04 seconds long.</p>
       </section>
 
       <section id="walk" className={s.walk}>
