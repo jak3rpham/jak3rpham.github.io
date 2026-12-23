@@ -97,9 +97,9 @@ export function ChungCu({ lab = false }: { lab?: boolean }) {
       <section id="films" className={`${s.floor} ${s.cinema}`}>
         <div data-in className={s.marquee}><h2>Now showing: Aru Otoko</h2><p>{WORK.aru.line}</p></div>
         <div className={s.house}>
-          <a id="bong" data-door="bong" style={door("bong")} className={s.poster} href={WORK.bong.href} aria-label="Explore the Bóng Vespera process"><img src="/images/vng-demo/final/ad-mockup-final.webp" alt="Bóng Vespera campaign poster" loading="lazy" /></a>
-          <button id="aru" data-door="aru" className={s.film} style={door("aru")} onClick={() => setFilm({ yt: ARU_YT, title: "Aru Otoko" })} aria-label="Play Aru Otoko, 33 seconds"><img src="/images/aru-otoko/poster/poster-horizontal.webp" alt="Aru Otoko, a man in a dark coat above a city at dusk" loading="lazy" /><span>Play the film</span></button>
-          <a className={s.poster} data-to="aru" href={WORK.aru.href} aria-label="Behind the film"><img src="/images/aru-otoko/poster/poster-vertical.webp" alt="Aru Otoko vertical poster" loading="lazy" /></a>
+          <a id="bong" data-door="bong" style={door("bong")} className={s.poster} href={WORK.bong.href} aria-label="Explore the Bóng Vespera process"><img src="/images/vng-demo/final/ad-mockup-final.webp" width={1664} height={2496} alt="Bóng Vespera campaign poster" loading="lazy" /></a>
+          <button id="aru" data-door="aru" className={s.film} style={door("aru")} onClick={() => setFilm({ yt: ARU_YT, title: "Aru Otoko" })} aria-label="Play Aru Otoko, 33 seconds"><img src="/images/aru-otoko/poster/poster-horizontal.webp" width={1376} height={768} alt="Aru Otoko, a man in a dark coat above a city at dusk" loading="lazy" /><span>Play the film</span></button>
+          <a className={s.poster} data-to="aru" href={WORK.aru.href} aria-label="Behind the film"><img src="/images/aru-otoko/poster/poster-vertical.webp" width={768} height={1376} alt="Aru Otoko vertical poster" loading="lazy" /></a>
         </div>
         <div className={s.stubs}><a data-to="bong" href={WORK.bong.href}><b>{WORK.bong.name}</b>{WORK.bong.line}<u>{WORK.bong.cta}</u></a><a data-to="aru" href={WORK.aru.href}><b>{WORK.aru.name}</b><u>{WORK.aru.cta}</u></a></div>
         <div id="video" className={s.tvs}>{FILMS.map(f => <button key={f.yt} onClick={() => setFilm({ yt: f.yt, title: f.title })}><span className={s.tv}><img src={thumb(f.yt)} alt="" loading="lazy" /></span>{f.title}</button>)}</div>
@@ -108,7 +108,7 @@ export function ChungCu({ lab = false }: { lab?: boolean }) {
 
       <section id="about" className={`${s.floor} ${s.homeFloor}`}>
         <Aircon className={s.acHome} />
-        <div data-in className={s.doorway}><img src="/images/hero-portrait.webp" alt="Pham Ngoc Thanh, also known as Tatsuki" loading="lazy" /><span className={`${s.shutter} ${s.shL}`} aria-hidden="true" /><span className={`${s.shutter} ${s.shR}`} aria-hidden="true" /></div>
+        <div data-in className={s.doorway}><img src="/images/hero-portrait.webp" width={1100} height={1375} alt="Pham Ngoc Thanh, also known as Tatsuki" loading="lazy" /><span className={`${s.shutter} ${s.shL}`} aria-hidden="true" /><span className={`${s.shutter} ${s.shR}`} aria-hidden="true" /></div>
         <div className={s.paper}><h2>Hi, I’m Thanh. Call me Tatsuki.</h2>{ABOUT.map(t => <p key={t}>{t}</p>)}<dl>{FACTS.map(f => <div key={f.k}><dt>{f.k}</dt><dd>{f.v}</dd></div>)}</dl></div>
       </section>
 
