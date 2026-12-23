@@ -98,7 +98,7 @@ export function Keypals() {
       <section id="keyboard" className={s.keyboard}>
         <div className={s.copy}>
           <h2>Change the board, change the sound.</h2>
-          <p>The keycaps and the switch parts are modelled in 3D, and each one changes what you hear. Ten presets set up the whole board in one click.</p>
+          <p>Every keycap and switch part changes what you hear.</p>
         </div>
         <Loop className={s.swap} src={`${VID}/swap.mp4`} poster={`${IMG}/swap-poster.webp`} label="keycaps lift off and a new set drops in" />
       </section>
@@ -121,9 +121,9 @@ export function Keypals() {
       <section id="making" className={s.making}>
         <div className={s.sheet}>
           <h2>Built and launched in December 2026.</h2>
-          <h3>The cat</h3><p>Modelled and rigged in Blender by script, with 17 coats and 30 animations.</p>
-          <h3>The sound</h3><p>A small audio engine written in Rust plays each key and mixes it with four background loops.</p>
-          <h3>The shop</h3><p>The core app is free. The full version is a one-time purchase, and its licence is checked offline.</p>
+          <h3>The cat</h3><p>Made in Blender by script, with 17 coats and 30 animations.</p>
+          <h3>The sound</h3><p>An audio engine in Rust, with four background loops.</p>
+          <h3>The shop</h3><p>The core app is free. The full version is a one-time purchase.</p>
         </div>
         <Loose className={`${s.piece} ${s.coats}`}><Loop src={`${VID}/coats.mp4`} poster={`${IMG}/coats-poster.webp`} label="the same cat in four different coats" /></Loose>
       </section>
@@ -137,7 +137,7 @@ export function Keypals() {
 
       <section id="privacy" className={s.night}>
         <Loop className={s.nightFilm} src={`${VID}/night.mp4`} poster={`${IMG}/night-poster.webp`} label="the cat asleep on a rug at night while it rains outside" />
-        <div className={s.nightCopy}><h2>It hears your keys. It never reads your words.</h2><p>Keypals only knows what kind of key was pressed. It works offline and there is no account to create.</p></div>
+        <div className={s.nightCopy}><h2>It hears your keys. It never reads your words.</h2><p>Works offline. No account.</p></div>
       </section>
     </main>
     <SiteEnd project="keypals" /></>;
