@@ -64,7 +64,7 @@ export function MesstarStory() {
         <div className={m.dailyCopy}>
           <h2>A new reading every midnight.</h2>
           <p>At 00:00 in Vietnam the app computes the day, writes a reading and checks it. A failed reading gets one correction. If it fails again, the app shows the plain facts instead.</p>
-          <p>Guests can use it without an account. Their birth data stays on their own device.</p>
+          <p>Guests can use it without an account.</p>
         </div>
         <div className={m.dailyScreens}>
           <img src={`${IMG}/reading.webp`} alt="A daily reading in Messtar with the points it is based on" width="640" height="1391" loading="lazy" />
