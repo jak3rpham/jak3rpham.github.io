@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import f from "./fonts.module.css";
 import { preloadFonts } from "@/lib/preloadFonts";
-import { Ielts } from "@/components/desk/Ielts";
+import { Exam } from "@/components/ielts-exam/Exam";
 
 
 const title = "IELTS Studio · An IELTS practice site with AI-graded writing · Pham Ngoc Thanh";
@@ -17,6 +17,6 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  preloadFonts(["hanken-grotesk-100-900-latin", "fraunces-100-900-italic-latin", "fraunces-100-900-latin", "patrick-hand-400-latin"]);
-  return <div className={f.fonts}><Ielts /></div>;
+  preloadFonts(["hanken-grotesk-100-900-latin", "fraunces-100-900-latin", "patrick-hand-400-latin"]);
+  return <div className={f.fonts}><Exam /></div>;
 }
