@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import f from "./fonts.module.css";
 import { preloadFonts } from "@/lib/preloadFonts";
-import { Messtar } from "@/components/desk/Messtar";
+import { Messtar } from "@/components/messtar-sky/Messtar";
 
 
 const title = "Messtar, an astrology app · Pham Ngoc Thanh";
