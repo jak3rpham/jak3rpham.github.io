@@ -15,7 +15,6 @@ export default function Image() {
       ["12×", "Organic growth"],
       ["978", "Keywords top 10"],
       ["31.4M", "Impressions"],
-      ["55 to 90", "Site health"],
     ],
   });
 }
