@@ -9,13 +9,13 @@ import { WORK } from "@/lib/lab/content";
 import s from "./Aru.module.css";
 
 const FRAMES = "/images/aru-otoko/frames", STILLS = "/images/aru-otoko/stills";
-const FOCUS: Record<string, string> = { s00: "42%", s01: "50%", s02: "52%", s03: "48%", s04: "76%", s05: "66%", s06: "54%", s07: "48%", s08: "52%", s09: "52%", s10: "48%" };
+const FOCUS: Record<string, string> = { s00: "43%", s01: "50%", s02: "52%", s03: "48%", s04: "76%", s05: "66%", s06: "57%", s07: "57%", s08: "52%", s09: "69%", s10: "49%" };
 const ROWS: [string, number][][] = [
-  [["s00", 1.6], ["s01", 1]],
-  [["s02", 1], ["s03", 1.45]],
-  [["s04", .85], ["s05", 1.35], ["s06", 1]],
-  [["s07", 1], ["s08", 1.7]],
-  [["s09", 1.5], ["s10", 1.15]],
+  [["s00", 1.15], ["s01", 1]],
+  [["s02", 1], ["s03", 1.15]],
+  [["s04", 1], ["s05", 1.1], ["s06", 1]],
+  [["s07", 1], ["s08", 1.3]],
+  [["s09", 1.12], ["s10", 1]],
 ];
 const LAYERS: ScrubLayer[] = [
   { dir: `${FRAMES}/s01`, count: 50, fallback: `${STILLS}/s01-back.webp`, alt: "Back view, walking away down a dusk street", minWidth: 768, wrapClass: `${s.step} ${s.stepBack}` },
@@ -33,6 +33,15 @@ const at = (id: string, x = FOCUS[id]): CSSProperties => ({ objectPosition: `${x
 
 function Panel({ cut = "", className = "", wipe = false, style, children }: { cut?: string; className?: string; wipe?: boolean; style?: CSSProperties; children?: ReactNode }) {
   return <span className={`${s.panel} ${cut} ${className}`} data-in={wipe || undefined} style={style}><span className={s.inner}>{children}</span></span>;
+}
+
+const RATIO = ["800/450", "800/335", "800/414"];
+function Reference({ i }: { i: number }) {
+  const r = REFERENCES[i];
+  return <figure>
+    <Panel wipe style={{ aspectRatio: RATIO[i] }}><img src={r.src} alt={`Style reference for ${r.label.toLowerCase()}`} loading="lazy" /></Panel>
+    <figcaption><b>{r.label}</b> {r.note}</figcaption>
+  </figure>;
 }
 
 function Shots() {
@@ -57,7 +66,7 @@ function Shots() {
             <button type="button" className={s.strike} autoFocus onClick={stop}>Back to the still</button>
           </div>
         : <button ref={play} type="button" className={s.screen} onClick={() => setPlaying(true)}>
-            <span className={s.view}><img src={shot.still} alt={shot.content} width="1376" height="768" loading="lazy" /></span>
+            <span className={s.view}><img src={shot.still} alt={shot.content} style={{ scale: TRIM[id] }} width="1376" height="768" loading="lazy" /></span>
             <span className={s.strike}>Play the raw clip</span>
           </button>}
       <div className={s.about}>
@@ -73,7 +82,7 @@ function Shots() {
       </div>
     </div>
     <div className={s.side}>
-      <div className={s.sheet} role="group" aria-label="Choose a shot">{ROWS.map(row => <div key={row[0][0]} className={s.row}>{row.map(([key, w], i) => {
+      <div className={s.sheet} role="group" aria-label="Choose a shot">{ROWS.map(row => <div key={row[0][0]} className={s.row} data-n={row.length}>{row.map(([key, w], i) => {
         const x = SOURCE_BY_ID[key];
         return <button key={key} type="button" className={s.pick} style={grow(w)} aria-pressed={key === id} aria-label={x.usedInEdit ? x.title : `${x.title}, left out of the edit`} onClick={() => pick(key)}>
           <Panel cut={cutAt(i, row.length)}>
@@ -97,11 +106,14 @@ function Edit() {
     </div>
     <span className={`${s.sfx} ${s.snip}`} lang="ja" aria-hidden="true">チョキ</span>
     <div className={s.scroller}><div className={s.timeline} role="group" aria-label="The cuts, in order">{CUTS.map((c, i) => <button key={c.index} type="button" className={s.cut} style={grow(1 / c.speed)} aria-pressed={i === on} aria-label={`${c.speed}×, ${c.label}`} onClick={() => setOn(i)}>
-      <Panel cut={cutAt(i, CUTS.length)}>{c.construct ? <span className={s.dots} /> : <img src={SOURCE_BY_ID[c.source].still} alt="" style={at(c.source, i === 10 ? "18%" : undefined)} loading="lazy" />}</Panel>
+      <Panel cut={cutAt(i, CUTS.length)}>{c.construct ? <span className={s.dots} /> : <img src={SOURCE_BY_ID[c.source].still} alt="" style={at(c.source, i === 0 ? "82%" : i === 10 ? "18%" : undefined)} loading="lazy" />}</Panel>
       <b>{c.speed}×</b>
     </button>)}</div></div>
     <div className={s.under}>
-      <div className={s.caption} aria-live="polite"><h3>{cut.label} at {cut.speed}×</h3><p>{cut.note}</p></div>
+      <div className={s.now}>
+        <Panel className={s.frame}>{cut.construct ? <span className={s.dots} /> : <img src={SOURCE_BY_ID[cut.source].still} alt={SOURCE_BY_ID[cut.source].content} style={{ scale: TRIM[cut.source] }} width="1376" height="768" />}</Panel>
+        <div className={s.caption} aria-live="polite"><h3>{cut.label} at {cut.speed}×</h3><p>{cut.note}</p></div>
+      </div>
       <div className={s.aside}>
         <h3>Motion needs editorial judgement</h3>
         <p>The model returned fixed-length clips. Timing, emphasis and the relation to the music came from the cut, rather than the generation duration.</p>
@@ -119,7 +131,7 @@ function Vertical({ onPlay }: { onPlay: (e: MouseEvent<HTMLElement>) => void }) 
       <span className={s.strike}>Play the vertical cut</span>
     </button>
     <div className={s.reframed}>
-      <h2>The film, reframed.</h2>
+      <h2>The vertical cut.</h2>
       <p>The same film cut again at 9:16, and a short reel that explains the process behind it.</p>
     </div>
     <div className={s.reel}>
@@ -152,7 +164,7 @@ export function Aru() {
       <section className={s.rush}>
         <h2>The city rushes. He stays still.</h2>
         <div className={s.spread}>
-          {["s08", "s06", "s10", "s01"].map((id, i) => <Panel key={id} wipe cut={i ? s.cutBoth : s.cutR}><img src={SOURCE_BY_ID[id].still} alt={SOURCE_BY_ID[id].content} style={at(id)} loading="lazy" /></Panel>)}
+          {["s06", "s10", "s01"].map((id, i) => <Panel key={id} wipe cut={i ? s.cutBoth : s.cutR}><img src={SOURCE_BY_ID[id].still} alt={SOURCE_BY_ID[id].content} style={at(id)} loading="lazy" /></Panel>)}
           <Panel cut={s.cutL} className={s.still}><img src={SOURCE_BY_ID.s04.still} alt="He stops under a streetlight on a quiet stretch of pavement" loading="lazy" /></Panel>
           <span className={`${s.sfx} ${s.roar}`} lang="ja" aria-hidden="true">ゴォォ</span>
           <span className={`${s.sfx} ${s.hush}`} lang="ja" aria-hidden="true">シーン</span>
@@ -173,21 +185,22 @@ export function Aru() {
 
       <section id="world" className={s.world}>
         <a className={s.canvas} href={TOOLING.screenshot} target="_blank" rel="noreferrer">
-          <Panel cut={s.cutR}><img src={TOOLING.screenshot} alt="The production canvas, prompts, reference photos and clips wired together by hand" width="2000" height="2000" loading="lazy" /></Panel>
+          <Panel><img src={TOOLING.screenshot} alt="The production canvas, prompts, reference photos and clips wired together by hand" width="2000" height="2000" loading="lazy" /></Panel>
           <span className={s.go}>Open the full production canvas</span>
         </a>
         <div className={s.rules}>
-          <h2>How the frames stay one world.</h2>
+          <h2>Keeping every shot in one world.</h2>
           <h3>Visual language</h3><p>Comic shading, ink, halftone texture and a restrained warm palette define the world.</p>
           <h3>Character continuity</h3><p>A fixed wardrobe and repeated character direction hold the protagonist across shots.</p>
           <h3>Motion</h3><p>Nano Banana 2 image direction feeds Seedance motion exploration. Editing turned the separate clips into a progression with intention.</p>
         </div>
-        <div className={s.refs}>{REFERENCES.map((r, i) => <figure key={r.src} style={grow([1.5, 1, 1.25][i])}>
-          <Panel wipe cut={cutAt(i, REFERENCES.length)}><img src={r.src} alt={`Style reference for ${r.label.toLowerCase()}`} loading="lazy" /></Panel>
-          <figcaption><b>{r.label}</b> {r.note}</figcaption>
-        </figure>)}</div>
-        <div className={s.aside}><h3>Direct the world before the shot</h3><p>A shared palette, texture and character definition gave the generations something consistent to return to.</p></div>
-        <p className={`${s.small} ${s.credit}`}>{REFERENCE_CREDIT}</p>
+        <div className={s.refs}>
+          <div><Reference i={0} />
+            <div className={s.aside}><h3>Direct the world before the shot</h3><p>A shared palette, texture and character definition gave the generations something consistent to return to.</p></div>
+            <p className={`${s.small} ${s.credit}`}>{REFERENCE_CREDIT}</p>
+          </div>
+          <div><Reference i={1} /><Reference i={2} /></div>
+        </div>
       </section>
 
       <Vertical onPlay={open(VERTICAL)} />
