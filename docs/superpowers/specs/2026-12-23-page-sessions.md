@@ -27,6 +27,15 @@ Approved by Tatsuki on 2026-12-23. The finished pilots are the reference: read `
 - One type scale per page, in its CSS module. No comments that defend a visual choice. No sales copy, CV download or seniority claims.
 - Text contrast AA, visible focus, reduced motion honoured, no window scroll listeners.
 
+## Writing rules
+
+Tatsuki, 2026-12-23: "văn phong nó phải tự nhiên, tránh cách nói thường của AI, giải thích quá nhiều không cần thiết, vì đây là portfolio nên là sẽ khá là straightforward".
+
+- Say what the thing is and what Tatsuki did, the way a person would say it out loud.
+- No poetic or clever headings, "X, not Y" contrasts, groups of three, aphorisms or dramatic fragments.
+- Do not explain how something works or why a choice was made unless the reader needs it.
+- If the picture or the title already says it, leave the line out.
+
 ## Technical rules
 
 - Own files only: the page route, a new `<Page>.tsx` and `<Page>.module.css`, and a new `scripts/check-<page>.mjs`. Old story components stay in place.
