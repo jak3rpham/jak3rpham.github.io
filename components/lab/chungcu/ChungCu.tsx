@@ -5,18 +5,19 @@ import { VideoLightbox } from "@/components/VideoLightbox";
 import { ABOUT, ARU_YT, CHART, CHART_NOTE, CONTACT, FACTS, FILMS, NUMBERS, WORK, ext, type Work } from "@/lib/lab/content";
 import { thumb } from "@/lib/videoData";
 import { useSeen } from "../hooks";
+import { SiteBar } from "@/components/frame/Frame";
 import { LabSwitch } from "../LabSwitch";
 import { Clip, ReelLoop } from "../ReelLoop";
 import s from "./ChungCu.module.css";
 
 const FLOORS = [
   { id: "roof", n: "R", t: "Rooftop" },
-  { id: "f6", n: "6", t: "Keypals, Nhà Mình" },
+  { id: "work", n: "6", t: "Keypals, Nhà Mình" },
   { id: "f5", n: "5", t: "Messtar, Vitalité" },
-  { id: "f4", n: "4", t: "terra" },
+  { id: "terra", n: "4", t: "terra" },
   { id: "f3", n: "3", t: "IELTS Studio, UpHub, Badminton" },
-  { id: "f2", n: "2", t: "Cinema: AI films, video" },
-  { id: "f1", n: "1", t: "Home: about Tatsuki" },
+  { id: "films", n: "2", t: "Cinema: AI films, video" },
+  { id: "about", n: "1", t: "Home: about Tatsuki" },
   { id: "contact", n: "G", t: "Ground floor: contact" },
 ];
 
@@ -31,10 +32,10 @@ function useFloor() {
 }
 
 function Unit({ w, sign, rail = "bars", awning = "", children, className = "" }: { w: Work; sign: string; rail?: "bars" | "wave" | "brick"; awning?: string; children: React.ReactNode; className?: string }) {
-  return <article data-in className={`${s.unit} ${className}`}>
-    <a className={`${s.sign} ${s[sign]}`} href={w.href} {...ext(w.href)}><h3>{w.name}</h3></a>
+  return <article id={w.id} data-in className={`${s.unit} ${className}`}>
+    <a className={`${s.sign} ${s[sign]}`} href={w.href} {...ext(w.href)}><h2>{w.name}</h2></a>
     <div className={s.bay}>
-      <a className={s.window} href={w.href} {...ext(w.href)} aria-label={w.cta} tabIndex={-1}>{children}</a>
+      <a className={s.window} href={w.href} {...ext(w.href)} aria-label={w.cta} tabIndex={-1} style={w.id === "keypals" ? { viewTransitionName: "door-keypals" } : undefined}>{children}</a>
       {awning && <span className={`${s.awning} ${s[awning]}`} aria-hidden="true" />}
       <span className={`${s.rail} ${s[rail]}`} aria-hidden="true" />
     </div>
@@ -43,12 +44,12 @@ function Unit({ w, sign, rail = "bars", awning = "", children, className = "" }:
 }
 const Aircon = ({ className = "" }: { className?: string }) => <span className={`${s.ac} ${className}`} aria-hidden="true"><i /></span>;
 
-export function ChungCu() {
+export function ChungCu({ lab = false }: { lab?: boolean }) {
   const root = useSeen<HTMLElement>();
   const on = useFloor();
   const [reel, setReel] = useState(false);
   const [film, setFilm] = useState<{ yt: string; title: string } | null>(null);
-  return <main ref={root} className={s.page}>
+  return <>{!lab && <SiteBar />}<main id="content" tabIndex={-1} ref={root} className={`${s.page} ${lab ? "" : s.live}`}>
     <nav className={s.lift} aria-label="Floors">{FLOORS.map(f => <a key={f.id} href={`#${f.id}`} aria-label={f.t} title={f.t} aria-current={on === f.id ? "true" : undefined}>{f.n}</a>)}</nav>
 
     <section id="roof" className={s.roof}>
@@ -64,7 +65,7 @@ export function ChungCu() {
     </section>
 
     <div className={s.block}>
-      <section id="f6" className={`${s.floor} ${s.f64}`}>
+      <section id="work" className={`${s.floor} ${s.f64}`}>
         <Unit w={WORK.keypals} sign="sKeypals" awning="aPink"><Clip className={s.media} src="/videos/keypals/hero.mp4" poster="/images/keypals/hero-poster.webp" once /></Unit>
         <Unit w={WORK.nhaminh} sign="sNha" rail="wave"><img className={`${s.media} ${s.tl}`} src="/images/nha-minh/12-hai-man-hinh.png" alt="Nhà Mình, parent app beside the family dashboard" loading="lazy" /></Unit>
       </section>
@@ -74,7 +75,7 @@ export function ChungCu() {
         <Unit w={WORK.vitalite} sign="sVita" awning="aBlack"><img className={`${s.media} ${s.face}`} src="/images/vitalite/hero.webp" alt="Vitalité hoodie campaign, a model in sunglasses on a city street" loading="lazy" /></Unit>
       </section>
 
-      <section id="f4" className={`${s.floor} ${s.office}`}>
+      <section id="terra" className={`${s.floor} ${s.office}`}>
         <a data-in className={`${s.sign} ${s.sTerra}`} href={WORK.terra.href}><h2>terra</h2><span>One brand. Many moving parts.</span></a>
         <div className={s.glass}>
           <a className={s.long} href={WORK.terra.href} aria-label="Inside the terra work"><img src="/images/terra-outsourcing-preview.webp" alt="terra outsourcing landing page" loading="lazy" /></a>
@@ -90,19 +91,19 @@ export function ChungCu() {
         <Unit w={WORK.badminton} sign="sBad" rail="brick"><img className={`${s.media} ${s.tl}`} src="/images/badminton-preview.webp" alt="Badminton Club app with sample players" loading="lazy" /></Unit>
       </section>
 
-      <section id="f2" className={`${s.floor} ${s.cinema}`}>
+      <section id="films" className={`${s.floor} ${s.cinema}`}>
         <div data-in className={s.marquee}><h2>Now showing: Aru Otoko</h2><p>{WORK.aru.line}</p></div>
         <div className={s.house}>
-          <a className={s.poster} href={WORK.bong.href} aria-label="Explore the Bóng Vespera process"><img src="/images/vng-demo/final/ad-mockup-final.webp" alt="Bóng Vespera campaign poster" loading="lazy" /></a>
-          <button className={s.film} onClick={() => setFilm({ yt: ARU_YT, title: "Aru Otoko" })} aria-label="Play Aru Otoko, 33 seconds"><img src="/images/aru-otoko/poster/poster-horizontal.webp" alt="Aru Otoko, a man in a dark coat above a city at dusk" loading="lazy" /><span>Play the film</span></button>
+          <a id="bong" className={s.poster} href={WORK.bong.href} aria-label="Explore the Bóng Vespera process"><img src="/images/vng-demo/final/ad-mockup-final.webp" alt="Bóng Vespera campaign poster" loading="lazy" /></a>
+          <button id="aru" className={s.film} style={{ viewTransitionName: "door-aru" }} onClick={() => setFilm({ yt: ARU_YT, title: "Aru Otoko" })} aria-label="Play Aru Otoko, 33 seconds"><img src="/images/aru-otoko/poster/poster-horizontal.webp" alt="Aru Otoko, a man in a dark coat above a city at dusk" loading="lazy" /><span>Play the film</span></button>
           <a className={s.poster} href={WORK.aru.href} aria-label="Behind the film"><img src="/images/aru-otoko/poster/poster-vertical.webp" alt="Aru Otoko vertical poster" loading="lazy" /></a>
         </div>
         <div className={s.stubs}><a href={WORK.bong.href}><b>{WORK.bong.name}</b>{WORK.bong.line}<u>{WORK.bong.cta}</u></a><a href={WORK.aru.href}><b>{WORK.aru.name}</b>How the frames became a film.<u>{WORK.aru.cta}</u></a></div>
-        <div className={s.tvs}>{FILMS.map(f => <button key={f.yt} onClick={() => setFilm({ yt: f.yt, title: f.title })}><span className={s.tv}><img src={thumb(f.yt)} alt="" loading="lazy" /></span>{f.title}</button>)}</div>
+        <div id="video" className={s.tvs}>{FILMS.map(f => <button key={f.yt} onClick={() => setFilm({ yt: f.yt, title: f.title })}><span className={s.tv}><img src={thumb(f.yt)} alt="" loading="lazy" /></span>{f.title}</button>)}</div>
         <a className={s.plate} href="/video">All films</a>
       </section>
 
-      <section id="f1" className={`${s.floor} ${s.homeFloor}`}>
+      <section id="about" className={`${s.floor} ${s.homeFloor}`}>
         <Aircon className={s.acHome} />
         <div data-in className={s.doorway}><img src="/images/hero-portrait.webp" alt="Pham Ngoc Thanh, also known as Tatsuki" loading="lazy" /><span className={`${s.shutter} ${s.shL}`} aria-hidden="true" /><span className={`${s.shutter} ${s.shR}`} aria-hidden="true" /></div>
         <div className={s.paper}><h2>Hi, I’m Thanh. Call me Tatsuki.</h2>{ABOUT.map(t => <p key={t}>{t}</p>)}<dl>{FACTS.map(f => <div key={f.k}><dt>{f.k}</dt><dd>{f.v}</dd></div>)}</dl></div>
@@ -119,6 +120,6 @@ export function ChungCu() {
     <div className={s.street} aria-hidden="true" />
     <VideoLightbox sources={reel ? REEL.full : null} poster={REEL.fullPoster} title="Tatsuki reel 2026" onClose={() => setReel(false)} />
     <VideoLightbox videoId={film?.yt ?? null} title={film?.title} onClose={() => setFilm(null)} />
-    <LabSwitch on="b" />
-  </main>;
+    {lab && <LabSwitch on="b" />}
+  </main></>;
 }

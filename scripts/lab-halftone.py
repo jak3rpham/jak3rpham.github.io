@@ -16,6 +16,9 @@ JOBS = [  # name, source, crop (l,t,r,b as fractions), width, dot pitch, gamma
     ("press", "visuals/publishing-machine.webp", (0, 0, 1, 1), 1200, 8, .75),
     ("ielts", "ielts-preview.webp", (0, 0, 1, 1), 1100, 6, 1.3),
     ("uphub", "uphub.webp", (0, 0, 1, 1), 1100, 6, 1.0),
+    ("aru-s02", "aru-otoko/stills/s02-crowd.webp", (0, 0, 1, 1), 900, 7, .6),
+    ("aru-s03", "aru-otoko/stills/s03-crossing.webp", (0, 0, 1, 1), 900, 7, .55),
+    ("aru-s05", "aru-otoko/stills/s05-rooftop.webp", (0, 0, 1, 1), 900, 7, .55),
     ("badminton", "badminton-preview.webp", (0, 0, 1, .92), 1100, 6, 1.3),
 ]
 

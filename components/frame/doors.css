@@ -1,0 +1,13 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-group(door-keypals), ::view-transition-group(door-aru) {
+  animation-duration: .52s;
+  animation-timing-function: cubic-bezier(.77, 0, .175, 1);
+}
+::view-transition-old(door-keypals), ::view-transition-new(door-keypals),
+::view-transition-old(door-aru), ::view-transition-new(door-aru) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

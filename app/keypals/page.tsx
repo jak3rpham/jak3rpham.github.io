@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { KeypalsStory } from "@/components/stories/KeypalsStory";
+import { Host_Grotesk } from "next/font/google";
+import { Keypals } from "@/components/desk/Keypals";
+
+const text = Host_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--f-text" });
 
 const title = "Keypals case study · A 3D desktop cat with a sound for every key · Pham Ngoc Thanh";
 const description =
@@ -13,4 +16,4 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export default function Page() { return <KeypalsStory />; }
+export default function Page() { return <div className={text.variable}><Keypals /></div>; }
