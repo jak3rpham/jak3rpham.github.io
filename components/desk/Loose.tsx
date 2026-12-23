@@ -19,7 +19,8 @@ export function Loose({ className, style, children }: { className?: string; styl
     setTimeout(() => { skipClick.current = false; }, 0);
     if (e.timeStamp - d.t > 60 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const from = el.style.translate;
-    at.current.x += d.vx * 110; at.current.y += d.vy * 110;
+    const k = Math.min(110, 120 / Math.max(Math.hypot(d.vx, d.vy), .01));
+    at.current.x += d.vx * k; at.current.y += d.vy * k;
     put(el);
     el.animate([{ translate: from }, { translate: el.style.translate }], { duration: 420, easing: "cubic-bezier(.23,1,.32,1)" });
   };

@@ -40,7 +40,7 @@ function Name({ play }: { play: ReturnType<typeof useKeySound> }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [hit]);
   return <div ref={caps} className={s.caps} aria-hidden="true">
-    {NAME.map((c, i) => <button key={c + i} type="button" tabIndex={-1} className={s.cap} data-down={down === i || undefined} onPointerDown={() => hit(i)}><span>{c}</span></button>)}
+    {NAME.map((c, i) => <button key={c + i} type="button" tabIndex={-1} className={s.cap} data-down={down === i || undefined} onPointerDown={e => { if (e.pointerType === "mouse") hit(i); }} onClick={e => { if ((e.nativeEvent as PointerEvent).pointerType !== "mouse") hit(i); }}><span>{c}</span></button>)}
   </div>;
 }
 
@@ -96,20 +96,20 @@ export function Keypals() {
       <Mat play={play} />
 
       <section id="keyboard" className={s.keyboard}>
-        <Loop className={s.swap} src={`${VID}/swap.mp4`} poster={`${IMG}/swap-poster.webp`} label="keycaps lift off and a new set drops in" />
         <div className={s.copy}>
           <h2>Change the board, change the sound.</h2>
           <p>The keycaps and the switch parts are modelled in 3D, and each one changes what you hear. Ten presets set up the whole board in one click.</p>
         </div>
+        <Loop className={s.swap} src={`${VID}/swap.mp4`} poster={`${IMG}/swap-poster.webp`} label="keycaps lift off and a new set drops in" />
       </section>
       <div className={s.boards}>{BOARDS.map((label, i) => <Loose key={label} className={`${s.piece} ${s[`b${i + 1}`]}`}><Loop src={`${VID}/board-${i + 1}.mp4`} poster={`${IMG}/board-${i + 1}-poster.webp`} label={label} /></Loose>)}</div>
 
       <section id="desktop" className={s.two}>
+        <Loose className={`${s.piece} ${s.typing}`}><Loop src={`${VID}/typing.mp4`} poster={`${IMG}/typing-poster.webp`} label="an orange cat types on a small keyboard and changes accessories" /></Loose>
         <div className={s.copy}>
           <h2>Two more cats, outside the window.</h2>
           <p>One sits in the corner of the screen and types when you type. The other is made of pixels and walks along the taskbar.</p>
         </div>
-        <Loose className={`${s.piece} ${s.typing}`}><Loop src={`${VID}/typing.mp4`} poster={`${IMG}/typing-poster.webp`} label="an orange cat types on a small keyboard and changes accessories" /></Loose>
       </section>
 
       <section id="room" className={s.room}>

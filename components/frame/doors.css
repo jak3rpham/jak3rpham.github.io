@@ -1,6 +1,3 @@
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-}
 ::view-transition-group(door-keypals), ::view-transition-group(door-aru) {
   animation-duration: .52s;
   animation-timing-function: cubic-bezier(.77, 0, .175, 1);

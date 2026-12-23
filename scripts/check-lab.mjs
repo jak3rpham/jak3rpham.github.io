@@ -1,9 +1,11 @@
-// node scripts/check-lab.mjs <route> [outDir]   e.g. node scripts/check-lab.mjs noir
+// node scripts/check-lab.mjs <route> [outDir]   noir = /lab/noir, @keypals.html = /keypals.html, @ = homepage
 import { createRequire } from "node:module";
 import { mkdir } from "node:fs/promises";
 const { chromium } = createRequire(import.meta.url)("playwright-core");
 const [route = "noir", out = "artifacts/lab"] = process.argv.slice(2);
 const base = process.env.PREVIEW_URL || "http://localhost:3311";
+const path = route.startsWith("@") ? route.slice(1) : `lab/${route === "index" ? "" : route}`;
+const name = route.replace(/\W/g, "") || "home";
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 let failed = false;
@@ -12,7 +14,7 @@ await Promise.all([[1440, 900], [390, 844]].map(async ([width, height]) => {
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
   page.on("console", m => { if (m.type() === "error") errors.push(m.text().slice(0, 300)); });
-  await page.goto(`${base}/lab/${route === "index" ? "" : route}`, { waitUntil: "load" });
+  await page.goto(`${base}/${path}`, { waitUntil: "load" });
   await page.addStyleTag({ content: "nextjs-portal{display:none}" });
   await page.waitForTimeout(1500);
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -20,7 +22,7 @@ await Promise.all([[1440, 900], [390, 844]].map(async ([width, height]) => {
   for (let y = 0; y < h; y += height - 60) {
     await page.evaluate(y => scrollTo({ top: y, behavior: "instant" }), y);
     await page.waitForTimeout(900);
-    await page.screenshot({ path: `${out}/${route}-${width}-${String(i++).padStart(2, "0")}.png` });
+    await page.screenshot({ path: `${out}/${name}-${width}-${String(i++).padStart(2, "0")}.png` });
   }
   const r = await page.evaluate(() => ({
     overflow: document.documentElement.scrollWidth - innerWidth,

@@ -30,11 +30,11 @@
 .caps .cap:nth-child(4){margin-left:calc(var(--c)*.5)}
 
 .hero{position:relative;height:calc(100dvh - 60px);min-height:620px;max-height:1000px;display:flex;align-items:center;padding:0 var(--g)}
-.heroFilm{position:absolute;inset:0;overflow:hidden;view-transition-name:door-keypals}
+.heroFilm{position:absolute;inset:0 0 0 20%;overflow:hidden;view-transition-name:door-keypals}
 .heroFilm video{object-position:100% 50%}
 .heroCopy{position:relative;pointer-events:none}
 .heroCopy a,.caps button{pointer-events:auto}
-.heroCopy p{margin:34px 0 26px;font-size:clamp(20px,1.7vw,25px);line-height:1.35;color:var(--ink);max-width:27em}
+.heroCopy p{margin:34px 0 26px;font-size:clamp(20px,1.7vw,25px);line-height:1.35;color:var(--ink);max-width:17.5em}
 
 .press{padding:clamp(30px,4vw,60px) var(--g) 0;position:relative}
 .mat{position:relative;display:grid;grid-template-columns:1.1fr 1fr;border-radius:var(--r);box-shadow:var(--lie);overflow:hidden;transition:background-color .25s;min-height:720px}
@@ -58,8 +58,8 @@
 .photo button[aria-pressed=true]{transform:translateY(-22px);background:var(--ink)}
 @media(hover:hover) and (pointer:fine){.photo:hover{z-index:3}.photo button:hover{transform:translateY(-14px)}.photo button[aria-pressed=true]:hover{transform:translateY(-22px)}}
 
-.keyboard{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:0;padding:clamp(90px,10vw,160px) var(--g) 0 0}
-.swap{aspect-ratio:16/10;overflow:hidden;transform:scaleX(-1)}
+.keyboard{display:grid;grid-template-columns:1fr 1.5fr;align-items:center;padding:clamp(90px,10vw,160px) 0 0 var(--g)}
+.swap{aspect-ratio:16/10;overflow:hidden}
 .swap video{transform:scale(1.2);transform-origin:100% 45%}
 .boards{position:relative;height:clamp(560px,52vw,840px);margin:0 var(--g)}
 .boards .piece{position:absolute;aspect-ratio:16/9}
@@ -68,8 +68,8 @@
 .b3{width:41%;left:17%;bottom:4%;rotate:2deg}
 .b4{width:43%;right:0;bottom:9%;rotate:-2.5deg}
 
-.two{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(30px,6vw,110px);align-items:center;padding:clamp(90px,10vw,160px) var(--g) 190px}
-.typing{aspect-ratio:6/5;rotate:1.6deg}
+.two{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,6vw,110px);align-items:center;padding:clamp(90px,10vw,160px) var(--g) 190px}
+.typing{aspect-ratio:6/5;rotate:-1.6deg}
 
 .walkway{height:96px;margin-top:-96px;overflow:clip;container-type:inline-size;position:relative}
 .walker{position:absolute;bottom:-4px;left:0;width:96px;height:96px;background:url("/images/keypals/pixel-walk.png") 0 0/576px 96px;image-rendering:pixelated;animation:steps 720ms steps(6) infinite,stroll 26s linear infinite}
@@ -116,11 +116,11 @@
   .photos{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 0;margin-top:-26px;padding:0 4px}
   .photo,.photo:nth-child(n){width:auto;margin:0 -2px}
   .photo button{padding:4px 4px 10px}.photo button[aria-pressed=true]{transform:translateY(-8px)}
-  .keyboard{grid-template-columns:1fr;padding:76px 0 0}.keyboard .copy{padding:10px var(--g) 0;order:-1}
+  .keyboard{grid-template-columns:1fr;padding:76px 0 0}.keyboard .copy{padding:10px var(--g) 0}
   .boards{height:auto;display:grid;grid-template-columns:repeat(8,1fr);row-gap:0;margin:20px 12px 0}
   .boards .piece{position:relative;inset:auto;width:auto}
   .b1{grid-column:1/8}.b2{grid-column:3/9;margin-top:-14px}.b3{grid-column:1/7;margin-top:-12px}.b4{grid-column:2/9;margin-top:-14px}
-  .two{grid-template-columns:1fr;padding:80px var(--g) 130px;gap:34px}
+  .two{grid-template-columns:1fr;padding:80px var(--g) 130px;gap:34px}.two .copy{order:-1}
   .room{padding-left:var(--g)}.roomFilm{aspect-ratio:4/3.4}.roomFilm video{object-position:74% 50%}.room h2{padding-right:var(--g);margin-top:28px}
   .making{display:block;padding:80px 14px}.sheet{padding:30px 24px 90px}.coats{margin:-60px 0 0 14%;width:84%}
   .night{align-items:flex-start;min-height:760px;padding-top:60px}

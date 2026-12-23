@@ -2,6 +2,10 @@ import { CONTACT, WORK, type Work } from "@/lib/lab/content";
 import s from "./Frame.module.css";
 import "./doors.css";
 
+const HOME = "/#roof";
+// Must be inline in <head>: Chrome checks this before a separate stylesheet is applied.
+const DOORS = "@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}";
+
 const LINKS = [
   { href: "/#work", t: "All work" },
   { href: "/video", t: "Films" },
@@ -12,7 +16,8 @@ const LINKS = [
 /** Same bar, same place, on every page. A project page's "All work" returns to its own window in the building. */
 export function SiteBar({ project }: { project?: Work }) {
   return <header className={s.bar}>
-    <a className={s.name} href="/">Tatsuki</a>
+    <style href="doors" precedence="high">{DOORS}</style>
+    <a className={s.name} href={HOME}>Tatsuki</a>
     <nav aria-label="Main">{LINKS.map((l, i) => <a key={l.t} href={i === 0 && project ? `/#${project.id}` : l.href}>{i === 0 && project ? <><span aria-hidden="true">← </span>{l.t}</> : l.t}</a>)}</nav>
   </header>;
 }
