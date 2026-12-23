@@ -2,6 +2,7 @@
 .name{font-size:22px;font-weight:800;letter-spacing:-.03em}
 .bar nav{display:flex;gap:clamp(12px,2.2vw,34px)}
 .bar nav a{display:flex;align-items:center;gap:.35em;height:60px;white-space:nowrap}
+.back{display:inline-block;transform:rotate(-90deg)}
 .bar a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 .bar a:focus-visible,.end a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 

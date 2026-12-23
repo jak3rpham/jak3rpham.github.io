@@ -18,7 +18,7 @@ export function SiteBar({ project }: { project?: Work }) {
   return <header className={s.bar}>
     <style href="doors" precedence="high">{DOORS}</style>
     <a className={s.name} href={HOME}>Tatsuki</a>
-    <nav aria-label="Main">{LINKS.map((l, i) => <a key={l.t} href={i === 0 && project ? `/#${project.id}` : l.href}>{i === 0 && project ? <><span aria-hidden="true">← </span>{l.t}</> : l.t}</a>)}</nav>
+    <nav aria-label="Main">{LINKS.map((l, i) => <a key={l.t} href={i === 0 && project ? `/#${project.id}` : l.href}>{i === 0 && project ? <><span className={s.back} aria-hidden="true">↑</span>{l.t}</> : l.t}</a>)}</nav>
   </header>;
 }
 

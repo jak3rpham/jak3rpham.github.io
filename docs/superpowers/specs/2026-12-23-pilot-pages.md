@@ -66,3 +66,9 @@ User, 2026-12-23: too much text; keep only what is worth keeping. Approved list,
 
 - Added on request: the current role, "Performance Marketing, Home Credit Vietnam", on the roof board and in the about facts. No campaign details, no seniority.
 - Aru: eight learnings became three; the other five repeated the shot notes and the edit section.
+
+## Merged
+
+- The three pages now live together on `design-options`.
+- The homepage Keypals sign uses Bagel Fat One, the display font of the Keypals page.
+- The back arrow is a rotated "↑": Google's latin subsets carry that glyph but not "←", which fell back to Arial.
