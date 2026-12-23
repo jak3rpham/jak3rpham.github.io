@@ -1,0 +1,85 @@
+.sky{position:absolute;inset:0 0 150px;overflow:clip;pointer-events:none}
+.sky span{display:block}
+.dome{position:absolute;inset:0 0 auto;height:420px}
+.side{position:absolute;top:0;bottom:0;overflow:clip}
+.left{left:0;right:calc(50% + var(--w)/2)}
+.right{right:0;left:calc(50% + var(--w)/2)}
+
+.far,.mid,.near{position:absolute;inset:0;background-repeat:no-repeat}
+.left .far{background-image:url(/images/home-sky/far-left.svg);background-size:100% 100%}
+.right .far{background-image:url(/images/home-sky/far-right.svg);background-size:100% 100%}
+.mid{top:auto;height:3700px}
+.near{top:auto;height:1700px}
+.left .mid,.left .near{background-position:100% 100%;background-repeat:repeat-x}
+.right .mid,.right .near{background-position:0 100%;background-repeat:repeat-x}
+.left .mid{background-image:url(/images/home-sky/mid-left.svg)}
+.left .near{background-image:url(/images/home-sky/near-left.svg)}
+.right .mid{background-image:url(/images/home-sky/mid-right.svg)}
+.right .near{background-image:url(/images/home-sky/near-right.svg)}
+
+.sun,.lowSun,.moon{position:absolute;border-radius:50%}
+.sun{width:210px;height:210px;top:14px;left:calc(50% - var(--w)/2 - 74px);background:#ffe9a3;box-shadow:0 0 0 22px #fff3c850,0 0 0 48px #fff3c838}
+.lowSun{width:250px;height:250px;bottom:3390px;right:calc(35% - 125px);background:#ef6a3c;box-shadow:0 0 0 26px #f48d5148,0 0 0 60px #f48d5130}
+.moon{width:80px;height:80px;top:63.4%;left:calc(48% - 40px);background:radial-gradient(circle at 72% 40%,#0000 0 56%,#ffeec2 57%);transform:rotate(-28deg)}
+
+.depth{position:absolute}
+.cloud{display:block;width:100%;height:auto;overflow:visible}
+.under{fill:var(--lo)}.top{fill:var(--hi)}
+.brush{fill:none;stroke:var(--lo);stroke-width:4;stroke-linecap:round}
+.day{--hi:#fffaf0;--lo:#cfe6ec}
+.warm{--hi:#fff1d8;--lo:#efc3a0}
+.dusk{--hi:#f7b98a;--lo:#c4745a}
+.night{--hi:#9b7470;--lo:#745a62}
+
+.flock{position:absolute;top:4px;left:0;transform:translateX(calc(50vw + 40px))}
+.wing{fill:#fffdf4;transform-box:view-box;transform-origin:58px 49px}
+.back{fill:#c9dde4}
+.swallows{position:absolute;fill:#4b2f33}
+.sw1{right:0;top:41%}
+.sw2{left:66px;top:43.4%}
+.kite{position:absolute;right:152px;bottom:3462px}
+.kite g{transform-origin:86px 34px}
+.stars{position:absolute;fill:#ffe9b8}
+.starsL{right:0;top:60%;opacity:.8}
+.starsR{left:0;top:60%;opacity:.8}
+
+.roofline{position:absolute;bottom:0;left:0;right:0;height:110px;background:url(/images/home-sky/roofline.svg) 0 100% no-repeat}
+.roofline i{position:absolute;right:225px;bottom:0;width:110px;height:285px;background:url(/images/home-sky/landmark.svg) 50% 0/110px 420px no-repeat}
+
+.kerb{position:absolute;bottom:calc(100% - 13px);height:640px;background-repeat:no-repeat}
+.kerbL{left:0;right:calc(50% + var(--w)/2);background-image:url(/images/home-sky/kerb-left.svg);background-position:100% 100%}
+.kerbR{right:0;left:calc(50% + var(--w)/2);background-image:url(/images/home-sky/kerb-right.svg);background-position:0 100%}
+.cub{display:none}
+
+@media(prefers-reduced-motion:no-preference){
+  .cloud,.flock,.wing,.swallows,.kite g{animation-play-state:paused}
+  .cloud{animation:drift 90s ease-in-out infinite alternate}
+  .flock{animation:cross 95s linear -46s infinite}
+  .wing{animation:beat .62s ease-in-out infinite alternate}
+  .swallows{animation:glide 26s ease-in-out infinite alternate}
+  .kite g{animation:sway 6s ease-in-out infinite alternate}
+  .sky [data-scene]:not([data-awake]) :is(.cloud,.flock,.wing,.swallows,.kite g){animation-play-state:paused}
+  @supports(animation-timeline:view()){
+    .depth{animation:lag linear both;animation-timeline:view()}
+    .sun{animation:sink linear both;animation-timeline:scroll();animation-range:0 700px}
+  }
+}
+@keyframes drift{from{transform:translateX(-34px)}to{transform:translateX(34px)}}
+@keyframes cross{from{transform:translateX(-340px)}to{transform:translateX(100vw)}}
+@keyframes beat{from{transform:scaleY(1)}to{transform:scaleY(-.5)}}
+@keyframes glide{from{transform:translate(-26px,16px)}to{transform:translate(22px,-14px)}}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(6deg) translateY(-5px)}}
+@keyframes lag{from{transform:translateY(-36px)}to{transform:translateY(36px)}}
+@keyframes sink{to{transform:translateY(120px)}}
+
+@media(max-width:1200px){.roofline i{right:150px}}
+@media(max-width:1000px){
+  .side,.kerb{display:none}
+  .dome{height:240px}
+  .sun{width:124px;height:124px;top:20px;left:-22px;box-shadow:0 0 0 13px #fff3c850,0 0 0 28px #fff3c838}
+  .roofline{height:80px;background-size:auto 80px}
+  .roofline i{right:-2px;height:215px;width:100px;background-size:88px 336px}
+  .dome .depth{zoom:.62}.dome .depth:nth-child(2){display:none}
+  .flock{zoom:.7}
+  .cub{display:block;position:absolute;right:26px;bottom:14px;width:100px;height:62px;background:url(/images/home-sky/cub.svg)}
+}

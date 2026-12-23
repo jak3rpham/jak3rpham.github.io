@@ -8,6 +8,7 @@ import { useSeen } from "../hooks";
 import { SiteBar } from "@/components/frame/Frame";
 import { LabSwitch } from "../LabSwitch";
 import { Clip, ReelLoop } from "../ReelLoop";
+import { Kerb, Roofline, Sky } from "./Sky";
 import s from "./ChungCu.module.css";
 
 const FLOORS = [
@@ -53,10 +54,12 @@ export function ChungCu({ lab = false }: { lab?: boolean }) {
   const [reel, setReel] = useState(false);
   const [film, setFilm] = useState<{ yt: string; title: string } | null>(null);
   return <>{!lab && <SiteBar />}<main id="content" tabIndex={-1} ref={root} className={`${s.page} ${lab ? "" : s.live}`}>
+    <Sky />
     <nav className={s.lift} aria-label="Floors">{FLOORS.map(f => <a key={f.id} href={`#${f.id}`} aria-label={f.t} title={f.t} aria-current={on === f.id ? "true" : undefined}>{f.n}</a>)}</nav>
 
     <section id="roof" className={s.roof}>
       <div className={s.skyline}>
+        <Roofline />
         <div className={s.tanks} aria-hidden="true"><span /><span /><span /></div>
         <div className={s.letters} aria-label="Tatsuki">{"TATSUKI".split("").map((c, i) => <b key={i} aria-hidden="true">{c}</b>)}</div>
       </div>
@@ -120,7 +123,7 @@ export function ChungCu({ lab = false }: { lab?: boolean }) {
         <ul className={s.boxes}>{[{ t: CONTACT.email, href: `mailto:${CONTACT.email}` }, { t: CONTACT.phone, href: "tel:+84398812349" }, ...CONTACT.links].map(l => <li key={l.t}><a href={l.href} {...ext(l.href)}>{l.t}</a></li>)}</ul>
       </footer>
     </div>
-    <div className={s.street} aria-hidden="true" />
+    <div className={s.street} aria-hidden="true"><Kerb /></div>
     <VideoLightbox sources={reel ? REEL.full : null} poster={REEL.fullPoster} title="Tatsuki reel 2026" onClose={() => setReel(false)} />
     <VideoLightbox videoId={film?.yt ?? null} title={film?.title} onClose={() => setFilm(null)} />
     {lab && <LabSwitch on="b" />}
