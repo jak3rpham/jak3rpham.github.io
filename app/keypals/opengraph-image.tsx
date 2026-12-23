@@ -11,6 +11,6 @@ export default function Image() {
     title: "Keypals",
     accent: "a cat on your keys",
     subtitle: "A 3D cat that lives on your desktop and plays a sound for every key you press.",
-    stats: [["17", "Cat coats"], ["30", "Animations"], ["10", "Sound presets"], ["0", "Accounts needed"]],
+    stats: [["17", "Cat coats"], ["30", "Animations"], ["10", "Sound presets"]],
   });
 }

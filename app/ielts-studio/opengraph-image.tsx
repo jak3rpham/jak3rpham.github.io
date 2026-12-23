@@ -15,7 +15,6 @@ export default function Image() {
       ["23", "Question types"],
       ["2", "Mock tests"],
       ["13", "Grammar lessons"],
-      ["14", "Vocabulary topics"],
     ],
   });
 }

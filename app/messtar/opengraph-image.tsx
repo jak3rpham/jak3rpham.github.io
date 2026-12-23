@@ -11,6 +11,6 @@ export default function Image() {
     title: "Messtar",
     accent: "checked readings",
     subtitle: "An astrology app I built, covering six traditions.",
-    stats: [["6", "Traditions"], ["130", "Checks vs NASA JPL"], ["78", "Tarot cards"], ["2", "Languages"]],
+    stats: [["6", "Traditions"], ["130", "Checks vs NASA JPL"], ["78", "Tarot cards"]],
   });
 }
