@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-export function Loop({ src, poster, label, once = false, className }: { src: string; poster: string; label: string; once?: boolean; className?: string }) {
+export function Loop({ src, poster, label, once = false, className, style }: { src: string; poster: string; label: string; once?: boolean; className?: string; style?: CSSProperties }) {
   const ref = useRef<HTMLVideoElement>(null);
   const held = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -27,7 +27,7 @@ export function Loop({ src, poster, label, once = false, className }: { src: str
   };
 
   return (
-    <button type="button" className={className} onClick={toggle} aria-label={`${playing ? "Pause" : "Play"}: ${label}`}>
+    <button type="button" className={className} style={style} onClick={toggle} aria-label={`${playing ? "Pause" : "Play"}: ${label}`}>
       <video ref={ref} src={src} poster={poster} muted playsInline loop={!once} preload="metadata" aria-hidden="true" tabIndex={-1} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
     </button>
   );

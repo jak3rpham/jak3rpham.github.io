@@ -84,7 +84,7 @@ export function Keypals() {
   return <><SiteBar project={WORK.keypals} />
     <main id="content" tabIndex={-1} className={s.desk}>
       <section id="hero" className={s.hero}>
-        <Loop once className={s.heroFilm} src={`${VID}/hero.mp4`} poster={`${IMG}/hero-poster.webp`} label="a 3D cat climbs onto a keyboard" />
+        <Loop once className={s.heroFilm} style={{ viewTransitionName: "door-keypals" }} src={`${VID}/hero.mp4`} poster={`${IMG}/hero-poster.webp`} label="a 3D cat climbs onto a keyboard" />
         <div className={s.heroCopy}>
           <h1 className={s.sr}>Keypals</h1>
           <Name play={play} />

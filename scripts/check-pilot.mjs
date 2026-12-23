@@ -66,7 +66,13 @@ const doors = async () => {
   for (let i = 0; i < n; i++) {
     const p = await browser.newPage({ viewport: { width: i % 2 ? 390 : 1440, height: 900 } });
     watch(p, "doors");
-    await p.addInitScript(() => addEventListener("pagereveal", e => { window.door = !!e.viewTransition; }));
+    await p.addInitScript(() => addEventListener("pagereveal", e => {
+      window.door = false;
+      e.viewTransition?.ready.then(() => {
+        const parts = document.getAnimations().map(a => a.effect.pseudoElement || "");
+        window.door = ["old", "new"].every(k => parts.includes(`::view-transition-${k}(door-keypals)`));
+      }, () => {});
+    }));
     await p.goto(`${base}/`, { waitUntil: "load" }); await p.waitForTimeout(300);
     await p.getByRole("link", { name: "Explore Keypals" }).last().click(); await p.waitForURL(/keypals/); await p.waitForTimeout(700);
     go += await p.evaluate(() => +window.door);
@@ -75,6 +81,17 @@ const doors = async () => {
     await p.close();
   }
   ok(`window opens into Keypals ${go}/${n} and back ${back}/${n}`, go === n && back === n);
+};
+const narrow = async () => {
+  for (const font of ["", "Courier New"]) for (const width of [320, 360, 390]) {
+    const p = await browser.newPage({ viewport: { width, height: 800 } });
+    await p.goto(`${base}/keypals.html`, { waitUntil: "load" });
+    if (font) await p.addStyleTag({ content: `header,header *{font-family:"${font}"!important}` });
+    const gap = await p.evaluate(() => { const [n, v] = document.querySelector("header").querySelectorAll(":scope > a, :scope > nav"); return Math.round(v.getBoundingClientRect().left - n.getBoundingClientRect().right); });
+    const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    ok(`bar fits ${width}px ${font} (gap ${gap}, overflow ${over})`, gap >= 6 && over <= 0);
+    await p.close();
+  }
 };
 const reduced = async route => {
   const c = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
@@ -85,6 +102,7 @@ const reduced = async route => {
 };
 await Promise.all([desk(), home()]);
 await doors();
+await narrow();
 await Promise.all([reduced("keypals.html"), reduced("")]);
 await browser.close();
 if (fails.length) { console.log("failed:", fails); process.exit(1); }
