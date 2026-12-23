@@ -3,19 +3,13 @@ import { ogCard, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/ogCard";
 export const dynamic = "force-static";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const alt = "Video reel — TVCs, brand films, music videos";
+export const alt = "Films by Pham Ngoc Thanh (Tatsuki)";
 
 export default function Image() {
   return ogCard({
-    eyebrow: "Reel · TVC · Brand · Events",
-    title: "Video &",
-    accent: "brand",
-    subtitle: "End-to-end production: TVCs, brand films, event recaps, music videos, explainers.",
-    stats: [
-      ["2", "Top 1 TVCs"],
-      ["7", "Formats"],
-      ["EN", "/ VI"],
-      ["HCMC", "Vietnam"],
-    ],
+    eyebrow: "Pham Ngoc Thanh (Tatsuki)",
+    title: "Films",
+    subtitle: "Commercials, music videos, event videos and shorts I've worked on, mostly as the editor.",
+    stats: [],
   });
 }

@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
-import { VideoStory } from "@/components/stories/CreativeStories";
+import { Barlow_Condensed, League_Gothic } from "next/font/google";
+import { Video } from "@/components/noir/Video";
+
+const display = League_Gothic({ subsets: ["latin", "vietnamese"], weight: "400", variable: "--f-display" });
+const text = Barlow_Condensed({ subsets: ["latin", "vietnamese"], weight: ["400", "600", "800"], variable: "--f-text" });
+
+const title = "Films by Pham Ngoc Thanh (Tatsuki)";
+const description = "Commercials, music videos, event videos and shorts I've worked on, mostly as the editor.";
+
 export const metadata: Metadata = {
-  title: "Video Reel · TVCs, brand films, explainers · Pham Ngoc Thanh (Tatsuki)",
-  description:
-    "Video and brand production reel by format: TVCs, commercial explainers, music videos, events, campaigns. Two-time Top 1 TVC at Business Challenge. Pham Ngoc Thanh (Tatsuki).",
+  title,
+  description,
   alternates: { canonical: "/video" },
-  openGraph: { type: "article", url: "/video", title: "Video Reel · TVCs, brand films, explainers · Pham Ngoc Thanh (Tatsuki)", description: "Video and brand production reel by format: TVCs, commercial explainers, music videos, events, campaigns. Two-time Top 1 TVC at Business Challenge. Pham Ngoc Thanh (Tatsuki)." },
-  twitter: { card: "summary_large_image", title: "Video Reel · TVCs, brand films, explainers · Pham Ngoc Thanh (Tatsuki)", description: "Video and brand production reel by format: TVCs, commercial explainers, music videos, events, campaigns. Two-time Top 1 TVC at Business Challenge. Pham Ngoc Thanh (Tatsuki)." },
+  openGraph: { type: "article", url: "/video", title, description },
+  twitter: { card: "summary_large_image", title, description },
 };
-export default function Page() { return <VideoStory />; }
+
+export default function Page() { return <div className={`${display.variable} ${text.variable}`}><Video /></div>; }
