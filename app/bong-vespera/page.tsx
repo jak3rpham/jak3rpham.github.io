@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Grenze, Grenze_Gotisch } from "next/font/google";
+import f from "./fonts.module.css";
+import { preloadFonts } from "@/lib/preloadFonts";
 import { Bong } from "@/components/noir/Bong";
 
-const display = Grenze_Gotisch({ subsets: ["latin", "vietnamese"], variable: "--f-display" });
-const text = Grenze({ subsets: ["latin", "vietnamese"], weight: ["400", "600", "800"], variable: "--f-text" });
 
 const title = "Bóng Vespera · AI ad campaign · Pham Ngoc Thanh (Tatsuki)";
 const description = "A fictional mobile RPG ad campaign made in six hours with four AI models. Pham Ngoc Thanh (Tatsuki).";
@@ -16,4 +15,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export default function Page() { return <div className={`${display.variable} ${text.variable}`}><Bong /></div>; }
+export default function Page() {
+  preloadFonts(["grenze-gotisch-100-900-vietnamese", "grenze-gotisch-100-900-latin", "grenze-400-vietnamese", "grenze-400-latin", "grenze-600-vietnamese", "grenze-600-latin", "grenze-800-vietnamese", "grenze-800-latin"]);
+  return <div className={f.fonts}><Bong /></div>;
+}

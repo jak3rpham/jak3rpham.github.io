@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Bagel_Fat_One, National_Park } from "next/font/google";
+import f from "./fonts.module.css";
+import { preloadFonts } from "@/lib/preloadFonts";
 import { Keypals } from "@/components/desk/Keypals";
 
-const text = National_Park({ subsets: ["latin"], variable: "--f-text" });
-const display = Bagel_Fat_One({ weight: "400", subsets: ["latin"], variable: "--f-display" });
 
 const title = "Keypals case study · A 3D desktop cat with a sound for every key · Pham Ngoc Thanh";
 const description =
@@ -17,4 +16,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export default function Page() { return <div className={`${text.variable} ${display.variable}`}><Keypals /></div>; }
+export default function Page() {
+  preloadFonts(["national-park-200-800-latin", "bagel-fat-one-400-latin-559d"]);
+  return <div className={f.fonts}><Keypals /></div>;
+}

@@ -1,34 +1,9 @@
 import type { Metadata } from "next";
-import {
-  Outfit,
-  Bricolage_Grotesque,
-  Noto_Serif_JP,
-  DM_Mono,
-} from "next/font/google";
+import f from "./fonts.module.css";
 import { SITE_URL, PERSON } from "@/lib/site";
 import { SiteChrome } from "@/components/SiteChrome";
 import "./globals.css";
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-outfit",
-});
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-bricolage",
-});
-const notoSerifJP = Noto_Serif_JP({
-  subsets: ["latin"],
-  weight: ["600", "700", "900"],
-  variable: "--font-noto-serif-jp",
-});
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-dm-mono",
-});
 
 const TITLE = "Pham Ngoc Thanh (Tatsuki) · Growth, AI & Creative";
 const DESCRIPTION =
@@ -105,7 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${bricolage.variable} ${notoSerifJP.variable} ${dmMono.variable}`}
+      className={f.fonts}
     >
       <body>
         {/* Person graph: this is the page an "who is Pham Ngoc Thanh" query resolves to,

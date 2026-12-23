@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { Fraunces, Hanken_Grotesk, Patrick_Hand } from "next/font/google";
+import f from "./fonts.module.css";
+import { preloadFonts } from "@/lib/preloadFonts";
 import { Ielts } from "@/components/desk/Ielts";
 
-const text = Hanken_Grotesk({ subsets: ["latin"], variable: "--f-text" });
-const display = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--f-display" });
-const pen = Patrick_Hand({ weight: "400", subsets: ["latin"], variable: "--f-pen" });
 
 const title = "IELTS Studio · An IELTS practice site with AI-graded writing · Pham Ngoc Thanh";
 const description =
@@ -18,4 +16,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export default function Page() { return <div className={`${text.variable} ${display.variable} ${pen.variable}`}><Ielts /></div>; }
+export default function Page() {
+  preloadFonts(["hanken-grotesk-100-900-latin", "fraunces-100-900-italic-latin", "fraunces-100-900-latin", "patrick-hand-400-latin"]);
+  return <div className={f.fonts}><Ielts /></div>;
+}

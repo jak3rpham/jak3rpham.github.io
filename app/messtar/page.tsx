@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Alegreya_Sans, Old_Standard_TT } from "next/font/google";
+import f from "./fonts.module.css";
+import { preloadFonts } from "@/lib/preloadFonts";
 import { Messtar } from "@/components/desk/Messtar";
 
-const text = Alegreya_Sans({ weight: ["400", "500", "700", "800"], subsets: ["latin", "vietnamese"], variable: "--f-text" });
-const display = Old_Standard_TT({ weight: "400", subsets: ["latin", "vietnamese"], variable: "--f-display" });
 
 const title = "Messtar, an astrology app · Pham Ngoc Thanh";
 const description =
@@ -17,4 +16,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export default function Page() { return <div className={`${text.variable} ${display.variable}`}><Messtar /></div>; }
+export default function Page() {
+  preloadFonts(["alegreya-sans-400-vietnamese", "alegreya-sans-400-latin", "alegreya-sans-500-vietnamese", "alegreya-sans-500-latin", "alegreya-sans-700-vietnamese", "alegreya-sans-700-latin", "alegreya-sans-800-vietnamese", "alegreya-sans-800-latin", "old-standard-tt-400-vietnamese", "old-standard-tt-400-latin"]);
+  return <div className={f.fonts}><Messtar /></div>;
+}

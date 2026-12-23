@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, League_Gothic } from "next/font/google";
+import f from "./fonts.module.css";
+import { preloadFonts } from "@/lib/preloadFonts";
 import { Video } from "@/components/noir/Video";
 
-const display = League_Gothic({ subsets: ["latin", "vietnamese"], weight: "400", variable: "--f-display" });
-const text = Barlow_Condensed({ subsets: ["latin", "vietnamese"], weight: ["400", "600", "800"], variable: "--f-text" });
 
 const title = "Films by Pham Ngoc Thanh (Tatsuki)";
 const description = "Commercials, music videos, event videos and shorts I've worked on, mostly as the editor.";
@@ -16,4 +15,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export default function Page() { return <div className={`${display.variable} ${text.variable}`}><Video /></div>; }
+export default function Page() {
+  preloadFonts(["league-gothic-400-wdth-vietnamese", "league-gothic-400-wdth-latin", "barlow-condensed-400-vietnamese", "barlow-condensed-400-latin", "barlow-condensed-600-vietnamese", "barlow-condensed-600-latin", "barlow-condensed-800-vietnamese", "barlow-condensed-800-latin"]);
+  return <div className={f.fonts}><Video /></div>;
+}
