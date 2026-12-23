@@ -5,7 +5,7 @@ import { InnerChrome } from "./InnerChrome";
 import { usePathname } from "next/navigation";
 
 /** Pages already moved to the one-style-per-page design. The rest keep the old chrome. */
-const FRAMED = ["/", "/keypals", "/aru-otoko"];
+const FRAMED = ["/", "/keypals", "/aru-otoko", "/bong-vespera"];
 
 export function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname().replace(/\.html$/, "").replace(/(.)\/$/, "$1").replace(/^\/index$/, "/");
