@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { REEL } from "@/components/home/HeroReel";
 import { VideoLightbox } from "@/components/VideoLightbox";
-import { ABOUT, ARU_YT, CHART, CHART_NOTE, CONTACT, FACTS, FILMS, NUMBERS, WORK, ext, type Work } from "@/lib/lab/content";
+import { ABOUT, ARU_YT, CHART, CHART_NOTE, CONTACT, FACTS, FILMS, NUMBERS, ROLE, WORK, ext, type Work } from "@/lib/lab/content";
 import { thumb } from "@/lib/videoData";
 import { useSeen } from "../hooks";
 import { SiteBar } from "@/components/frame/Frame";
@@ -62,7 +62,7 @@ export function ChungCu({ lab = false }: { lab?: boolean }) {
       <div className={s.terrace}>
         <div className={s.banner}><h1>Ideas into actual things.</h1></div>
         <div className={s.screen}><ReelLoop /><button onClick={() => setReel(true)}>Watch the reel</button></div>
-        <div className={s.board}><p>I direct AI, connect disciplines, and make things happen.</p><ul>{FLOORS.slice(1).map(f => <li key={f.id}><a href={`#${f.id}`}><b>{f.n}</b>{f.t}</a></li>)}</ul></div>
+        <div className={s.board}><p>I direct AI, connect disciplines, and make things happen.</p><p className={s.now}>Now: {ROLE}</p><ul>{FLOORS.slice(1).map(f => <li key={f.id}><a href={`#${f.id}`}><b>{f.n}</b>{f.t}</a></li>)}</ul></div>
       </div>
     </section>
 
@@ -78,7 +78,7 @@ export function ChungCu({ lab = false }: { lab?: boolean }) {
       </section>
 
       <section id="terra" className={`${s.floor} ${s.office}`}>
-        <a data-in className={`${s.sign} ${s.sTerra}`} href={WORK.terra.href}><h2>terra</h2><span>One brand. Many moving parts.</span></a>
+        <a data-in className={`${s.sign} ${s.sTerra}`} href={WORK.terra.href}><h2>terra</h2></a>
         <div className={s.glass}>
           <a className={s.long} href={WORK.terra.href} aria-label="Inside the terra work"><img src="/images/terra-outsourcing-preview.webp" alt="terra outsourcing landing page" loading="lazy" /></a>
           <div className={s.figures}><p>{WORK.terra.line}</p><dl>{NUMBERS.map(x => <div key={x.t}><dd>{x.n.replace("→", "to").replace("×", "x")}</dd><dt>{x.t}</dt></div>)}</dl></div>
@@ -100,7 +100,7 @@ export function ChungCu({ lab = false }: { lab?: boolean }) {
           <button id="aru" className={s.film} style={{ viewTransitionName: "door-aru" }} onClick={() => setFilm({ yt: ARU_YT, title: "Aru Otoko" })} aria-label="Play Aru Otoko, 33 seconds"><img src="/images/aru-otoko/poster/poster-horizontal.webp" alt="Aru Otoko, a man in a dark coat above a city at dusk" loading="lazy" /><span>Play the film</span></button>
           <a className={s.poster} href={WORK.aru.href} aria-label="Behind the film"><img src="/images/aru-otoko/poster/poster-vertical.webp" alt="Aru Otoko vertical poster" loading="lazy" /></a>
         </div>
-        <div className={s.stubs}><a href={WORK.bong.href}><b>{WORK.bong.name}</b>{WORK.bong.line}<u>{WORK.bong.cta}</u></a><a href={WORK.aru.href}><b>{WORK.aru.name}</b>How the frames became a film.<u>{WORK.aru.cta}</u></a></div>
+        <div className={s.stubs}><a href={WORK.bong.href}><b>{WORK.bong.name}</b>{WORK.bong.line}<u>{WORK.bong.cta}</u></a><a href={WORK.aru.href}><b>{WORK.aru.name}</b><u>{WORK.aru.cta}</u></a></div>
         <div id="video" className={s.tvs}>{FILMS.map(f => <button key={f.yt} onClick={() => setFilm({ yt: f.yt, title: f.title })}><span className={s.tv}><img src={thumb(f.yt)} alt="" loading="lazy" /></span>{f.title}</button>)}</div>
         <a className={s.plate} href="/video">All films</a>
       </section>

@@ -90,7 +90,7 @@ export const SOURCES: Source[] = [
     usedInEdit: true,
     imgPrompt: `Tight low-angle shot cropped knee-down of a young man walking on a wet city sidewalk at dusk: dark charcoal tapered trousers and scuffed dark brown leather boots, long dark charcoal-grey wool overcoat hem swaying at top edge. One boot lifting mid-step, wet asphalt reflecting warm amber streetlight, shallow depth.`,
     motPrompt: `Legs stride forward with firm, purposeful weight, boots hitting wet pavement each step, puddle splashes, overcoat hem swaying. Fast city blur rushing past behind. Camera tracks low alongside, brisk pace. Energetic driving rhythm, fluid motion, no stutter.`,
-    note: "The one set piece. Split to 151 frames so scroll drives his footfalls.",
+    note: "Split into 151 frames, so scrolling drives his footsteps.",
   },
   {
     id: "s01",
@@ -102,7 +102,7 @@ export const SOURCES: Source[] = [
     usedInEdit: true,
     imgPrompt: `Back view from behind the character, camera directly behind him at street level, we see only his back, face NOT visible. A young man walking away from camera down a narrow city street at dusk, seen entirely from behind: long dark charcoal-grey wool overcoat open, dark charcoal trousers, scuffed dark brown boots, short black hair, hands in overcoat pockets, shoulders slightly hunched. Full body / medium-wide, centered, deep one-point perspective, faint haze, wet asphalt catching warm amber streetlight. No three-quarter angle, no front of body visible.`,
     motPrompt: `He walks forward with steady grounded weight, not slow, overcoat hem trailing. City rushes behind: traffic streaking, pedestrians fast, lights flickering. Camera follows briskly behind. Grounded anchor amid fast urban motion. Fluid motion, no stutter.`,
-    note: "Camera angle had to open the prompt or the model drew him front-on.",
+    note: "He walks away down a narrow street at dusk.",
   },
   {
     id: "s02",
@@ -114,7 +114,7 @@ export const SOURCES: Source[] = [
     usedInEdit: false,
     imgPrompt: `${WARDROBE} He stands mid-frame among a rush-hour crowd on a city sidewalk, other pedestrians as soft motion-blurred light streaks while he stays sharp and grounded, isolated. Eye-level, shallow depth, warm amber and charcoal tones, faint bloom on distant signage.`,
     motPrompt: `Dense rush-hour crowd streaks past rapidly both directions as fast light trails; traffic and signage blur with speed. He walks forward at a normal steady walking pace, clear deliberate steps, grounded, not slow. Quick handheld camera energy. Fluid motion, no stutter.`,
-    note: `Generated, left out of the cut. "Single steady figure in fast flow" first dragged him into slow motion; "normal steady walking pace, grounded, not slow" fixed it.`,
+    note: "The first prompt gave slow motion, until it asked for a normal walking pace.",
   },
   {
     id: "s03",
@@ -126,7 +126,7 @@ export const SOURCES: Source[] = [
     usedInEdit: false,
     imgPrompt: `Low-angle shot of a young man's legs and lower body walking across a wet city crossing, dark charcoal trousers, scuffed dark brown boots, overcoat hem swaying, same outfit. Reflection stretched on rain-slicked road, streetlight reflections warped in warm amber and deep brown, overhead wires across dark dusk sky.`,
     motPrompt: `Legs stride briskly across a busy wet crossing, overcoat hem swaying, cars rushing past close behind with streaking headlights, reflections rippling fast in wet road, crowds moving quickly. Energetic urban pace. Fast camera tilt following the walk. Fluid motion, no stutter.`,
-    note: "Generated, left out. Legs-only, no face, which made it a poor first frame for a chain into S4.",
+    note: "With no face in frame, it was a poor starting point for the next shot.",
   },
   {
     id: "s04",
@@ -138,7 +138,7 @@ export const SOURCES: Source[] = [
     usedInEdit: true,
     imgPrompt: `${WARDROBE} He is slowing to a stop on a quiet stretch of sidewalk, slightly high angle, city stretching behind him, warm haze, isolated pool of amber light around him, everything else dim charcoal. Contemplative.`,
     motPrompt: `He slows and stops, the one still point, overcoat settling, while city keeps rushing fast: traffic streaking, steam venting, crowds hurrying past in blur. Camera cranes up briskly. Contrast between his stillness and fast world. Fluid motion, no stutter.`,
-    note: "Generated independently, not chained from S3. The transition became the edit's problem.",
+    note: "Generated on its own, so the edit had to make the join.",
   },
   {
     id: "s05",
@@ -150,7 +150,7 @@ export const SOURCES: Source[] = [
     usedInEdit: false,
     imgPrompt: `${WARDROBE} He sits alone on a rooftop edge at dusk, from behind and side (3/4), sprawling warm-amber city below and beyond, dark charcoal sky, wind in hair and overcoat, small against vast city.`,
     motPrompt: `He sits still on rooftop edge while vast city rushes below, fast traffic light-trails streaking, signage flickering, distant trains moving. Wind whips hair and overcoat briskly. Camera pushes in steadily. Stillness against restless city. Fluid motion, no stutter.`,
-    note: "Generated, left out of the final cut.",
+    note: "Alone above the city, and left out of the final cut.",
   },
   {
     id: "s06",
@@ -174,7 +174,7 @@ export const SOURCES: Source[] = [
     usedInEdit: true,
     imgPrompt: `A young man, mid-20s, short black hair, long dark charcoal-grey wool overcoat over black crew-neck, same person every shot. Close-up 3/4 of face, eyes lowered, tired and searching, warm amber rim light one side, deep charcoal shadow other side with visible halftone dots, faint city-light reflection in eyes, lips slightly parted. Overcoat collar and crew-neck visible at bottom edge. City bokeh softly framing both sides.`,
     motPrompt: `Face still and tired, eyes lowered, calm center. Behind him out-of-focus city lights streak and rush fast, blurred traffic and crowds moving quickly. Steady push-in on face; slow blink; lips part faintly as if exhaling. Stillness against fast blurred motion behind. No stutter.`,
-    note: "The hardest shot, and the most regenerated. Identity had to survive a face filling the frame.",
+    note: "The most regenerated shot. His face had to hold up this close.",
   },
   {
     id: "s08",
@@ -186,7 +186,7 @@ export const SOURCES: Source[] = [
     usedInEdit: true,
     imgPrompt: `Static wide establishing shot of a city skyline at night from a low angle, warm amber building lights, dark charcoal sky, quiet and still, calm cinematic composition. Subtle chromatic aberration only on outer edges. No rainbow glow, no lens flare.`,
     motPrompt: `Static wide shot of city skyline at night. Slow steady camera push-in. Distant traffic moves, headlight/taillight trails flowing steadily, scattered windows flicker faintly. Calm restrained. Fluid motion, no stutter, NO flashing, NO bursts of light, NO rainbow effects.`,
-    note: "Opens the edit, planned as a late establishing shot, moved to the front by the edit.",
+    note: "Planned for later in the film, then moved to the front.",
   },
   {
     id: "s09",
@@ -198,7 +198,7 @@ export const SOURCES: Source[] = [
     usedInEdit: true,
     imgPrompt: `Pure side-profile view, young man walking horizontally across frame right to left, body in profile so camera sees only side of head and one cheek, NOT chest or front. Exact 90-degree side angle, like a tracking shot filmed from the sidewalk beside him. Framing shoulders up only, tight head-and-shoulders crop. Short black hair, overcoat collar over black crew-neck at bottom edge. Looks straight ahead in walking direction. Shallow DoF, soft focus falloff, warm amber city bokeh.`,
     motPrompt: `Pure side profile, shoulders up, camera tracks alongside keeping exact side angle. Walks briskly right to left, gaze forward, shoulders bobbing quick steady rhythm, hair bouncing each step. Blurred city rushing behind in soft focus. Locked 90-degree profile. Brisk driving rhythm, fluid motion, no stutter.`,
-    note: "A front-facing face reference fought the 90° angle, pulling his head back toward the lens. Lowering reference strength was the only way through.",
+    note: "A front-facing reference photo pulled his head toward the lens, until its strength was lowered.",
   },
   {
     id: "s10",
@@ -208,7 +208,7 @@ export const SOURCES: Source[] = [
     still: `${S}/s10-burning.webp`,
     youtube: "90ThrbyEKk8",
     usedInEdit: true,
-    note: "Not in the handover at all, it emerged in the build and became the ending. The model rendered 'energy' as buildings erupting in gold light; instead of fighting it, the edit kept it as the turn. The clip morphs on its own from a calm street to fire to a car-interior POV.",
+    note: "A prompt about energy came back as fire, and it became the ending.",
   },
 ];
 
@@ -243,15 +243,15 @@ export type Cut = {
  * assert a frame-exact cut.
  */
 export const CUTS: Cut[] = [
-  { index: 0, source: "s08", label: "S8", speed: 2.0, note: "Skyline. Opens the video, sped to a rush." },
-  { index: 1, source: "s00", label: "S0", speed: 2.0, note: "The walk, doubled, boots hammering the pavement." },
-  { index: 2, source: "s01", label: "S1", speed: 1.3, note: "Back view, only nudged faster." },
-  { index: 3, source: "s09", label: "S09", speed: 1.6, note: "The profile the old plan said never made the cut." },
-  { index: 4, source: "compound", label: "Compound clip1", speed: 1.0, note: "A compound clip, sources stacked and treated as one.", construct: true },
-  { index: 5, source: "s04", label: "S4", speed: 1.0, note: "The stop. The one beat left at natural speed." },
-  { index: 6, source: "s06", label: "S6", speed: 1.0, note: "Vending machine, the city with no one in it." },
+  { index: 0, source: "s08", label: "S8", speed: 2.0, note: "Opens the video, sped to a rush." },
+  { index: 1, source: "s00", label: "S0", speed: 2.0, note: "Doubled, boots hammering the pavement." },
+  { index: 2, source: "s01", label: "S1", speed: 1.3, note: "Only nudged faster." },
+  { index: 3, source: "s09", label: "S09", speed: 1.6, note: "The camera tracks alongside him." },
+  { index: 4, source: "compound", label: "Compound clip", speed: 1.0, note: "Several sources stacked and treated as one.", construct: true },
+  { index: 5, source: "s04", label: "S4", speed: 1.0, note: "He stops, and the clip runs at its natural speed." },
+  { index: 6, source: "s06", label: "S6", speed: 1.0, note: "The city carries the shot without him." },
   { index: 7, source: "fx", label: "Special effects", speed: 1.0, note: "An effects layer over the turn into the climax.", construct: true },
-  { index: 8, source: "s07", label: "S7", speed: 1.6, note: "Close-up, sped so the face still reads as the calm center." },
+  { index: 8, source: "s07", label: "S7", speed: 1.6, note: "Sped up, and the face still reads as the calm center." },
   { index: 9, source: "s10", label: "S10", speed: 1.0, note: "The city erupts into gold, the climax." },
   { index: 10, source: "s10", label: "S10", speed: 1.0, note: "Held on the burning street as the track resolves." },
 ];
@@ -282,12 +282,12 @@ export const ASSET_S00 = {
 export const REFERENCES = [
   {
     src: "/images/aru-otoko/references/ref-01-skyline-amber.webp",
-    label: "Colour + city",
+    label: "Colour and city",
     note: "Amber dusk skyline. Fixed the palette before a single shot was generated.",
   },
   {
     src: "/images/aru-otoko/references/ref-02-street-corner.webp",
-    label: "Linework + halftone",
+    label: "Linework and halftone",
     note: "Ben-day shadow texture and ink weight, straight from the source.",
   },
   {
@@ -298,7 +298,7 @@ export const REFERENCES = [
 ];
 
 export const REFERENCE_CREDIT =
-  "Style references: Spider-Man: Into the Spider-Verse / Across the Spider-Verse © Sony Pictures Animation. Grade / mood reference: the films of Wong Kar-wai. Reproduced here to document generation input.";
+  "Style references: Spider-Man: Into the Spider-Verse and Across the Spider-Verse, © Sony Pictures Animation, and the films of Wong Kar-wai.";
 
 export const PIPELINE = [
   { label: "TRACK", sub: "33s cut", note: "The only fixed constraint. 136 BPM. Everything downstream bends to it." },
@@ -326,49 +326,10 @@ export const TIMESPAN = [
 
 export type Learning = { k: string; title: string; body: string };
 
-/** Craft learnings from touching every edge of this pipeline, the real limits of the
- *  tools, not a thesis. The fixed-clip lesson leads; speed-matching is a plain edit note. */
 export const LEARNINGS: Learning[] = [
-  {
-    k: "一",
-    title: "The model only makes about five seconds",
-    body: "Seedance returns a fixed ~5.04-second clip every time. Ask for 2, ask for 8, it returns five. Length is never yours to choose at generation, the long beats are built by compounding downstream, the short ones by trimming.",
-  },
-  {
-    k: "二",
-    title: "Consistency has to survive time, not just a frame",
-    body: "Each generation is a new person matching a description. Holding one man together across the shots took a wardrobe canon in text, three face photographs as anchors, and a single grade over everything. Absolute consistency is not available today; close enough that the eye accepts it is, and chasing better burns credits for nothing.",
-  },
-  {
-    k: "三",
-    title: "Camera angle goes first, or it gets ignored",
-    body: `"Seen from behind" mid-sentence sinks and the model draws him front-on. It has to open the prompt, and it needs explicit negatives, "face not visible", "no three-quarter angle".`,
-  },
-  {
-    k: "四",
-    title: "A face reference fights the angle you asked for",
-    body: "Front-facing reference photos drag profile and from-behind shots back toward the lens. On the side profile, lowering reference strength was the only way to hold the 90° angle the shot needed.",
-  },
-  {
-    k: "五",
-    title: "The model's mistakes can be the best shots",
-    body: `Abstract words, "energy", "about to break", render as blown highlights and rainbow bloom. That failure produced S10: a street erupting into gold light. Instead of prompting it away, the edit kept it as the climax. Knowing which errors to keep is part of the craft.`,
-  },
-  {
-    k: "六",
-    title: "Approve the cheap thing before buying the expensive one",
-    body: "Stills cost a fraction of video. Almost every credit lost went to animating a keyframe that was not right yet.",
-  },
-  {
-    k: "七",
-    title: "Last-frame chaining needs a shared setting",
-    body: "S3→S4 was planned as a chain and dropped. S3 is legs-only with no face, a poor first frame for S4. The node takes images, not video, as first/last frame. S4 was generated independently and the transition became the edit's problem, where it belonged.",
-  },
-  {
-    k: "八",
-    title: "Beat-matching lives in the edit, not the prompt",
-    body: "The clips come back at one speed; syncing a cut to the song's beat is just a timeline decision, nudging some clips faster (2.0×, 1.6×, 1.3×) so each change lands where the music wants it. Minor craft, not something the model could ever do for you.",
-  },
+  { k: "一", title: "Camera angle goes first.", body: "Put it later in the prompt and the model draws him from the front." },
+  { k: "二", title: "Mistakes can be the best shots.", body: "The burning street was one, and the edit kept it as the climax." },
+  { k: "三", title: "Approve stills before paying for video.", body: "Most lost credits went to animating a frame that was not ready." },
 ];
 
 // --- video ids + posters ---------------------------------------------------------------

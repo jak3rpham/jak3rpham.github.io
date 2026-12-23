@@ -40,7 +40,7 @@ function Reference({ i }: { i: number }) {
   const r = REFERENCES[i];
   return <figure>
     <Panel wipe style={{ aspectRatio: RATIO[i] }}><img src={r.src} alt={`Style reference for ${r.label.toLowerCase()}`} loading="lazy" /></Panel>
-    <figcaption><b>{r.label}</b> {r.note}</figcaption>
+    <figcaption>{r.label}</figcaption>
   </figure>;
 }
 
@@ -57,7 +57,7 @@ function Shots() {
   return <section id="shots" className={s.shots}>
     <div className={s.head}>
       <h2><span>Eleven shots.</span> <span>Eight made the cut.</span></h2>
-      <p>Frames in colour are in the final edit. The three in black and white were left out, and they turn to colour when you pick them.</p>
+      <p>Frames in colour are in the film. The three in black and white were left out.</p>
     </div>
     <div ref={viewer} className={s.viewer}>
       {playing && shot.youtube
@@ -71,9 +71,7 @@ function Shots() {
           </button>}
       <div className={s.about}>
         <h3 aria-live="polite">{shot.title}</h3>
-        <p>{shot.content}</p>
-        {shot.note && <p>{shot.note}</p>}
-        <p className={s.small}>File name on the timeline: {shot.label}</p>
+        <p>{shot.note}</p>
         <details>
           <summary>Read the two prompts</summary>
           <h4>Image</h4><p>{shot.imgPrompt || "The source follows the film’s shared character and visual direction."}</p>
@@ -91,10 +89,11 @@ function Shots() {
           </Panel>
         </button>;
       })}</div>)}</div>
-      <div className={s.aside}><h3>Let the edit reject good-looking footage</h3><p>A visually strong source clip can still weaken the sequence. Unused explorations remain available here because they show the selection process.</p></div>
     </div>
   </section>;
 }
+
+const cutName = (c: (typeof CUTS)[number]) => (c.construct ? c.label : SOURCE_BY_ID[c.source].title);
 
 function Edit() {
   const [on, setOn] = useState(0);
@@ -102,23 +101,19 @@ function Edit() {
   return <section id="pipeline" className={s.edit}>
     <div className={s.head}>
       <h2>The rhythm was a human decision.</h2>
-      <p>Every clip came back the same length. The pace was made in CapCut, with speed ramps and beat-aware cuts. The narrower the panel, the faster it plays.</p>
+      <p>Every Seedance clip came back the same length. The pace was made in CapCut: the narrower the panel, the faster it plays.</p>
     </div>
     <span className={`${s.sfx} ${s.snip}`} lang="ja" aria-hidden="true">チョキ</span>
-    <div className={s.scroller}><div className={s.timeline} role="group" aria-label="The cuts, in order">{CUTS.map((c, i) => <button key={c.index} type="button" className={s.cut} style={grow(1 / c.speed)} aria-pressed={i === on} aria-label={`${c.speed}×, ${c.label}`} onClick={() => setOn(i)}>
+    <div className={s.scroller}><div className={s.timeline} role="group" aria-label="The cuts, in order">{CUTS.map((c, i) => <button key={c.index} type="button" className={s.cut} style={grow(1 / c.speed)} aria-pressed={i === on} aria-label={`${c.speed}×, ${cutName(c)}`} onClick={() => setOn(i)}>
       <Panel cut={cutAt(i, CUTS.length)}>{c.construct ? <span className={s.dots} /> : <img src={SOURCE_BY_ID[c.source].still} alt="" style={at(c.source, i === 0 ? "82%" : i === 10 ? "18%" : undefined)} loading="lazy" />}</Panel>
       <b>{c.speed}×</b>
     </button>)}</div></div>
     <div className={s.under}>
       <div className={s.now}>
         <Panel className={s.frame}>{cut.construct ? <span className={s.dots} /> : <img src={SOURCE_BY_ID[cut.source].still} alt={SOURCE_BY_ID[cut.source].content} style={{ scale: TRIM[cut.source] }} width="1376" height="768" />}</Panel>
-        <div className={s.caption} aria-live="polite"><h3>{cut.label} at {cut.speed}×</h3><p>{cut.note}</p></div>
+        <div className={s.caption} aria-live="polite"><h3>{cutName(cut)} at {cut.speed}×</h3><p>{cut.note}</p></div>
       </div>
-      <div className={s.aside}>
-        <h3>Motion needs editorial judgement</h3>
-        <p>The model returned fixed-length clips. Timing, emphasis and the relation to the music came from the cut, rather than the generation duration.</p>
-        <p className={s.small}>Sequence and speed multipliers reconstructed from the edit. Panel widths do not represent exact durations.</p>
-      </div>
+      <p className={s.small}>Order and speeds are read from the edit timeline. Panel widths are not exact durations.</p>
     </div>
   </section>;
 }
@@ -132,7 +127,7 @@ function Vertical({ onPlay }: { onPlay: (e: MouseEvent<HTMLElement>) => void }) 
     </button>
     <div className={s.reframed}>
       <h2>The vertical cut.</h2>
-      <p>The same film cut again at 9:16, and a short reel that explains the process behind it.</p>
+      <p>The same film recut at 9:16, and a short reel on how it was made.</p>
     </div>
     <div className={s.reel}>
       {reel
@@ -169,11 +164,10 @@ export function Aru() {
           <span className={`${s.sfx} ${s.roar}`} lang="ja" aria-hidden="true">ゴォォ</span>
           <span className={`${s.sfx} ${s.hush}`} lang="ja" aria-hidden="true">シーン</span>
         </div>
-        <p className={s.caption}>Made in 2026, the film runs 33 seconds at 136 beats per minute. Eight of the 11 generated clips made the cut, each 5.04 seconds long.</p>
       </section>
 
       <section id="walk" className={s.walk}>
-        <div className={s.head}><h2>Scroll, and he walks.</h2><p>Set the pace. Let the city move around him.</p></div>
+        <div className={s.head}><h2>Scroll, and he walks.</h2></div>
         <div className={s.stage}>
           <MultiScrub layers={LAYERS} heightVh={200} heightVhMobile={150} className={s.scrub} />
           <div className={s.rail} aria-hidden="true"><span><span className={`${s.sfx} ${s.steps}`} lang="ja">コツコツ</span></span></div>
@@ -190,13 +184,10 @@ export function Aru() {
         </a>
         <div className={s.rules}>
           <h2>Keeping every shot in one world.</h2>
-          <h3>Visual language</h3><p>Comic shading, ink, halftone texture and a restrained warm palette define the world.</p>
-          <h3>Character continuity</h3><p>A fixed wardrobe and repeated character direction hold the protagonist across shots.</p>
-          <h3>Motion</h3><p>Nano Banana 2 image direction feeds Seedance motion exploration. Editing turned the separate clips into a progression with intention.</p>
+          <p>One palette, one wardrobe and one grade hold the film together.</p>
         </div>
         <div className={s.refs}>
           <div><Reference i={0} />
-            <div className={s.aside}><h3>Direct the world before the shot</h3><p>A shared palette, texture and character definition gave the generations something consistent to return to.</p></div>
             <p className={`${s.small} ${s.credit}`}>{REFERENCE_CREDIT}</p>
           </div>
           <div><Reference i={1} /><Reference i={2} /></div>

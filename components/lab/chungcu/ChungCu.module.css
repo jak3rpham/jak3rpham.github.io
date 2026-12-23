@@ -37,6 +37,7 @@
 .screen button:active{transform:none;background:#e9ae0c}
 .board{grid-column:1;background:var(--green-lo);color:#fff;border:6px solid #cfd6da;border-radius:var(--r);padding:14px 20px;overflow:hidden}
 .board p{font-weight:600;font-size:18px;margin-bottom:8px;line-height:1.35}
+.board .now{color:#ffe14d;margin-top:-4px}
 .board ul{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;grid-auto-flow:column;grid-template-rows:repeat(4,auto)}
 .board a{display:flex;gap:10px;font-size:var(--t-small);line-height:1.3;padding:5px 0}
 .board a:hover{color:#ffe14d}
@@ -60,7 +61,7 @@
 .sNha{background:#fffdf6;color:#c33d1d;border:5px solid #c33d1d}
 .sMesstar{background:#161a3a;color:#f0c668;border:3px double #f0c668}.page .sMesstar h2{font-family:var(--f-gold),serif;font-weight:400;font-size:clamp(28px,3.1vw,48px)}
 .sVita{background:#0f1012;color:#fff;align-self:flex-end;margin:0 -14px -4px 0}.page .sVita h2{font-family:var(--f-text),sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.02em}
-.sTerra{background:#0b6b60;color:#fff;margin:0;align-self:auto;display:flex;align-items:baseline;gap:26px;flex-wrap:wrap}.sTerra span{font-weight:600;font-size:20px}
+.sTerra{background:#0b6b60;color:#fff;margin:0;align-self:auto;}
 .page .sTerra h2{font-family:var(--f-text),sans-serif;font-weight:700;font-size:clamp(40px,4.6vw,68px);line-height:1}
 .sIelts{background:#1f4fa3;color:#fff}.sUphub{background:#fff;color:#1e7a3c;border:5px solid #1e7a3c}.sBad{background:#d8f04a;color:#1a2230}
 .page .f3 .sign h2{font-size:clamp(25px,2.4vw,36px)}
@@ -176,7 +177,6 @@
   .office{gap:0}.glass{grid-template-columns:1fr;grid-template-rows:none;padding:8px;gap:8px}
   .long{grid-row:auto;height:320px}.long:hover img{transform:none}
   .figures{padding:22px 18px}.figures dl{grid-template-columns:1fr 1fr}.figures dd{font-size:30px}
-  .sTerra{gap:4px 18px}
   .cinema{gap:0}.marquee{width:100%;padding:20px 12px;border-width:10px;outline-width:6px}
   .shutter{width:44px;border-width:6px}.doorway{margin:0 44px}.homeFloor{gap:34px}
   .paper{padding:28px 22px;transform:none}.paper dl div{grid-template-columns:1fr}

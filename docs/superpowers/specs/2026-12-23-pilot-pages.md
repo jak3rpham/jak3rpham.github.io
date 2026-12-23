@@ -53,3 +53,16 @@ The opt-in rule must stay inline in `<head>`: from a stylesheet it ran in only 3
 - Each window takes the ratio of its picture. Awnings sit above the picture and railings below it. The dark overlay lifts fully once a floor is in view.
 - Cropped on purpose: Keypals film (empty left side), IELTS Studio and UpHub (empty side margins), terra (long page that pans on hover).
 - The reel and film buttons sit under the picture.
+
+## Copy pass
+
+User, 2026-12-23: too much text; keep only what is worth keeping. Approved list, visible words at 1440:
+
+| Page | Before | After |
+| --- | --- | --- |
+| Aru Otoko | 820 | 282 |
+| Homepage | 433 | 370 |
+| Keypals | 214 | 165 |
+
+- Added on request: the current role, "Performance Marketing, Home Credit Vietnam", on the roof board and in the about facts. No campaign details, no seniority.
+- Aru: eight learnings became three; the other five repeated the shot notes and the edit section.
