@@ -23,6 +23,7 @@ export const WORK: Record<string, Work> = {
   bong: { id: "bong", name: "Bóng Vespera", kind: "AI campaign", year: "2026", line: "Art direction, image-making and motion. One visual idea carried all the way through.", href: "/bong-vespera", cta: "Explore the process" },
 };
 
+export const VIDEO: Work = { id: "video", name: "Video", kind: "Films", year: "", line: "TVCs, explainers, music videos and event films.", href: "/video", cta: "All films" };
 export const FILMS = HOME_PRIORITY;
 export const ARU_YT = "erqSvIsXUpI";
 

@@ -1,9 +1,8 @@
-::view-transition-group(door-keypals), ::view-transition-group(door-aru) {
+::view-transition-group(.door) {
   animation-duration: .52s;
   animation-timing-function: cubic-bezier(.77, 0, .175, 1);
 }
-::view-transition-old(door-keypals), ::view-transition-new(door-keypals),
-::view-transition-old(door-aru), ::view-transition-new(door-aru) {
+::view-transition-old(.door), ::view-transition-new(.door) {
   width: 100%;
   height: 100%;
   object-fit: cover;

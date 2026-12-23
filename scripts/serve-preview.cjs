@@ -19,4 +19,4 @@ http.createServer((req,res)=>{
   res.writeHead(status,headers);
   if(req.method==='HEAD'){res.end();return;}
   fs.createReadStream(file,{start,end}).pipe(res);
-}).listen(4322,'127.0.0.1',()=>console.log('Preview: http://127.0.0.1:4322'));
+}).listen(+process.env.PORT||4322,'127.0.0.1',function(){console.log('Preview: http://127.0.0.1:'+this.address().port)});

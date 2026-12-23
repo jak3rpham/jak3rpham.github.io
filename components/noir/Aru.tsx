@@ -2,7 +2,7 @@
 import { useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { MultiScrub, type ScrubLayer } from "@/components/MultiScrub";
 import { VideoLightbox } from "@/components/VideoLightbox";
-import { SiteBar, SiteEnd } from "@/components/frame/Frame";
+import { SiteBar, SiteEnd, door } from "@/components/frame/Frame";
 import { useSeen } from "@/components/lab/hooks";
 import { ASSET_S00, CUTS, LEARNINGS, POSTER, REELS_IG, REFERENCES, REFERENCE_CREDIT, SOURCE_BY_ID, TOOLING, YT } from "@/lib/aruData";
 import { WORK } from "@/lib/lab/content";
@@ -147,7 +147,7 @@ export function Aru() {
   return <><SiteBar project={WORK.aru} />
     <main ref={root} id="content" tabIndex={-1} className={s.page}>
       <section id="film" className={s.hero}>
-        <Panel cut={s.cutR} className={s.poster} style={{ viewTransitionName: "door-aru" }}><img src={POSTER.horizontal} alt="A man in a dark coat looks out over a city lit amber at dusk" width="1376" height="768" fetchPriority="high" /></Panel>
+        <Panel cut={s.cutR} className={s.poster} style={door("aru")}><img src={POSTER.horizontal} alt="A man in a dark coat looks out over a city lit amber at dusk" width="1376" height="768" fetchPriority="high" /></Panel>
         <span className={s.kanji} lang="ja">ある男</span>
         <div className={`${s.caption} ${s.title}`}>
           <h1>Aru Otoko</h1>

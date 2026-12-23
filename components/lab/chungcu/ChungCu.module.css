@@ -201,3 +201,8 @@
   .homeFloor{align-items:stretch;gap:40px}
   .ground{display:block}
 }
+
+.unit:is(:hover,:focus-within) [data-door],.office:is(:hover,:focus-within) [data-door],
+.cinema [data-door]:is(:hover,:focus),
+.cinema:has([data-to="aru"]:is(:hover,:focus)) [data-door="aru"],
+.cinema:has([data-to="bong"]:is(:hover,:focus)) [data-door="bong"]{view-transition-name:var(--door)}

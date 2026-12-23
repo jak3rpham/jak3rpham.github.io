@@ -37,13 +37,14 @@ function Unit({ w, sign, rail = "bars", awning = "", fit, children, className = 
       <a className={`${s.sign} ${s[sign]}`} href={w.href} {...ext(w.href)}><h2>{w.name}</h2></a>
       <div className={`${s.bay} ${awning ? s.shaded : ""}`}>
         {awning && <span className={`${s.awning} ${s[awning]}`} aria-hidden="true" />}
-        <a className={s.window} href={w.href} {...ext(w.href)} aria-label={w.cta} tabIndex={-1} style={{ aspectRatio: fit, ...(w.id === "keypals" ? { viewTransitionName: "door-keypals" } : {}) }}>{children}</a>
+        <a className={s.window} href={w.href} {...ext(w.href)} aria-label={w.cta} tabIndex={-1} style={{ aspectRatio: fit, ...(w.href.startsWith("/") ? door(w.id) : {}) }} data-door>{children}</a>
         <span className={`${s.rail} ${s[rail]}`} aria-hidden="true" />
       </div>
     </div>
     <div className={s.note}><p>{w.line}</p><a href={w.href} {...ext(w.href)}>{w.cta}</a></div>
   </article>;
 }
+const door = (id: string) => ({ "--door": `door-${id}`, viewTransitionClass: "door" }) as React.CSSProperties;
 const Aircon = ({ className = "" }: { className?: string }) => <span className={`${s.ac} ${className}`} aria-hidden="true"><i /></span>;
 
 export function ChungCu({ lab = false }: { lab?: boolean }) {
@@ -80,7 +81,7 @@ export function ChungCu({ lab = false }: { lab?: boolean }) {
       <section id="terra" className={`${s.floor} ${s.office}`}>
         <a data-in className={`${s.sign} ${s.sTerra}`} href={WORK.terra.href}><h2>terra</h2></a>
         <div className={s.glass}>
-          <a className={s.long} href={WORK.terra.href} aria-label="Inside the terra work"><img src="/images/terra-outsourcing-preview.webp" alt="terra outsourcing landing page" loading="lazy" /></a>
+          <a className={s.long} data-door style={door("terra")} href={WORK.terra.href} aria-label="Inside the terra work"><img src="/images/terra-outsourcing-preview.webp" alt="terra outsourcing landing page" loading="lazy" /></a>
           <div className={s.figures}><p>{WORK.terra.line}</p><dl>{NUMBERS.map(x => <div key={x.t}><dd>{x.n.replace("→", "to").replace("×", "x")}</dd><dt>{x.t}</dt></div>)}</dl></div>
           <figure><svg viewBox="0 0 600 180" preserveAspectRatio="none" role="img" aria-label="Monthly organic clicks for terra, rising from Dec 2024 to Apr 2026"><path d={`${CHART} L600,180 L0,180 Z`} fill="#0b6b60" /><path d={CHART} fill="none" stroke="#f6d02f" strokeWidth="5" vectorEffect="non-scaling-stroke" /></svg><figcaption>{CHART_NOTE}</figcaption></figure>
         </div>
@@ -96,11 +97,11 @@ export function ChungCu({ lab = false }: { lab?: boolean }) {
       <section id="films" className={`${s.floor} ${s.cinema}`}>
         <div data-in className={s.marquee}><h2>Now showing: Aru Otoko</h2><p>{WORK.aru.line}</p></div>
         <div className={s.house}>
-          <a id="bong" className={s.poster} href={WORK.bong.href} aria-label="Explore the Bóng Vespera process"><img src="/images/vng-demo/final/ad-mockup-final.webp" alt="Bóng Vespera campaign poster" loading="lazy" /></a>
-          <button id="aru" className={s.film} style={{ viewTransitionName: "door-aru" }} onClick={() => setFilm({ yt: ARU_YT, title: "Aru Otoko" })} aria-label="Play Aru Otoko, 33 seconds"><img src="/images/aru-otoko/poster/poster-horizontal.webp" alt="Aru Otoko, a man in a dark coat above a city at dusk" loading="lazy" /><span>Play the film</span></button>
-          <a className={s.poster} href={WORK.aru.href} aria-label="Behind the film"><img src="/images/aru-otoko/poster/poster-vertical.webp" alt="Aru Otoko vertical poster" loading="lazy" /></a>
+          <a id="bong" data-door="bong" style={door("bong")} className={s.poster} href={WORK.bong.href} aria-label="Explore the Bóng Vespera process"><img src="/images/vng-demo/final/ad-mockup-final.webp" alt="Bóng Vespera campaign poster" loading="lazy" /></a>
+          <button id="aru" data-door="aru" className={s.film} style={door("aru")} onClick={() => setFilm({ yt: ARU_YT, title: "Aru Otoko" })} aria-label="Play Aru Otoko, 33 seconds"><img src="/images/aru-otoko/poster/poster-horizontal.webp" alt="Aru Otoko, a man in a dark coat above a city at dusk" loading="lazy" /><span>Play the film</span></button>
+          <a className={s.poster} data-to="aru" href={WORK.aru.href} aria-label="Behind the film"><img src="/images/aru-otoko/poster/poster-vertical.webp" alt="Aru Otoko vertical poster" loading="lazy" /></a>
         </div>
-        <div className={s.stubs}><a href={WORK.bong.href}><b>{WORK.bong.name}</b>{WORK.bong.line}<u>{WORK.bong.cta}</u></a><a href={WORK.aru.href}><b>{WORK.aru.name}</b><u>{WORK.aru.cta}</u></a></div>
+        <div className={s.stubs}><a data-to="bong" href={WORK.bong.href}><b>{WORK.bong.name}</b>{WORK.bong.line}<u>{WORK.bong.cta}</u></a><a data-to="aru" href={WORK.aru.href}><b>{WORK.aru.name}</b><u>{WORK.aru.cta}</u></a></div>
         <div id="video" className={s.tvs}>{FILMS.map(f => <button key={f.yt} onClick={() => setFilm({ yt: f.yt, title: f.title })}><span className={s.tv}><img src={thumb(f.yt)} alt="" loading="lazy" /></span>{f.title}</button>)}</div>
         <a className={s.plate} href="/video">All films</a>
       </section>
