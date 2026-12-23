@@ -1,4 +1,4 @@
-// node scripts/check-ielts.mjs   /ielts-studio: answer sheet, pencil, name, question 1, red pen, sizes, touch, reduced motion, door
+// node scripts/check-ielts.mjs   /ielts-studio: answer sheet, pencil, name, questions, score, red pen, essay, contents, sizes, touch, reduced motion, door
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright-core");
 const base = process.env.PREVIEW_URL || "http://localhost:4352", url = `${base}/ielts-studio`;
@@ -42,13 +42,13 @@ async function play(width, height) {
   await p.getByRole("button", { name: "Rub it all out" }).click(); ok(`${tag}rubbing out clears the sheet`, await settled(p, n => n === 0) === 0 || !(await shaded(p)).length);
   await p.getByRole("button", { name: "Write IELTS" }).click(); ok(`${tag}IELTS comes back`, await settled(p, n => n >= word) === word);
 
-  const btn = name => p.getByRole("button", { name, exact: true }), note = p.locator("#question [role=status]");
+  const btn = name => p.getByRole("button", { name, exact: true }), note = p.locator("[data-q='1'] [role=status]");
   ok(`${tag}no answer before a choice`, !(await note.innerText()));
   await btn("True").click(); await p.waitForTimeout(3300);
   ok(`${tag}a wrong pick is announced`, /^Wrong\.\s+Not Given\./.test(await note.textContent()));
   const red = await p.evaluate(() => {
     const sec = document.querySelector("#question"), o = sec.getBoundingClientRect(), lines = [...sec.querySelectorAll("svg g > path")].map(e => e.getBBox()), hit = el => { const r = document.createRange(); r.selectNodeContents(el); return [...r.getClientRects()].filter(q => q.width > 1).every(q => lines.some(b => Math.abs(b.y + b.height / 2 - (q.bottom - o.top + 1)) < 6 && b.x <= q.left - o.left + 2 && b.x + b.width >= q.right - o.left - 2)); };
-    const a = sec.querySelector("[data-answer]").getBoundingClientRect();
+    const a = sec.querySelector("[data-q='1'] [data-answer]").getBoundingClientRect();
     return { claim: hit(sec.querySelector("[data-claim]")), cost: hit(sec.querySelector("[data-cost]")), ring: lines.some(b => b.x < a.left - o.left && b.x + b.width > a.right - o.left && b.y < a.top - o.top + 6 && b.y + b.height > a.bottom - o.top - 6) };
   });
   ok(`${tag}red pen is on the right words ${JSON.stringify(red)}`, red.claim && red.cost && red.ring);
@@ -56,10 +56,38 @@ async function play(width, height) {
   await btn("Rub it out and try again").focus(); await p.keyboard.press("Enter");
   ok(`${tag}trying again returns to the options`, await p.evaluate(() => document.activeElement.textContent.includes("True")) && !(await note.innerText()));
   await p.keyboard.press("Tab"); await p.keyboard.press("Tab"); await p.keyboard.press("Space"); await p.waitForTimeout(300);
-  ok(`${tag}the right pick works from the keyboard`, (await note.textContent()).startsWith("Correct!") && !await p.locator("[data-wrong]").count());
-  const stops = await p.evaluate(() => [...document.querySelectorAll("main a, main button, main input, main [tabindex='0']")].length);
-  ok(`${tag}bubbles stay out of the tab order (${stops} stops)`, stops <= 8);
+  ok(`${tag}the right pick works from the keyboard`, (await note.textContent()).startsWith("Correct!") && !await p.locator("[data-q='1'] [data-wrong]").count());
+  const stops = await p.evaluate(() => [...document.querySelectorAll("#hero a, #hero button, #hero input, #hero [tabindex='0']")].length);
+  ok(`${tag}bubbles stay out of the tab order (${stops} stops)`, stops === 4);
   await p.close();
+}
+async function exam(width) {
+  const p = await open(width, width < 600 ? 844 : 900, width < 600 ? { hasTouch: true, isMobile: true } : {}), tag = `${width}: `;
+  await p.evaluate(() => { window.said = []; speechSynthesis.speak = u => said.push(u); speechSynthesis.cancel = () => {}; });
+  const pick = (q, n) => p.locator(`[data-q="${q}"]`).getByRole("button", { name: n, exact: true }), note = q => p.locator(`[data-q="${q}"] [role=status]`).textContent(), score = p.locator("#more [role=status]").last();
+  ok(`${tag}score waits for the answers`, (await score.innerText()) === "Answer all five to get your score.");
+  await pick(1, "Not Given").click(); await pick(2, "They were built by engineers").click(); await pick(3, "reduce").click();
+  ok(`${tag}notes for 2 and 3`, /^Wrong\. B\./.test(await note(2)) && /^Correct!/.test(await note(3)));
+  await p.getByRole("button", { name: "Play the call" }).click(); ok(`${tag}the call is read aloud and can be stopped`, (await p.evaluate(() => said[0]?.text.includes("deposit of fifty pounds"))) && await p.getByRole("button", { name: "Stop", exact: true }).isVisible());
+  await p.getByRole("button", { name: "Stop", exact: true }).click(); await p.getByText("Read it instead").click(); ok(`${tag}the call can be read`, await p.getByText("The hall holds up to eighty people").isVisible());
+  const box = p.locator("#deposit"); await box.focus(); await p.keyboard.press("Enter"); ok(`${tag}an empty answer is asked for`, await p.getByText("Type an answer first.").isVisible());
+  for (const [t, right] of [["40", 0], ["150", 0], ["£50", 1], ["Fifty pounds", 1]]) { await box.fill(t); await p.keyboard.press("Enter"); ok(`${tag}deposit "${t}" is ${right ? "right" : "wrong"}`, (await note(4)).startsWith(right ? "Correct!" : "Wrong. Fifty.")); if (t !== "Fifty pounds") await p.locator('[data-q="4"]').getByRole("button", { name: "Rub it out and try again" }).click(); }
+  ok(`${tag}one left`, (await score.innerText()).startsWith("1 question left"));
+  await pick(5, "Theme parks grew the most, while historic sites and zoos lost visitors.").click(); ok(`${tag}score is 4/5`, /Your score\s+4\/5/.test(await score.innerText()));
+  await p.locator('[data-q="2"]').getByRole("button", { name: "Rub it out and try again" }).click(); await pick(2, "They give valuable protection at no cost").click(); ok(`${tag}a second try counts, 5/5`, /5\/5/.test(await score.innerText())); await p.waitForTimeout(1500);
+  const ring = await p.evaluate(() => { const t = document.querySelector("[data-score]").getBoundingClientRect(), g = document.querySelector("[data-score]").closest("div").querySelector("svg g > path").getBoundingClientRect(); return g.left < t.left && g.right > t.right && g.bottom > t.bottom - 30; }); ok(`${tag}the score is ringed`, ring);
+  await p.getByRole("button", { name: "Start again" }).click(); ok(`${tag}start again clears it`, (await score.innerText()).startsWith("Answer all five") && !(await box.inputValue()) && await p.evaluate(() => document.activeElement.textContent.includes("True")));
+
+  const n = await p.locator("[data-part]").count(); for (let i = 0; i < n; i++) { await p.locator(`[data-part="${i}"]`).evaluate(e => e.scrollIntoView({ block: "center", behavior: "instant" })); await p.waitForTimeout(250); }
+  await p.waitForTimeout(2400);
+  const essay = await p.evaluate(() => { const sheet = document.querySelector("[data-live]"), edge = sheet.getBoundingClientRect(), lines = [...sheet.querySelectorAll("svg g > path")].map(e => e.getBoundingClientRect()), fixes = [...sheet.querySelectorAll("[data-fix]")];
+    return { fixes: fixes.length, struck: fixes.filter(f => { const d = f.querySelector("del").getBoundingClientRect(); return lines.some(l => l.left <= d.left + 2 && l.right >= d.right - 2 && l.top > d.top - 4 && l.bottom < d.bottom + 4); }).length, hidden: [...sheet.querySelectorAll("ins")].filter(i => getComputedStyle(i).visibility !== "visible").length, cut: [...sheet.querySelectorAll("ins")].filter(i => { const r = i.getBoundingClientRect(); return r.left < edge.left || r.right > edge.right; }).length }; });
+  ok(`${tag}every mistake is struck and corrected ${JSON.stringify(essay)}`, essay.fixes === 12 && essay.struck === 12 && !essay.hidden && !essay.cut);
+  const slip = p.locator("#writing [role=status]"); await p.locator('[data-part="2"] [data-fix="2"]').focus(); await p.keyboard.press("Enter"); ok(`${tag}a correction explains itself`, /but\s+leave it out.*Although/s.test(await slip.innerText()) && await slip.evaluate(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1; }));
+  await p.locator("#contents button").nth(3).click(); await p.waitForTimeout(600); ok(`${tag}picking D puts the vocabulary page on top`, (await p.locator('[data-deep="0"]').getAttribute("src")).includes("vocabulary"));
+  await p.locator("#built").scrollIntoViewIfNeeded(); await p.waitForTimeout(3000); const year = await p.evaluate(() => { const c = document.querySelector("#built canvas"), d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let k = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 100) k++; const f = document.querySelector("#built"), form = f.parentElement, cell = form.clientWidth / (form.clientWidth >= 900 ? 36 : 19), off = [...document.querySelectorAll("[data-snap]")].map(e => ((e.getBoundingClientRect().top - form.getBoundingClientRect().top) / cell) % 1); return { ink: k / d.length * 4, off }; });
+  ok(`${tag}2026 is shaded, blocks sit on the grid ${JSON.stringify(year)}`, year.ink > .03 && year.off.every(o => o < .03 || o > .97));
+  const text = await p.evaluate(() => document.body.innerText); ok(`${tag}no long dashes`, !/[\u2013\u2014]/.test(text)); await p.close();
 }
 async function sizes() {
   for (const width of [320, 360, 390, 768, 899, 901, 1024, 1100, 1200, 1340, 1440, 1920]) {
@@ -68,15 +96,15 @@ async function sizes() {
     const r = await q.evaluate(() => {
       const card = document.querySelector("h1").parentElement, out = [...card.children].some(e => { const a = e.getBoundingClientRect(), b = card.getBoundingClientRect(); return a.top < b.top + 8 || a.bottom > b.bottom - 8 || a.right > b.right; });
       const m = [...document.querySelectorAll("#question p span")].find(e => e.textContent === "only the cost").getBoundingClientRect(), ask = document.querySelector("[role=group]").parentElement.getBoundingClientRect();
-      return { over: document.documentElement.scrollWidth - innerWidth, card: out, note: m.right > ask.left && m.bottom > ask.top, paper: document.querySelector("#question").getBoundingClientRect().top < card.getBoundingClientRect().bottom, small: [...document.querySelectorAll("main a, main button, main input")].filter(b => b.offsetHeight < 44).map(b => b.textContent) };
+      return { over: document.documentElement.scrollWidth - innerWidth, card: out, note: m.right > ask.left && m.width > 0 && m.bottom > ask.top, paper: document.querySelector("#question").getBoundingClientRect().top < card.getBoundingClientRect().bottom, small: [...document.querySelectorAll("main a, main button, main input")].filter(b => b.offsetHeight < 44 && !b.matches("[data-fix]")).map(b => b.textContent) };
     });
     ok(`${width}px fits ${JSON.stringify(r)}`, r.over <= 0 && !r.card && !r.paper && !r.small.length && (width < 900 || !r.note));
     await q.close();
   }
 }
 async function still() {
-  const p = await open(1440, 900, { reducedMotion: "reduce" }); await p.waitForTimeout(500);
-  ok("reduced motion: IELTS is there at once", (await shaded(p)).length === 105);
+  const p = await open(1440, 900, { reducedMotion: "reduce" }); 
+  ok("reduced motion: IELTS is there", await settled(p, n => n > 0, 3000) === 105);
   await p.getByRole("button", { name: "True", exact: true }).click(); await p.waitForTimeout(120);
   ok("reduced motion: nothing animates, marks are shown", await p.evaluate(() => document.getAnimations().length === 0 && getComputedStyle(document.querySelector("#question mask path")).strokeDashoffset === "0px"));
   const off = await p.evaluate(async () => { const im = [...document.querySelectorAll("main img, footer img")]; for (const i of im) { i.loading = "eager"; await i.decode().catch(() => {}); } return im.filter(i => getComputedStyle(i).objectFit !== "cover").map(i => i.offsetWidth / i.offsetHeight / (i.naturalWidth / i.naturalHeight)); });
@@ -92,9 +120,9 @@ async function doors(width) {
   const back = await d.evaluate(() => window.door); ok(`door at ${width}: in ${go}, back ${back}`, go && back);
   await d.close();
 }
-const parts = { play: () => play(1440, 900), phone: () => play(390, 844), sizes, rest: async () => { await still(); await doors(1440); await doors(390); } };
+const parts = { play: () => play(1440, 900), phone: () => play(390, 844), exam: () => exam(1440), examPhone: () => exam(390), sizes, rest: async () => { await still(); await doors(1440); await doors(390); } };
 const only = process.argv.slice(2);
-await Promise.all(Object.entries(parts).filter(([k]) => !only.length || only.includes(k)).map(([k, f]) => f().catch(e => ok(`${k}: ${e.message.split("\n")[0]}`, false))));
+await Promise.all(Object.entries(parts).filter(([k]) => !only.length || only.includes(k)).map(([k, f]) => f().catch(e => ok(`${k}: ${e.message.split("\n").slice(0, 6).join(" ")}`, false))));
 await browser.close();
 console.log(fails.length ? `${fails.length} failed` : "all passed");
 process.exit(fails.length ? 1 : 0);

@@ -5,8 +5,8 @@ import s from "./Exam.module.css";
 
 type P = [number, number];
 type Box = { x: number; y: number; w: number; h: number };
-export type Mark = { on: string; draw: "underline" | "ring" | "tick" | "cross"; at: number };
-type Stroke = { line: string; ink: string; at: number; dur: number };
+export type Mark = { on: string; draw: "underline" | "strike" | "ring" | "tick" | "cross"; at: number };
+type Stroke = { id: number; line: string; ink: string; at: number; dur: number };
 
 const smooth = (pts: P[], n = 14): P[] => pts.slice(0, -1).flatMap((b, i) => {
   const a = pts[i - 1] ?? b, c = pts[i + 1], d = pts[i + 2] ?? c;
@@ -16,7 +16,7 @@ const smooth = (pts: P[], n = 14): P[] => pts.slice(0, -1).flatMap((b, i) => {
 const path = (pts: P[]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
 
 /** A pen line whose width changes with pressure: an outline, plus the centre line that uncovers it. */
-function stroke(pts: P[], seed: number, w = 3.6): Omit<Stroke, "at"> {
+function stroke(pts: P[], seed: number, w = 3.6): Omit<Stroke, "at" | "id"> {
   const r = rng(seed), wave = r() * 6, a: P[] = [], b: P[] = [];
   let len = 0;
   pts.forEach(([x, y], i) => {
@@ -28,11 +28,16 @@ function stroke(pts: P[], seed: number, w = 3.6): Omit<Stroke, "at"> {
   return { line: path(pts), ink: `${path(a.concat(b))}Z`, dur: Math.min(620, 130 + len * 0.75) };
 }
 
-function strokes(m: Mark, boxes: Box[], seed: number): Stroke[] {
+const hash = (t: string) => [...t].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7) >>> 0;
+
+function strokes(m: Mark, boxes: Box[]): Stroke[] {
+  if (!boxes.length) return [];
+  const seed = hash(m.draw + m.on);
   const r = rng(seed), j = (n: number) => (r() - 0.5) * n;
-  let at = m.at;
-  const add = (pts: P[], w?: number) => { const k = { ...stroke(pts, seed + at, w), at }; at += k.dur + 60; return k; };
+  let at = m.at, made = 0;
+  const add = (pts: P[], w?: number) => { const k = { ...stroke(pts, seed + at, w), at, id: seed + made++ }; at += k.dur + 60; return k; };
   if (m.draw === "underline") return boxes.map(b => { const y = b.y + b.h + 1; return add(smooth([[b.x - 3, y + j(3)], [b.x + b.w * 0.3, y + 1.5 + j(2)], [b.x + b.w * 0.7, y + j(3)], [b.x + b.w + 5, y - 1.5 + j(3)]])); });
+  if (m.draw === "strike") return boxes.map(b => { const y = b.y + b.h * 0.56; return add(smooth([[b.x - 3, y + 2 + j(3)], [b.x + b.w * 0.5, y + j(3)], [b.x + b.w + 4, y - 2 + j(3)]]), 3.2); });
   const b = boxes[0], cx = b.x + b.w / 2, cy = b.y + b.h / 2;
   if (m.draw === "ring") {
     const rx = b.w / 2 + 15, ry = b.h / 2 + 9, pts: P[] = [];
@@ -58,13 +63,13 @@ export function RedPen({ paper, marks }: { paper: RefObject<HTMLElement | null>;
   const id = useId(), [drawn, setDrawn] = useState<Stroke[]>([]);
   useEffect(() => {
     const el = paper.current!;
-    const measure = () => { const o = el.getBoundingClientRect(); setDrawn(marks.flatMap((m, i) => { const t = el.querySelector(m.on); return t ? strokes(m, boxesOf(t, o), i * 31 + 7) : []; })); };
+    const measure = () => { const o = el.getBoundingClientRect(); setDrawn(marks.flatMap(m => { const t = el.querySelector(m.on); return t ? strokes(m, boxesOf(t, o)) : []; })); };
     measure(); document.fonts.ready.then(measure);
     const watch = new ResizeObserver(measure); watch.observe(el);
     return () => watch.disconnect();
   }, [paper, marks]);
-  return <svg className={s.redpen} aria-hidden="true">{drawn.map((k, i) => <g key={i} style={{ "--at": `${k.at}ms`, "--dur": `${k.dur}ms` } as React.CSSProperties}>
-    <mask id={`${id}${i}`} maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><path d={k.line} pathLength="1" /></mask>
-    <path d={k.ink} mask={`url(#${id}${i})`} />
+  return <svg className={s.redpen} aria-hidden="true">{drawn.map(k => <g key={k.id} style={{ "--at": `${k.at}ms`, "--dur": `${k.dur}ms` } as React.CSSProperties}>
+    <mask id={`${id}${k.id}`} maskUnits="userSpaceOnUse" x="-25%" y="-25%" width="150%" height="150%"><path d={k.line} pathLength="1" /></mask>
+    <path d={k.ink} mask={`url(#${id}${k.id})`} />
   </g>)}</svg>;
 }

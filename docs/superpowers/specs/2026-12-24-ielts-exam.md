@@ -14,9 +14,16 @@ Design read: a case study for people deciding whether to work with Tatsuki, play
 - Opening: the screenshot on a maroon desk becomes a full answer sheet. The pencil shades IELTS, visitors shade the rest or type a name to have it shaded.
 - Question: buttons with a red ring become bubbles shaded in pencil. The red pen marks the option, the statement and the words in the text.
 - The whole reef text is on the desktop paper. Phones show paragraph C, the one the first question needs.
-- Stage 2: the near-empty writing sheets become a full essay with corrections.
+- The near-empty writing sheets become a full sample essay with 12 corrections. Picking one explains it in English and Vietnamese. The essay, its corrections and its bands were written for this page and are labelled as an example.
+- "mitigate" and its example sentence become question 3. The Task 1 visitor table becomes question 5.
+- The loose prints become a pile of five screenshots, picked with the same bubbles. `vocabulary.webp` is a new capture of the public vocabulary page.
 
-## Proposed cuts, for Tatsuki to decide
+## The five questions
+- 1 and 2: the site's own reading questions. Answers Not Given and B.
+- 3: the site's vocabulary quiz. Answer: reduce.
+- 4: the call and the deposit from mock test A. Answer: fifty.
+- 5: the site's table with a question written for this page. Answer C: theme parks +270, museums +90, historic sites -50, zoos -20.
+
+## Cut
 - Dragging loose prints and the pen around.
-- The flip card for "mitigate". It can come back as a vocabulary question.
-- The Task 1 / Task 2 tabs with the visitor table.
+- The Task 1 / Task 2 tabs, with the line on what each task needs. The table and "Giving your opinion costs marks" live on in question 5.

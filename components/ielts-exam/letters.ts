@@ -6,6 +6,7 @@ const G: Record<string, string> = {
   K: "101 101 110 101 101", L: "100 100 100 100 111", M: "10001 11011 10101 10001 10001", N: "1001 1101 1011 1001 1001", O: "111 101 101 101 111",
   P: "111 101 111 100 100", Q: "111 101 101 111 001", R: "110 101 110 101 101", S: "111 100 111 001 111", T: "111 010 010 010 010",
   U: "101 101 101 101 111", V: "101 101 101 101 010", W: "10001 10001 10101 11011 10001", X: "101 101 010 101 101", Y: "101 101 111 010 010", Z: "111 001 010 100 111",
+  "0": "111 101 101 101 111", "2": "111 001 111 100 111", "6": "111 100 111 101 111",
 };
 const BOLD = [
   "1111 0110 0110 0110 0110 0110 1111",
@@ -32,7 +33,7 @@ export function ielts(cols: number): Cell[] {
   return place("IELTS", 1, 2, 9);
 }
 
-function place(line: string, x: number, top: number, h: number): Cell[] {
+export function place(line: string, x: number, top: number, h: number): Cell[] {
   return [...line].flatMap(ch => {
     if (ch === " ") { x += 2; return []; }
     const rows = stretch(G[ch].split(" "), h), c = cellsOf(rows, x, top);
