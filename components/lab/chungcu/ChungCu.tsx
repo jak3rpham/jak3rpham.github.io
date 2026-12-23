@@ -31,13 +31,15 @@ function useFloor() {
   return on;
 }
 
-function Unit({ w, sign, rail = "bars", awning = "", children, className = "" }: { w: Work; sign: string; rail?: "bars" | "wave" | "brick"; awning?: string; children: React.ReactNode; className?: string }) {
+function Unit({ w, sign, rail = "bars", awning = "", fit, children, className = "" }: { w: Work; sign: string; fit: string; rail?: "bars" | "wave" | "brick"; awning?: string; children: React.ReactNode; className?: string }) {
   return <article id={w.id} data-in className={`${s.unit} ${className}`}>
-    <a className={`${s.sign} ${s[sign]}`} href={w.href} {...ext(w.href)}><h2>{w.name}</h2></a>
-    <div className={s.bay}>
-      <a className={s.window} href={w.href} {...ext(w.href)} aria-label={w.cta} tabIndex={-1} style={w.id === "keypals" ? { viewTransitionName: "door-keypals" } : undefined}>{children}</a>
-      {awning && <span className={`${s.awning} ${s[awning]}`} aria-hidden="true" />}
-      <span className={`${s.rail} ${s[rail]}`} aria-hidden="true" />
+    <div className={s.front}>
+      <a className={`${s.sign} ${s[sign]}`} href={w.href} {...ext(w.href)}><h2>{w.name}</h2></a>
+      <div className={`${s.bay} ${awning ? s.shaded : ""}`}>
+        {awning && <span className={`${s.awning} ${s[awning]}`} aria-hidden="true" />}
+        <a className={s.window} href={w.href} {...ext(w.href)} aria-label={w.cta} tabIndex={-1} style={{ aspectRatio: fit, ...(w.id === "keypals" ? { viewTransitionName: "door-keypals" } : {}) }}>{children}</a>
+        <span className={`${s.rail} ${s[rail]}`} aria-hidden="true" />
+      </div>
     </div>
     <div className={s.note}><p>{w.line}</p><a href={w.href} {...ext(w.href)}>{w.cta}</a></div>
   </article>;
@@ -66,29 +68,29 @@ export function ChungCu({ lab = false }: { lab?: boolean }) {
 
     <div className={s.block}>
       <section id="work" className={`${s.floor} ${s.f64}`}>
-        <Unit w={WORK.keypals} sign="sKeypals" awning="aPink"><Clip className={s.media} src="/videos/keypals/hero.mp4" poster="/images/keypals/hero-poster.webp" once /></Unit>
-        <Unit w={WORK.nhaminh} sign="sNha" rail="wave"><img className={`${s.media} ${s.tl}`} src="/images/nha-minh/12-hai-man-hinh.png" alt="Nhà Mình, parent app beside the family dashboard" loading="lazy" /></Unit>
+        <Unit w={WORK.keypals} sign="sKeypals" fit="3/2" awning="aPink"><Clip className={`${s.media} ${s.cat}`} src="/videos/keypals/hero.mp4" poster="/images/keypals/hero-poster.webp" once /></Unit>
+        <Unit w={WORK.nhaminh} sign="sNha" fit="16/10" rail="wave"><img className={`${s.media} ${s.top}`} src="/images/nha-minh/12-hai-man-hinh.png" alt="Nhà Mình, parent app beside the family dashboard" loading="lazy" /></Unit>
       </section>
 
       <section id="f5" className={`${s.floor} ${s.f46}`}>
-        <Unit w={WORK.messtar} sign="sMesstar" rail="brick" className={s.mes}><img className={s.orb} src="/images/messtar/armillary.webp" alt="Golden armillary sphere from the Messtar artwork" loading="lazy" /><img className={s.phone} src="/images/messtar/chart.webp" alt="Natal chart screen in Messtar" loading="lazy" /></Unit>
-        <Unit w={WORK.vitalite} sign="sVita" awning="aBlack"><img className={`${s.media} ${s.face}`} src="/images/vitalite/hero.webp" alt="Vitalité hoodie campaign, a model in sunglasses on a city street" loading="lazy" /></Unit>
+        <Unit w={WORK.messtar} sign="sMesstar" fit="10/9" rail="brick" className={s.mes}><img className={s.orb} src="/images/messtar/armillary.webp" alt="Golden armillary sphere from the Messtar artwork" loading="lazy" /><img className={s.phone} src="/images/messtar/chart.webp" alt="Natal chart screen in Messtar" loading="lazy" /></Unit>
+        <Unit w={WORK.vitalite} sign="sVita" fit="16/9" awning="aBlack"><img className={`${s.media} ${s.trimmed}`} src="/images/vitalite/hero.webp" alt="Vitalité hoodie campaign, a model in sunglasses on a city street" loading="lazy" /></Unit>
       </section>
 
       <section id="terra" className={`${s.floor} ${s.office}`}>
         <a data-in className={`${s.sign} ${s.sTerra}`} href={WORK.terra.href}><h2>terra</h2><span>One brand. Many moving parts.</span></a>
         <div className={s.glass}>
           <a className={s.long} href={WORK.terra.href} aria-label="Inside the terra work"><img src="/images/terra-outsourcing-preview.webp" alt="terra outsourcing landing page" loading="lazy" /></a>
-          <div className={s.figures}><p>{WORK.terra.line}</p><dl>{NUMBERS.map(x => <div key={x.t}><dd>{x.n}</dd><dt>{x.t}</dt></div>)}</dl></div>
+          <div className={s.figures}><p>{WORK.terra.line}</p><dl>{NUMBERS.map(x => <div key={x.t}><dd>{x.n.replace("→", "to").replace("×", "x")}</dd><dt>{x.t}</dt></div>)}</dl></div>
           <figure><svg viewBox="0 0 600 180" preserveAspectRatio="none" role="img" aria-label="Monthly organic clicks for terra, rising from Dec 2024 to Apr 2026"><path d={`${CHART} L600,180 L0,180 Z`} fill="#0b6b60" /><path d={CHART} fill="none" stroke="#f6d02f" strokeWidth="5" vectorEffect="non-scaling-stroke" /></svg><figcaption>{CHART_NOTE}</figcaption></figure>
         </div>
         <a className={s.plate} href={WORK.terra.href}>{WORK.terra.cta}</a>
       </section>
 
       <section id="f3" className={`${s.floor} ${s.f3}`}>
-        <Unit w={WORK.ielts} sign="sIelts" rail="wave"><img className={`${s.media} ${s.tl}`} src="/images/ielts-preview.webp" alt="IELTS Studio screen" loading="lazy" /></Unit>
-        <Unit w={WORK.uphub} sign="sUphub" awning="aGreen"><img className={`${s.media} ${s.tl}`} src="/images/uphub.webp" alt="UpHub website" loading="lazy" /></Unit>
-        <Unit w={WORK.badminton} sign="sBad" rail="brick"><img className={`${s.media} ${s.tl}`} src="/images/badminton-preview.webp" alt="Badminton Club app with sample players" loading="lazy" /></Unit>
+        <Unit w={WORK.ielts} sign="sIelts" fit="4/3" rail="wave"><img className={`${s.media} ${s.top}`} src="/images/ielts-preview.webp" alt="IELTS Studio screen" loading="lazy" /></Unit>
+        <Unit w={WORK.uphub} sign="sUphub" fit="4/3" awning="aGreen"><img className={`${s.media} ${s.top}`} src="/images/uphub.webp" alt="UpHub website" loading="lazy" /></Unit>
+        <Unit w={WORK.badminton} sign="sBad" fit="1920/1230" rail="brick"><img className={`${s.media} ${s.top}`} src="/images/badminton-preview.webp" alt="Badminton Club app with sample players" loading="lazy" /></Unit>
       </section>
 
       <section id="films" className={`${s.floor} ${s.cinema}`}>

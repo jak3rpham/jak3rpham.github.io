@@ -46,3 +46,10 @@ The opt-in rule must stay inline in `<head>`: from a stylesheet it ran in only 3
 ## Checks
 
 `scripts/check-lab.mjs @` and `@keypals.html` take screenshots at 1440 and 390. `scripts/check-pilot.mjs` tests the interactions on all three pages, 16 page changes, the bar at 320 to 390 px, and reduced motion.
+
+## Homepage font and image pass
+
+- Signs: Phudu, drawn by Duong Tran from old Vietnamese hand-lettered billboards. Text: Signika. Keypals sign: Pattaya. Compared on the real page with Bungee, Paytone One, Chonburi and Sigmar One.
+- Each window takes the ratio of its picture. Awnings sit above the picture and railings below it. The dark overlay lifts fully once a floor is in view.
+- Cropped on purpose: Keypals film (empty left side), IELTS Studio and UpHub (empty side margins), terra (long page that pans on hover).
+- The reel and film buttons sit under the picture.
