@@ -1,0 +1,61 @@
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.play circle{fill:#fff}.play path{fill:#0a564c}
+.chart{overflow:visible}
+.chart path{fill:none}
+.chart .area{fill:#14796c}
+.chart .axis{stroke:#aaefdb;stroke-width:1.5}
+.chart .curve{stroke:#ffa52e;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.chart circle{fill:#fff;stroke:#ffa52e;stroke-width:4}
+.chart text{fill:#e8f5f2;font-size:13px;font-weight:600;text-anchor:middle}
+
+.box{--night:#073130;--teal:#14796c;--pale:#e8f5f2;--orange:#e49025;width:min(1360px,100vw - 48px);height:min(860px,100dvh - 48px);max-width:none;max-height:none;margin:auto;padding:0;border:0;background:#fff;color:var(--night);font:400 18px/1.5 var(--f-text),sans-serif;overflow:hidden;color-scheme:light}
+.box::backdrop{background:#04201fd9}
+.inner{display:grid;grid-template:1fr auto/1fr 360px;height:100%}
+.look{grid-row:1/-1;display:grid;place-items:center;min-width:0;min-height:0;overflow:auto;background:var(--pale);overscroll-behavior:contain}
+.look:focus-visible{outline:4px solid var(--teal);outline-offset:-4px}
+.look>img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;min-height:0}
+.look>img[data-long]{max-height:none;width:min(100%,900px);height:auto}
+.look>iframe{border:0;background:#000}
+.film{width:100%;aspect-ratio:16/9}
+.reel{height:100%;max-width:100%;aspect-ratio:9/16}
+.look[data-kind=chart]{background:#0a564c;padding:clamp(16px,3vw,48px)}
+.look[data-kind=chart] svg{width:100%;height:auto;max-height:100%}
+.look[data-kind=tool]{background:var(--orange);padding:clamp(20px,4vw,64px)}
+.say{max-width:20ch;font-size:clamp(28px,3.4vw,50px);font-weight:700;letter-spacing:-.03em;line-height:1.15;text-wrap:balance}
+[data-id=ads] .say{max-width:32ch;font-size:clamp(20px,2vw,30px);line-height:1.3;letter-spacing:-.01em}
+.side{padding:36px 30px;overflow:auto;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.side h2{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.12;text-wrap:balance;overflow-wrap:anywhere}
+.side dl{display:grid;gap:14px;margin-top:8px}
+.side dd{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1.1;color:var(--teal)}
+.side dl>div{display:flex;flex-direction:column}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--teal);color:#fff;font-weight:700;white-space:nowrap;cursor:pointer;transition:transform .16s ease-out}
+.btn:active{transform:scale(.97)}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);background:var(--night);color:#fff}
+.nav button{min-height:60px;font-weight:600;cursor:pointer}
+.nav button:disabled{color:#8fb0aa;cursor:default}
+.box a:focus-visible,.box button:focus-visible{outline:4px solid var(--orange);outline-offset:-4px}
+@media(hover:hover) and (pointer:fine){.nav button:not(:disabled):hover{background:var(--teal)}}
+
+.machine{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(10px,2vw,28px);width:100%;max-width:820px}
+.machine .btn{background:var(--night)}
+.tray{overflow:hidden;aspect-ratio:3/4;background:#b86f12}
+.word,.article{display:flex;flex-direction:column;gap:3.2%;height:100%;padding:10% 9%;background:#fff}
+.word b{width:62%;height:6%;background:var(--night)}
+.word i,.article i{height:2.4%;background:#b9c9c6}
+.article{padding-top:0}
+.article img{width:calc(100% + 22%);max-width:none;height:auto;margin:0 -11% 4%}
+.article i{background:#8fc4b8}
+.machine:not([data-done]) .article{visibility:hidden}
+
+@media(max-width:820px),(max-height:599px){
+  .box{width:100vw;height:100dvh}
+  .inner{grid-template:minmax(0,1fr) auto auto/1fr}
+  .look{grid-row:auto}
+  .look:has(.film),.look[data-kind=chart]{min-height:56vw}
+  .side{padding:16px 18px;gap:8px;max-height:46dvh;font-size:17px;line-height:1.4}
+  .side h2{font-size:24px}
+  .side dl{grid-template-columns:1fr 1fr;gap:10px 18px}.side dd{font-size:26px}
+  .nav button{min-height:56px}
+}
+@media(max-height:599px) and (min-width:700px){.inner{grid-template:1fr auto/1fr 300px}.look{grid-row:1/-1}.side{max-height:none}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
