@@ -15,7 +15,6 @@ const E = (x, y, a, b, f, e = "") => `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n
 const P = (d, f, e = "") => `<path d="${d}" fill="${f}"${e}/>`;
 const L = (d, s, w = 3, e = "") => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${e}/>`;
 const G = (x, y, s, body, r = 0) => `<g transform="translate(${n(x)} ${n(y)})${r ? ` rotate(${r})` : ""}${s === 1 ? "" : ` scale(${s})`}">${body}</g>`;
-const dim = (o, body) => `<g opacity="${o}">${body}</g>`;
 const SHADE = ' fill-opacity=".16"';
 function save(name, w, h, body) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`;
@@ -96,7 +95,6 @@ const fruit = (x, y) => P(`M${x - 20} ${y - 13}h40l-9 13h-22z`, "#e9edf4") + C(x
 const vase = (x, y) => P(`M${x - 6} ${y - 30}h12l-2 8q8 5 5 15l-3 7h-12l-3 -7q-3 -10 5 -15z`, "#dfe7f2") + [[-10, -46], [0, -54], [11, -45]].map(([a, b]) => L(`M${x} ${y - 30}L${x + a} ${y + b}`, LEAF[0], 2) + C(x + a, y + b, 7, "#f2c230") + C(x + a, y + b, 3, "#c9792b")).join("");
 const bloc = (x, y, s = 1) => G(x, y, s, R(-42, -54, 84, 122, "#c23b2c", 3) + E(0, -34, 28, 11, "#e2a33a") + L("M-22-34q22-13 44 0", "#c23b2c", 3) + R(-31, -14, 62, 74, "#fffaf0") + R(-31, -14, 62, 12, "#f0ddc0") + `<text x="0" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="42" fill="#1f7a4d">24</text>` + L("M-20 51h40", "#c23b2c", 3) + C(0, -54, 4, INK));
 const thermos = (x, y, s = 1) => G(x, y, s, R(-19, -78, 38, 78, "#c23b2c", 6) + R(-19, -58, 38, 8, "#e9edf4") + R(-19, -20, 38, 6, "#e9edf4") + times(3, i => C(-9 + i * 9, -35 - (i % 2) * 6, 5, "#f7b4b0")) + R(-13, -92, 26, 16, STEEL, 4) + L("M19-66q20 14 0 42", STEEL, 5));
-const teapot = (x, y, s = 1) => G(x, y, s, E(0, -15, 24, 16, "#e9edf4") + P("M-20-20q-16-4-17-17l7 1q2 9 12 10z", "#e9edf4") + L("M22-22q16 1 9 15q-4 6-11 4", "#e9edf4", 5) + E(0, -29, 11, 5, PLATE) + C(0, -34, 3.5, PLATE) + L("M-10-14q10 8 20 0M-14-9q14 8 28 0", PLATE, 2.4));
 const cup = (x, y, c = PLATE) => P(`M${x - 11} ${y - 15}h22l-4 15h-14z`, "#e9edf4") + R(x - 10, y - 12, 20, 3, c);
 const glass = (x, y, s = 1) => G(x, y, s, P("M-11-34h22l-3 34h-16z", "#dff0f6", ' fill-opacity=".85"') + P("M-10-24h20l-2 24h-16z", "#9ccfe0"));
 const pillbox = (x, y, s = 1, open = -1) => G(x, y, s, R(-58, -22, 116, 22, "#e9edf4", 5) + ["#ff8a5c", "#f2c230", "#7fb7cf", "#5b6aa6"].map((c, i) => R(-54 + i * 27.5, i === open ? -44 : -30, 25, i === open ? 24 : 12, c, 3) + C(-41.5 + i * 27.5, -11, 4.5, "#ffffff") + C(-41.5 + i * 27.5, -11, 2, STEEL)).join(""));
@@ -183,7 +181,6 @@ const bowl = (x, y, s = 1) => G(x, y, s, P("M-40-30h80q-4 26-26 30h-28q-22-4-26-
 const tiles = (x, y, w, h, a, b, s = 38) => { let o = R(x, y, w, h, a), d = ""; for (let X = x; X <= x + w; X += s) d += `M${X} ${y}v${h}`; for (let Y = y; Y <= y + h; Y += s) d += `M${x} ${Y}h${w}`; return o + L(d, b, 2.4); };
 const cupboard = (x, y, w, h, k, c = WOOD_HI) => R(x, y, w, h, mix(c, INK, .3)) + times(k, i => R(x + 6 + i * w / k, y + 8, w / k - 10, h - 16, c, 3) + R(x + 16 + i * w / k, y + 20, w / k - 30, h - 40, mix(c, "#ffffff", .1), 2) + C(x + (i % 2 ? 18 : w / k - 14) + i * w / k, y + h * .42, 4.5, LAMP));
 const lampHang = (x, l, c = RED) => R(x - 1.5, 0, 3, l, INK) + P(`M${x - 40} ${l + 34}q2-34 40-36q38 2 40 36z`, c) + E(x, l + 36, 16, 9, LAMP);
-const glow = (x, l, h, w) => P(`M${x - 36} ${l}L${x - w} ${h}H${x + w}L${x + 36} ${l}z`, LAMP, ' fill-opacity=".2"');
 function motorbike(x, y, s, c = "#1f6a5a") {
   const wheel = X => C(X, -44, 44, "#22263a") + C(X, -44, 32, STEEL) + C(X, -44, 27, "#3a4058") + times(8, i => { const t = i * Math.PI / 4; return L(`M${X} -44l${n(Math.cos(t) * 30)} ${n(Math.sin(t) * 30)}`, STEEL, 2.4); }) + C(X, -44, 9, STEEL);
   return G(x, y, s, E(0, 0, 176, 11, INK, SHADE) + wheel(-112) + wheel(116) + L("M116-44L82-150", STEEL, 10) + L("M-112-44L-30-52", STEEL, 9) + R(-140, -28, 96, 13, STEEL, 6) + E(-22, -50, 38, 25, "#6b7188") + C(-22, -50, 14, STEEL)

@@ -60,7 +60,7 @@
 .day[data-time=evening] .dusk{opacity:.42}
 .day[data-time=evening][data-done] .right .dusk{opacity:.12}
 .scenery .lights{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .5s ease .45s}
-.day[data-done] .lights{opacity:1}
+.day:is([data-time=afternoon],[data-time=evening])[data-done] .lights{opacity:1}
 .fan{position:absolute;left:8.42%;top:59.46%;width:14.4%;translate:-50% -50%;animation:spin 1.6s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 .hands{position:absolute;left:16.05%;top:7.57%;width:0;height:0}
@@ -131,7 +131,7 @@
 .verdict{width:fit-content;max-width:34em;margin:0 auto 12px;min-height:46px;padding:10px 18px;border-radius:8px;background:#fff;color:var(--ink);font-weight:600;line-height:1.35;text-align:center}
 .verdict[data-ok=false]{background:#ffe3e0;color:#8f1622}
 .verdict[data-ok=true]{background:#d9f5e6;color:#0f5a3c}
-.foods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.foods{display:grid;align-items:end;grid-template-columns:repeat(4,1fr);gap:8px}
 .foods button{display:grid;justify-items:center;cursor:pointer;font-weight:600;transition:transform .16s var(--out)}
 .foods button img{width:min(100%,118px);transition:transform .25s var(--out)}
 .foods span{margin-top:26px;padding:6px 12px;border-radius:8px;background:var(--wood)}
@@ -141,6 +141,7 @@
 .gate{position:relative;flex:1;display:grid;padding:clamp(90px,8.4vw,150px) 9% 42%}
 .gate .art{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 100%}
 .board{position:relative;align-self:start;background:#1f5a49;border:10px solid #d8c39a;border-radius:4px;padding:24px 26px 26px;box-shadow:0 10px 0 #0003;display:grid;gap:12px}
+.board p{text-wrap:pretty}
 .board h2{color:#ffe39b}
 
 .clinic{position:relative;padding-top:60px}
@@ -179,6 +180,7 @@
 }
 @media(prefers-reduced-motion:reduce){.page *,.page *::before,.page *::after{transition:none!important;animation:none!important}.alley .pulse{display:none}}
 
+@media(max-width:1300px) and (min-width:1101px){.app{gap:8px;padding-top:14px}.icon{width:42px;height:42px}}
 @media(max-width:1100px){
   .row,.clockbar{display:block;max-width:760px}
   .hero{display:flow-root;max-width:760px}
@@ -191,8 +193,8 @@
   .intro{padding:8px 20px 26px}
   .hero .roofR{display:none}
   .homes .right{border-top:26px solid var(--new-lo)}
-  .alley{height:110px}
-  .row>.alley{background-size:120px auto;background-position:50% -150px}
+  .alley{height:172px}
+  .row>.alley{background-size:120px auto;background-position:50% 0;background-repeat:repeat}
   .homes .row>.alley{background:none}
   .gate{padding-bottom:44%}
   .billboard{position:relative;top:0;width:min(88%,700px)}
@@ -208,18 +210,21 @@
   .day[data-time=evening] .sun{transform:translate(0,380px) scale(.6)}
   .page{--tiles:url(/images/nha-minh/home/floor.svg) 0 0/10.53vw}
   .open .inside{background:linear-gradient(#8fd0e6,#ffe3b8) 0 0/100% 107vw no-repeat,var(--tiles)}
-  .food .inside{padding-top:63vw;background:#e6edf8}
+  .food.wood .inside{padding-top:63vw;background:#e6edf8}
   .food .foods{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
   .foods span{margin-top:12px;padding:4px 6px;font-size:14px}
   .food .table{inset:auto 2% 5vw}
   .verdict{padding:8px 12px;margin-bottom:8px;font-size:var(--t-small)}
   .clockbar>*{min-height:0;padding:12px 20px}
   .clockbar div{gap:4px;padding:0 12px 10px;background:var(--old-lo)}
-  .clockbar button{flex:1;padding:0 6px}
+  .clockbar button{flex:1;padding:0 6px;font-size:var(--t-small)}
   .page .wide{display:none}
   .page .narrow{display:block}
-  .homes .row .left.live{background:var(--tiles)}
-  .homes .row .right.live{background:#b98457}
+  .homes .live{isolation:isolate}
+  .homes .live::after{content:"";position:absolute;z-index:-1;inset:calc(97.3vw - 2px) 0 0;background:var(--tiles)}
+  .homes .right.live::after{top:calc(78.7vw - 2px);background:#b98457}
+  .foot{flex-wrap:wrap}
+  .foot p{flex:1 1 150px}
   .app{position:relative;inset:auto;translate:none;width:auto;max-width:330px;margin:-34px 20px 28px auto;scroll-margin-top:70px}
   .monitor{position:relative;inset:auto;width:auto;margin:-22% 12px 28px;padding:12px 14px 10px;scroll-margin-bottom:20px}
   .monitor li{grid-template-columns:78px 1fr auto;padding:4px 8px;margin-inline:-8px}

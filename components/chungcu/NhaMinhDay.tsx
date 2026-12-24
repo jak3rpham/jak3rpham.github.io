@@ -7,7 +7,7 @@ const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // The sample day uses the medicines, times and buttons in the app's own screens.
 const DAY = [
-  { t: "Morning", vi: "Sáng", hello: "Chào buổi sáng,", tag: "Sáng (sau ăn)", name: "Amlodipine 5mg", more: "Uống 1 viên", press: "Đã uống rồi", means: "I’ve taken it", done: "Đã uống", row: "Amlodipine 5mg", state: "Taken", news: "Dad took his morning pill.", pose: "drink", h: 210, m: 30 },
+  { t: "Morning", vi: "Sáng", hello: "Chào buổi sáng,", tag: "Sáng (sau ăn)", name: "Amlodipine 5mg", more: "Uống 1 viên", press: "Đã uống rồi", means: "I’ve taken it", done: "Đã uống", row: "Amlodipine 5mg", state: "Taken", news: "Dad took his morning pill.", pose: "drink", h: 225, m: 30 },
   { t: "Noon", vi: "Trưa", hello: "Chào buổi trưa,", tag: "Trưa", name: "Hôm nay bác khỏe không ạ?", more: "", press: "Báo con: ổn", means: "Tell the kids I’m fine", done: "Đã báo con", row: "A message from Dad", state: "He’s fine", news: "Dad says he’s fine.", pose: "wave", h: 360, m: 0 },
   { t: "Afternoon", vi: "Chiều", hello: "Chào buổi chiều,", tag: "17:00", name: "Đo huyết áp buổi chiều", more: "", press: "Ghi số đo", means: "Log my blood pressure", done: "Đã ghi", row: "Blood pressure", state: "Logged", news: "Dad logged his blood pressure.", pose: "cuff", h: 510, m: 0 },
   { t: "Evening", vi: "Tối", hello: "Chào buổi tối,", tag: "Tối (sau khi ăn)", name: "Atorvastatin 10mg", more: "Uống 1 viên", press: "Đã uống rồi", means: "I’ve taken it", done: "Đã uống", row: "Atorvastatin 10mg", state: "Taken", news: "Dad took his evening pill.", pose: "drink", h: 600, m: 0 },
