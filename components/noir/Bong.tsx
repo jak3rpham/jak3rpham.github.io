@@ -1,104 +1,89 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
 import { SiteBar, SiteEnd, door } from "@/components/frame/Frame";
 import { useSeen } from "@/components/lab/hooks";
 import { WORK } from "@/lib/lab/content";
+import { ART, Caption, FRAMES, Layer, Leaves, Mist, OpenButton, POSTER, WholePicture, useOn } from "./valley/art";
+import { Clip } from "./valley/Clip";
+import { Names } from "./valley/Names";
+import { Walk } from "./valley/Walk";
 import s from "./Bong.module.css";
 
-const ART = "/images/vng-demo";
+type Ring = [number, number, number, number];
+type Try = { src: string; w: number; h: number; alt: string; text: string; rings?: Ring[] };
 
-const PLATES = [
-  { file: "kf1-the-gate-at-dawn", title: "The Gate at Dawn", note: "The first try came out as a Japanese torii.", alt: "A weathered three-tiered gate under storm clouds, hills and fog beyond the arch" },
-  { file: "kf2-the-wanderer-enters", title: "The Wanderer Enters", alt: "A figure in a teal robe and wide hat walks through a gate into thick fog" },
-  { file: "kf3-path-of-guardians", title: "Path of Guardians", alt: "The wanderer far down a stone path lined with mossy seated statues" },
-  { file: "kf4-the-kneeling-moment", title: "The Kneeling Moment", alt: "A gloved hand touches a stone face held in roots and moss, a red leaf below" },
-  { file: "kf5-after-the-recognition", title: "After the Recognition", note: "The first two tries came out as demons.", alt: "The wanderer stands beside a fallen stone head, two statues and red lights in the fog" },
+const LOGOS: Try[] = [
+  { src: "type/logo-flux", w: 369, h: 556, alt: "Flux version of the logo, spelled BIÔNG VESPERA", text: "Flux", rings: [[160, 233, 44, 34]] },
+  { src: "type/logo-gpt", w: 369, h: 556, alt: "GPT Image version of the logo, spelled BÓNG VESPERA", text: "GPT Image" },
+];
+const TAGLINES: Try[] = [
+  { src: "valley/try-flux-tagline", w: 368, h: 413, alt: "Flux version of the tagline, spelled SỖNG MÂ KHÂNG QUÁN", text: "The tagline, by Flux", rings: [[133, 172, 92, 38], [270, 174, 54, 36], [189, 300, 122, 36], [186, 372, 98, 34]] },
+  { src: "valley/try-gpt-tagline", w: 384, h: 413, alt: "GPT Image version of the tagline, spelled SƯƠNG MÙ KHÔNG QUÊN", text: "The tagline, by GPT Image" },
+];
+const LAYERS: Try[] = [
+  { src: "valley/try-art", w: 368, h: 555, alt: "The poster picture without any lettering", text: "The poster before the logo" },
+  { src: "valley/try-overlay", w: 368, h: 553, alt: "A dark teal gradient with an orange streak", text: "A dark overlay I dropped" },
 ];
 
-function Plate({ i }: { i: number }) {
-  const p = PLATES[i];
-  return <figure className={s[`p${i + 1}`]}>
-    <span className={s.plate} data-in><img src={`${ART}/stills/${p.file}.webp`} alt={p.alt} width="1664" height="2496" loading="lazy" /></span>
-    <figcaption><h3>{p.title}</h3>{p.note && <p>{p.note}</p>}</figcaption>
-  </figure>;
-}
-
-function Clip({ file, label, children, className }: { file: string; label: string; children: string; className: string }) {
-  const video = useRef<HTMLVideoElement>(null), held = useRef(false);
-  const [playing, setPlaying] = useState(false);
-  useEffect(() => {
-    const v = video.current;
-    if (!v) return;
-    const save = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (save || matchMedia("(prefers-reduced-motion: reduce)").matches) held.current = true;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) v.pause();
-      else if (!held.current) void v.play().catch(() => {});
-    }, { threshold: .3 });
-    io.observe(v);
-    return () => io.disconnect();
-  }, []);
-  const toggle = () => {
-    const v = video.current;
-    if (!v) return;
-    held.current = !v.paused;
-    if (v.paused) void v.play().catch(() => {}); else v.pause();
-  };
-  return <figure className={className}>
-    <span className={s.plate}><video ref={video} src={`${ART}/motion/${file}.mp4`} poster={`${ART}/motion/${file}.webp`} width="720" height="960" muted loop playsInline preload="none" aria-label={label} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} /></span>
-    <figcaption className={s.clipText}>
-      <p>{children}</p>
-      <button type="button" className={s.btn} onClick={toggle} aria-label={`${playing ? "Pause" : "Play"}: ${label}`}>{playing ? "Pause" : "Play"}</button>
-    </figcaption>
-  </figure>;
+function Tries({ of, className }: { of: Try[]; className: string }) {
+  return <div className={className}>{of.map(t => <figure key={t.src} data-in>
+    <span className={s.framed}><img src={`${ART}/${t.src}.webp`} alt={t.alt} width={t.w} height={t.h} loading="lazy" />
+      {t.rings && <svg viewBox={`0 0 ${t.w} ${t.h}`} aria-hidden="true">{t.rings.map(([cx, cy, rx, ry]) => <ellipse key={cy} cx={cx} cy={cy} rx={rx} ry={ry} pathLength="1" transform={`rotate(-4 ${cx} ${cy})`} />)}</svg>}
+    </span>
+    <figcaption>{t.text}</figcaption>
+  </figure>)}</div>;
 }
 
 export function Bong() {
-  const root = useSeen<HTMLElement>();
-  return <><SiteBar project={WORK.bong} />
+  const root = useSeen<HTMLElement>(), hero = useOn<HTMLElement>(), face = useOn<HTMLElement>(), sky = useOn<HTMLElement>();
+  return <WholePicture><SiteBar project={WORK.bong} />
     <main ref={root} id="content" tabIndex={-1} className={s.page}>
-      <section className={s.hero}>
-        <div className={s.title}>
-          <h1><span>Bóng</span> <span>Vespera</span></h1>
+      <section ref={hero} className={s.hero}>
+        <h1 className={s.srOnly}>Bóng Vespera</h1>
+        <div className={s.poster} style={door("bong")}><Layer name="poster" alt={POSTER.alt} eager /></div>
+        <Mist /><Leaves />
+        <div className={s.intro}>
           <p>A fictional mobile RPG ad campaign I made in six hours with four AI models.</p>
-        </div>
-        <span className={`${s.plate} ${s.poster}`} style={door("bong")}><img src={`${ART}/final/ad-mockup-final.webp`} alt="Bóng Vespera poster: a traveller in a wide hat faces a giant fallen statue in a misty green valley" width="1664" height="2496" fetchPriority="high" /></span>
-      </section>
-
-      <section id="story" className={s.story}>
-        <div className={s.left}><Plate i={0} /><Plate i={2} /><Plate i={4} /></div>
-        <div className={s.right}>
-          <div className={s.tale}>
-            <h2>The story</h2>
-            <p>A wanderer enters a forgotten valley where the ruins whisper names, including the wanderer’s own.</p>
-          </div>
-          <Plate i={1} /><Plate i={3} />
+          <OpenButton picture={POSTER} name="Poster">See the whole poster</OpenButton>
         </div>
       </section>
 
-      <section id="logo" className={s.logo}>
-        <div className={s.tale}>
-          <h2>The logo</h2>
-          <p>Flux misspelled the name, so I made the logo in GPT Image.</p>
-        </div>
-        <div className={s.pair}>
-          <figure><span className={s.plate}><img src={`${ART}/type/logo-flux.webp`} alt="Flux version of the logo, spelled BIÔNG VESPERA" width="369" height="556" loading="lazy" /></span><figcaption>Flux</figcaption></figure>
-          <figure><span className={s.plate}><img src={`${ART}/type/logo-gpt.webp`} alt="GPT Image version of the logo, spelled BÓNG VESPERA" width="369" height="556" loading="lazy" /></span><figcaption>GPT Image</figcaption></figure>
-        </div>
+      <Walk />
+
+      <section ref={face} className={s.face}>
+        <Layer name="face" alt={FRAMES.face.alt} />
+        <Leaves />
+        <Caption id="face" />
       </section>
+
+      <Names />
 
       <section id="motion" className={s.motion}>
+        <div className={s.back}><div className={s.plate}><Layer name="path" /><Layer name="guard-left" box={[0, 44, 34, 56]} /><Layer name="guard-right" box={[78, 56, 22, 44]} /></div></div>
         <h2>Motion tests</h2>
         <Clip className={s.good} file="motion-kf3-to-kf5-seedance" label="Frames 3 and 5">Frames 3 and 5, animated in Seedance.</Clip>
         <Clip className={s.chain} file="motion-multiframes-experimental" label="All five frames">All five frames in one clip, with visible jumps between scenes.</Clip>
       </section>
 
-      <section id="ideas" className={s.ideas}>
+      <section id="logo" className={s.logo}>
+        <div className={s.wallLeft}>
+          <div className={s.tale}>
+            <h2>The logo</h2>
+            <p>Flux misspelled the name, so I made the logo in GPT Image.</p>
+            <p>It misspelled the tagline too. It should say Sương mù không quên, “the mist does not forget”. I left the tagline out of the poster.</p>
+          </div>
+          <Tries of={LAYERS} className={s.tries} />
+        </div>
+        <div className={s.wallRight}><Tries of={LOGOS} className={s.tries} /><Tries of={TAGLINES} className={s.tries} /></div>
+      </section>
+
+      <section ref={sky} id="ideas" className={s.ideas}>
+        <div className={s.back}><div className={s.plate}><Layer name="door" box={[36, 50, 31, 34]} /><Layer name="gate" /></div></div>
+        <Mist />
         <h2>Other ideas</h2>
-        <article><h3>The Last Lantern</h3><p>A girl carries the last living flame through a fallen empire.</p></article>
-        <article><h3>Heaven’s Edge</h3><p>A warrior climbs a thousand-step shrine to fight a god.</p></article>
+        <article className={s.lantern}><h3>The Last Lantern</h3><p>A girl carries the last living flame through a fallen empire.</p></article>
+        <article className={s.edge}><h3>Heaven’s Edge</h3><p>A warrior climbs a thousand-step shrine to fight a god.</p></article>
       </section>
     </main>
     <SiteEnd project="bong" />
-  </>;
+  </WholePicture>;
 }
