@@ -86,7 +86,7 @@ export function Western() {
       <dl>{ORDER.map(i => <div key={BODIES[i].id}><dt>{BODIES[i].name}</dt><dd ref={n => { signs.current[i] = n; }}>{signOf(planetAt(BODIES[i].id, FIRST))}</dd></div>)}</dl>
     </div>
     <div ref={wheel} className={s.wheel} role="slider" tabIndex={0} aria-label="Date" aria-valuemin={0} aria-valuemax={Math.round((MAX - MIN) / DAY)} aria-valuenow={Math.round((FIRST - MIN) / DAY)} aria-valuetext={dateText(FIRST, "UTC")}>
-      <img className={s.engraving} src="/images/messtar/sky/rings.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" draggable={false} />
+      <img className={s.engraving} src="/images/messtar/sky/rings.webp" alt="" width="1200" height="1200" loading="lazy" draggable={false} />
       <svg viewBox="-500 -500 1000 1000" aria-hidden="true">
         <circle r="497" /><circle r="440" /><circle r="448" className={s.ticks} pathLength="360" />
         {BODIES.map(b => <circle key={b.id} r={b.r} className={s.orbit} />)}
@@ -97,8 +97,8 @@ export function Western() {
             <text><textPath href={`#sign-${n}`} startOffset="50%">{n}</textPath></text></g>;
         })}
       </svg>
-      <img className={s.earth} src="/images/messtar/sky/armillary.webp" alt="" width="386" height="506" loading="lazy" decoding="async" draggable={false} />
-      {BODIES.map((b, i) => <img key={b.id} ref={n => { bodies.current[i] = n; }} className={s.planet} src={`/images/messtar/sky/${b.img}.webp`} alt="" width={b.iw} height={b.ih} loading="lazy" decoding="async" draggable={false}
+      <img className={s.earth} src="/images/messtar/sky/armillary.webp" alt="" width="386" height="506" loading="lazy" draggable={false} />
+      {BODIES.map((b, i) => <img key={b.id} ref={n => { bodies.current[i] = n; }} className={s.planet} src={`/images/messtar/sky/${b.img}.webp`} alt="" width={b.iw} height={b.ih} loading="lazy" draggable={false}
         style={{ "--w": b.w, "--ar": b.ih / b.iw, transform: where(planetAt(b.id, FIRST), b.r) } as React.CSSProperties} />)}
     </div>
   </section>;

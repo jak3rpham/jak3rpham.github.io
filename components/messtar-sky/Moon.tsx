@@ -8,7 +8,7 @@ export function shade(angle: number) {
 
 export function Moon({ angle, alt = "" }: { angle: number; alt?: string }) {
   return <span className={s.moon}>
-    <img src="/images/messtar/sky/full-moon.webp" alt={alt} width="256" height="259" loading="lazy" decoding="async" draggable={false} />
+    <img src="/images/messtar/sky/full-moon.webp" alt={alt} width="256" height="259" loading="lazy" draggable={false} />
     <svg viewBox="-50 -50 100 100" aria-hidden="true"><path d={shade(angle)} /></svg>
   </span>;
 }

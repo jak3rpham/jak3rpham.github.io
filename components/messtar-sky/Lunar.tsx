@@ -75,8 +75,8 @@ export function Lunar() {
     </div>
     <p className={s.day}><b ref={day}>Day {FIRST}</b><span ref={phase}>{phaseName(angle(FIRST))}</span></p>
     <div className={s.sea} aria-hidden="true">
-      {[0, 1, 2, 3, 4].map(i => <img key={i} src="/images/messtar/sky/wave.webp" alt="" width="486" height="298" loading="lazy" decoding="async" draggable={false} />)}
-      <img className={s.fish} src="/images/messtar/sky/carp.webp" alt="" width="460" height="310" loading="lazy" decoding="async" draggable={false} />
+      {[0, 1, 2, 3, 4].map(i => <img key={i} src="/images/messtar/sky/wave.webp" alt="" width="486" height="298" loading="lazy" draggable={false} />)}
+      <img className={s.fish} src="/images/messtar/sky/carp.webp" alt="" width="460" height="310" loading="lazy" draggable={false} />
     </div>
   </section>;
 }

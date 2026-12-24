@@ -34,7 +34,7 @@ export function Birth() {
     </div>
     <div className={s.gifts} data-stale={!!error || undefined} aria-live="polite">
       <div className={s.gift}>
-        <span className={s.art}><img src="/images/messtar/sky/sun.webp" alt="" width="425" height="428" loading="lazy" decoding="async" draggable={false} /></span>
+        <span className={s.art}><img src="/images/messtar/sky/sun.webp" alt="" width="425" height="428" loading="lazy" draggable={false} /></span>
         <p><b>{sky.signs.join(" or ")}</b><span>{sky.signs.length > 1 ? "Sun sign, depending on the birth time" : "Sun sign"}</span></p>
       </div>
       <div className={s.gift}>
@@ -42,7 +42,7 @@ export function Birth() {
         <p><b>{sky.phase}</b><span>The Moon that night</span></p>
       </div>
       <div className={s.gift}>
-        <span className={s.art}><img src="/images/messtar/sky/cartouche.webp" alt="" width="760" height="800" loading="lazy" decoding="async" draggable={false} /></span>
+        <span className={s.art}><img src="/images/messtar/sky/cartouche.webp" alt="" width="760" height="800" loading="lazy" draggable={false} /></span>
         <p><b>{sky.path}</b><span>Life path number</span></p>
       </div>
     </div>

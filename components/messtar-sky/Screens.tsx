@@ -22,15 +22,15 @@ export function Screens() {
   }, []);
   const show = (i: number) => { const el = row.current!; el.scrollBy({ left: mid(el.children[i]) - mid(el), behavior: calm() ? "instant" : "smooth" }); };
   return <section id="app" className={s.screens} aria-labelledby="app-title">
-    <img className={`${s.peak} ${s.peakL}`} src="/images/messtar/sky/mountain.webp" alt="" width="981" height="561" loading="lazy" decoding="async" draggable={false} />
-    <img className={`${s.peak} ${s.peakR}`} src="/images/messtar/sky/mountain.webp" alt="" width="981" height="561" loading="lazy" decoding="async" draggable={false} />
+    <img className={`${s.peak} ${s.peakL}`} src="/images/messtar/sky/mountain.webp" alt="" width="981" height="561" loading="lazy" draggable={false} />
+    <img className={`${s.peak} ${s.peakR}`} src="/images/messtar/sky/mountain.webp" alt="" width="981" height="561" loading="lazy" draggable={false} />
     <div className={s.appCopy}>
       <h2 id="app-title">In the app</h2>
       <p>The daily reading works without an account.</p>
       <a className={m.btn} href="https://messtar.app" target="_blank" rel="noreferrer">Open Messtar</a>
     </div>
     <div ref={row} className={s.row} tabIndex={0} role="group" aria-label="App screens" data-lenis-prevent-touch>
-      {SCREENS.map(([id, name], i) => <img key={id} src={`/images/messtar/${id}.webp`} alt={`${name} in the Messtar app`} width="640" height="1391" loading="lazy" decoding="async" draggable={false} data-on={i === on || undefined} onClick={() => show(i)} />)}
+      {SCREENS.map(([id, name], i) => <img key={id} src={`/images/messtar/${id}.webp`} alt={`${name} in the Messtar app`} width="640" height="1391" loading="lazy" draggable={false} data-on={i === on || undefined} onClick={() => show(i)} />)}
     </div>
     <div className={s.tabs} role="group" aria-label="Choose a screen">{SCREENS.map(([id, name], i) => <button key={id} type="button" aria-pressed={i === on} onClick={() => show(i)}>{name}</button>)}</div>
   </section>;

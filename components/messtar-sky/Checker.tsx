@@ -17,7 +17,7 @@ export function Checker() {
   const [on, setOn] = useState(0);
   const p = SENTENCES[on];
   return <section id="checker" className={s.checker} aria-labelledby="checker-title">
-    <img className={s.feather} src="/images/messtar/sky/feather.webp" alt="" width="277" height="463" loading="lazy" decoding="async" draggable={false} />
+    <img className={s.feather} src="/images/messtar/sky/feather.webp" alt="" width="277" height="463" loading="lazy" draggable={false} />
     <div className={s.checkCopy}>
       <h2 id="checker-title">Checking the AI’s readings</h2>
       <p>The app calculates the chart and AI writes the reading. Pick a sentence to check it.</p>
@@ -27,7 +27,7 @@ export function Checker() {
     </div>
     <div className={s.proof}>
       <h3>Sample chart</h3>
-      <ul>{FACTS.map((f, i) => <li key={f.img} data-hit={p.fact === i || undefined}><img src={`/images/messtar/sky/${f.img}.webp`} alt="" width={f.w} height={f.h} loading="lazy" decoding="async" draggable={false} />{f.text}</li>)}</ul>
+      <ul>{FACTS.map((f, i) => <li key={f.img} data-hit={p.fact === i || undefined}><img src={`/images/messtar/sky/${f.img}.webp`} alt="" width={f.w} height={f.h} loading="lazy" draggable={false} />{f.text}</li>)}</ul>
       <div className={s.verdict} aria-live="polite"><strong key={on}>{p.ok ? "Kept" : "Rejected"}</strong><p>{p.why}</p></div>
     </div>
   </section>;

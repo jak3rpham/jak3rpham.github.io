@@ -34,7 +34,7 @@ export function IChing() {
 
   const hex = done ? HEXAGRAMS[lines.map(n => n % 2).join("")] : null;
   return <section id="iching" className={s.iching} aria-labelledby="iching-title">
-    <img className={s.bagua} src="/images/messtar/sky/bagua-large.webp" alt="" width="1241" height="1243" loading="lazy" decoding="async" draggable={false} style={{ transform: `rotate(${lines.length * 45}deg)` }} />
+    <img className={s.bagua} src="/images/messtar/sky/bagua-large.webp" alt="" width="1241" height="1243" loading="lazy" draggable={false} style={{ transform: `rotate(${lines.length * 45}deg)` }} />
     <div className={s.ichCopy}>
       <h2 id="iching-title">I Ching</h2>
       <p>Toss three coins six times. Each toss adds a line, from the bottom up.</p>
@@ -43,8 +43,8 @@ export function IChing() {
     <div className={s.coins} onClick={done ? undefined : toss}>
       {coins.map((h, i) => <span key={i} ref={n => { arcs.current[i] = n; }} className={s.arc}>
         <span ref={n => { spins.current[i] = n; }} className={s.coin} style={{ transform: face(h) }}>
-          <img src="/images/messtar/sky/coin.webp" alt="" width="420" height="420" loading="lazy" decoding="async" draggable={false} />
-          <img className={s.tail} src="/images/messtar/sky/coin-tail.webp" alt="" width="420" height="420" loading="lazy" decoding="async" draggable={false} />
+          <img src="/images/messtar/sky/coin.webp" alt="" width="420" height="420" loading="lazy" draggable={false} />
+          <img className={s.tail} src="/images/messtar/sky/coin-tail.webp" alt="" width="420" height="420" loading="lazy" draggable={false} />
         </span>
       </span>)}
     </div>

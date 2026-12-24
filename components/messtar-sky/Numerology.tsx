@@ -21,9 +21,9 @@ export function Numerology() {
       {words.map((w, k) => <div key={k}>{w.map((l, i) => <span key={`${i}${l.c}`}><b>{l.c}</b><i>{l.n}</i></span>)}</div>)}
     </div>
     <div className={s.total}>
-      <img className={s.moth} src="/images/messtar/sky/moth.webp" alt="" width="482" height="479" loading="lazy" decoding="async" draggable={false} />
+      <img className={s.moth} src="/images/messtar/sky/moth.webp" alt="" width="482" height="479" loading="lazy" draggable={false} />
       <div className={s.cartouche}>
-        <img src="/images/messtar/sky/cartouche.webp" alt="" width="760" height="800" loading="lazy" decoding="async" draggable={false} />
+        <img src="/images/messtar/sky/cartouche.webp" alt="" width="760" height="800" loading="lazy" draggable={false} />
         <strong key={end}>{letters.length ? end : ""}</strong>
       </div>
       <p aria-live="polite">{letters.length ? <><span>The letters add up to {sum}.</span>{steps.map(t => <span key={t}>{t}</span>)}</> : <span>Type at least one letter.</span>}</p>

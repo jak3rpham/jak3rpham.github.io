@@ -6,7 +6,7 @@ import s from "./Messtar.module.css";
 
 const CARDS = "/images/messtar/cards";
 const START = DECK.findIndex(c => c.id === "m18");
-const DEAL = 1500;
+const DEAL = 1050;
 const useLayout = typeof window === "undefined" ? useEffect : useLayoutEffect;
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -33,7 +33,7 @@ export function Tarot() {
     setStage("deck");
     let timer = 0;
     const check = () => {
-      if (fan.current!.getBoundingClientRect().top > innerHeight * .55) return;
+      if (fan.current!.parentElement!.getBoundingClientRect().top > innerHeight * .74) return;
       removeEventListener("scroll", check);
       setStage("deal");
       timer = window.setTimeout(() => setStage("ready"), DEAL);

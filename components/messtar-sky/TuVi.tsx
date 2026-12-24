@@ -24,21 +24,21 @@ export function TuVi() {
     e.preventDefault(); const i = (on + step) % 12; go(i); cells.current[i]!.focus();
   };
   return <section id="tuvi" className={s.tuvi} aria-labelledby="tuvi-title">
-    <img className={`${s.cloud} ${s.cloudL}`} src="/images/messtar/sky/cloud.webp" alt="" width="900" height="549" loading="lazy" decoding="async" draggable={false} />
-    <img className={`${s.cloud} ${s.cloudR}`} src="/images/messtar/sky/cloud.webp" alt="" width="900" height="549" loading="lazy" decoding="async" draggable={false} />
+    <img className={`${s.cloud} ${s.cloudL}`} src="/images/messtar/sky/cloud.webp" alt="" width="900" height="549" loading="lazy" draggable={false} />
+    <img className={`${s.cloud} ${s.cloudR}`} src="/images/messtar/sky/cloud.webp" alt="" width="900" height="549" loading="lazy" draggable={false} />
     <div className={s.tuviCopy}>
       <h2 id="tuvi-title">Tử Vi</h2>
       <p>Vietnamese astrology splits a life into twelve palaces. Each one is read together with three others. Pick a palace to see them.</p>
     </div>
     <div className={s.board} role="group" aria-label="Twelve palaces" onKeyDown={keys}>
-      <img className={s.frame} src="/images/messtar/sky/palaces.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async" draggable={false} />
+      <img className={s.frame} src="/images/messtar/sky/palaces.webp" alt="" width="1254" height="1254" loading="lazy" draggable={false} />
       {PALACES.map(([vi, en, img, w, h], i) => <button key={vi} ref={n => { cells.current[i] = n; }} type="button" className={s.cell} tabIndex={i === on ? 0 : -1} aria-pressed={i === on} aria-label={`${vi}, ${en}`}
         data-with={[4, 6, 8].includes((i - on + 12) % 12) || undefined} onClick={() => go(i)} style={{ left: `${X[CELLS[i][0]] * 100}%`, top: `${Y[CELLS[i][1]] * 100}%` }}>
-        <img src={`/images/messtar/sky/p-${img}.webp`} alt="" width={w} height={h} loading="lazy" decoding="async" draggable={false} style={{ "--fit": Math.min(1, w / h) } as React.CSSProperties} />
+        <img src={`/images/messtar/sky/p-${img}.webp`} alt="" width={w} height={h} loading="lazy" draggable={false} style={{ "--fit": Math.min(1, w / h) } as React.CSSProperties} />
       </button>)}
       <p className={s.palace} aria-live="polite"><b lang="vi">{PALACES[on][0]}</b><span>{PALACES[on][1]}</span></p>
       <div className={s.crane} style={{ transform: `translate(calc(${PERCH[on][0]}*var(--W)),calc(${PERCH[on][1]}*var(--W)))` }}>
-        <img src="/images/messtar/sky/crane.webp" alt="" width="478" height="443" loading="lazy" decoding="async" draggable={false} data-left={left || undefined} />
+        <img src="/images/messtar/sky/crane.webp" alt="" width="478" height="443" loading="lazy" draggable={false} data-left={left || undefined} />
       </div>
     </div>
   </section>;
