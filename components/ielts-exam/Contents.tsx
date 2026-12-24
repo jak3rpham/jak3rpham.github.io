@@ -20,6 +20,6 @@ export function Contents() {
       <p>No real exam papers are used.</p>
       <p>I can also paste in a text or a video transcript and have AI draft new questions from it.</p>
     </div>
-    <div className={s.pile} data-dealt={dealt || undefined}>{SHOTS.map(({ src, alt }, i) => { const deep = (i - top + SHOTS.length) % SHOTS.length; return <img key={src} src={`/images/ielts/${src}.webp`} alt={alt} aria-hidden={deep > 0} data-deep={deep} width="2040" height="1148" loading="lazy" draggable={false} />; })}</div>
+    <div className={s.pile} data-dealt={dealt || undefined}>{SHOTS.map(({ src, alt }, i) => { const deep = (i - top + SHOTS.length) % SHOTS.length; return <img key={src} src={`/images/ielts/${src}.webp`} alt={alt} aria-hidden={deep > 0} data-deep={deep} width="2040" height="1148" loading="lazy" decoding="async" draggable={false} />; })}</div>
   </section>;
 }

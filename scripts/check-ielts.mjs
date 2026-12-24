@@ -65,18 +65,34 @@ async function exam(width) {
   const p = await open(width, width < 600 ? 844 : 900, width < 600 ? { hasTouch: true, isMobile: true } : {}), tag = `${width}: `;
   await p.evaluate(() => { window.said = []; speechSynthesis.speak = u => said.push(u); speechSynthesis.cancel = () => {}; });
   const pick = (q, n) => p.locator(`[data-q="${q}"]`).getByRole("button", { name: n, exact: true }), note = q => p.locator(`[data-q="${q}"] [role=status]`).textContent(), score = p.locator("#more [role=status]").last();
-  ok(`${tag}score waits for the answers`, (await score.innerText()) === "Answer all five to get your score.");
-  await pick(1, "Not Given").click(); await pick(2, "They were built by engineers").click(); await pick(3, "reduce").click();
-  ok(`${tag}notes for 2 and 3`, /^Wrong\. B\./.test(await note(2)) && /^Correct!/.test(await note(3)));
+  ok(`${tag}score waits for the answers`, (await score.innerText()) === "Answer all six to get your score.");
+  await pick(1, "Not Given").click(); await pick(2, "They were built by engineers").click(); ok(`${tag}note for 2`, /^Wrong\. B\./.test(await note(2)));
+  const again = q => p.locator(`[data-q="${q}"]`).getByRole("button", { name: "Rub it out and try again" }), step = i => p.locator(`[data-step="${i}"]`), W = w => p.locator(`[data-w="${w}"]`), M = m => p.locator(`[data-m="${m}"]`);
+  for (const i of [0, 2, 1, 3]) await step(i).click();
+  ok(`${tag}a wrong order shows the right numbers`, /^Wrong\. Warm water/.test(await note(3)) && (await p.locator("[data-step] ins").allInnerTexts()).map(x => x.replace(/\D/g, "")).join() === "2,4,1,3");
+  await again(3).click(); await step(2).focus(); await p.keyboard.press("Enter"); await step(1).click(); await step(1).click(); ok(`${tag}a number can be taken back`, await p.locator("[data-step] b").count() === 1);
+  for (const i of [0, 3, 1]) await step(i).click(); ok(`${tag}the right order is correct`, /^Correct!/.test(await note(3)));
+  for (const [w, m] of [[0, 3], [1, 1], [2, 2]]) { await W(w).click(); await M(m).click(); }
+  await W(3).focus(); await p.keyboard.press("Enter"); ok(`${tag}a picked word is announced`, await p.getByText("emissions picked. Now pick its meaning.").count() === 1); await M(0).focus(); await p.keyboard.press("Enter"); await p.waitForTimeout(1500);
+  const joins = await p.evaluate(() => { const c = s => { const r = document.querySelector(`${s} i`).getBoundingClientRect(); return [r.left + 12, r.top + 12]; }, red = [...document.querySelectorAll("#more > svg g > path")].map(e => e.getBoundingClientRect()); return [[0, 1], [1, 3]].every(([w, m]) => { const a = c(`[data-w="${w}"]`), b = c(`[data-m="${m}"]`); return red.some(r => Math.abs(r.left - a[0]) < 5 && Math.abs(r.right - b[0]) < 5 && r.top < Math.min(a[1], b[1]) + 5 && r.bottom > Math.max(a[1], b[1]) - 5); }); });
+  ok(`${tag}wrong lines are redrawn in red to the right meaning`, joins && /^Wrong\. The red lines/.test(await note(4)));
+  await again(4).click(); await p.locator('[data-q="4"]').evaluate(e => e.scrollIntoView({ block: "center", behavior: "instant" })); await p.waitForTimeout(200);
+  const cdp = width < 600 && await p.context().newCDPSession(p);
+  for (const [w, m] of [[0, 1], [1, 3], [2, 2], [3, 0]]) {
+    const a = await W(w).locator("i").boundingBox(), b = await M(m).locator("i").boundingBox(), x0 = a.x + 12, y0 = a.y + 12, x1 = b.x + 14, y1 = b.y + 12;
+    if (cdp) { const t = (type, x, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y }] }); await t("touchStart", x0, y0); for (let i = 1; i <= 8; i++) { await t("touchMove", x0 + (x1 - x0) * i / 8, y0 + (y1 - y0) * i / 8); await p.waitForTimeout(16); } await t("touchEnd"); }
+    else { await p.mouse.move(x0, y0); await p.mouse.down(); await p.mouse.move(x1, y1, { steps: 6 }); await p.mouse.up(); }
+  }
+  ok(`${tag}dragging lines matches all four`, /^Correct!/.test(await note(4)));
   await p.getByRole("button", { name: "Play the call" }).click(); ok(`${tag}the call is read aloud and can be stopped`, (await p.evaluate(() => said[0]?.text.includes("deposit of fifty pounds"))) && await p.getByRole("button", { name: "Stop", exact: true }).isVisible());
   await p.getByRole("button", { name: "Stop", exact: true }).click(); await p.getByText("Read it instead").click(); ok(`${tag}the call can be read`, await p.getByText("The hall holds up to eighty people").isVisible());
   const box = p.locator("#deposit"); await box.focus(); await p.keyboard.press("Enter"); ok(`${tag}an empty answer is asked for`, await p.getByText("Type an answer first.").isVisible());
-  for (const [t, right] of [["40", 0], ["150", 0], ["£50", 1], ["Fifty pounds", 1]]) { await box.fill(t); await p.keyboard.press("Enter"); ok(`${tag}deposit "${t}" is ${right ? "right" : "wrong"}`, (await note(4)).startsWith(right ? "Correct!" : "Wrong. Fifty.")); if (t !== "Fifty pounds") await p.locator('[data-q="4"]').getByRole("button", { name: "Rub it out and try again" }).click(); }
+  for (const [t, right] of [["40", 0], ["150", 0], ["£50", 1], ["Fifty pounds", 1]]) { await box.fill(t); await p.keyboard.press("Enter"); ok(`${tag}deposit "${t}" is ${right ? "right" : "wrong"}`, (await note(5)).startsWith(right ? "Correct!" : "Wrong. Fifty.")); if (t !== "Fifty pounds") await again(5).click(); }
   ok(`${tag}one left`, (await score.innerText()).startsWith("1 question left"));
-  await pick(5, "Theme parks grew the most, while historic sites and zoos lost visitors.").click(); ok(`${tag}score is 4/5`, /Your score\s+4\/5/.test(await score.innerText()));
-  await p.locator('[data-q="2"]').getByRole("button", { name: "Rub it out and try again" }).click(); await pick(2, "They give valuable protection at no cost").click(); ok(`${tag}a second try counts, 5/5`, /5\/5/.test(await score.innerText())); await p.waitForTimeout(1500);
+  await pick(6, "Theme parks grew the most, while historic sites and zoos lost visitors.").click(); ok(`${tag}score is 5/6`, /Your score\s+5\/6/.test(await score.innerText()));
+  await p.locator('[data-q="2"]').getByRole("button", { name: "Rub it out and try again" }).click(); await pick(2, "They give valuable protection at no cost").click(); ok(`${tag}a second try counts, 6/6`, /6\/6/.test(await score.innerText())); await p.waitForTimeout(1500);
   const ring = await p.evaluate(() => { const t = document.querySelector("[data-score]").getBoundingClientRect(), g = document.querySelector("[data-score]").closest("div").querySelector("svg g > path").getBoundingClientRect(); return g.left < t.left && g.right > t.right && g.bottom > t.bottom - 30; }); ok(`${tag}the score is ringed`, ring);
-  await p.getByRole("button", { name: "Start again" }).click(); ok(`${tag}start again clears it`, (await score.innerText()).startsWith("Answer all five") && !(await box.inputValue()) && await p.evaluate(() => document.activeElement.textContent.includes("True")));
+  await p.getByRole("button", { name: "Start again" }).click(); ok(`${tag}start again clears it`, (await score.innerText()).startsWith("Answer all six") && !(await box.inputValue()) && await p.evaluate(() => document.activeElement.textContent.includes("True")));
 
   const n = await p.locator("[data-part]").count(); for (let i = 0; i < n; i++) { await p.locator(`[data-part="${i}"]`).evaluate(e => e.scrollIntoView({ block: "center", behavior: "instant" })); await p.waitForTimeout(250); }
   await p.waitForTimeout(2400);

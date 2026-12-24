@@ -5,7 +5,7 @@ import s from "./Exam.module.css";
 
 type P = [number, number];
 type Box = { x: number; y: number; w: number; h: number };
-export type Mark = { on: string; draw: "underline" | "strike" | "ring" | "tick" | "cross"; at: number };
+export type Mark = { on: string; draw: "underline" | "strike" | "ring" | "tick" | "cross" | "link"; at: number; to?: string };
 type Stroke = { id: number; line: string; ink: string; at: number; dur: number };
 
 const smooth = (pts: P[], n = 14): P[] => pts.slice(0, -1).flatMap((b, i) => {
@@ -32,12 +32,16 @@ const hash = (t: string) => [...t].reduce((h, c) => (Math.imul(h, 31) + c.charCo
 
 function strokes(m: Mark, boxes: Box[]): Stroke[] {
   if (!boxes.length) return [];
-  const seed = hash(m.draw + m.on);
+  const seed = hash(m.draw + m.on + (m.to ?? ""));
   const r = rng(seed), j = (n: number) => (r() - 0.5) * n;
   let at = m.at, made = 0;
   const add = (pts: P[], w?: number) => { const k = { ...stroke(pts, seed + at, w), at, id: seed + made++ }; at += k.dur + 60; return k; };
   if (m.draw === "underline") return boxes.map(b => { const y = b.y + b.h + 1; return add(smooth([[b.x - 3, y + j(3)], [b.x + b.w * 0.3, y + 1.5 + j(2)], [b.x + b.w * 0.7, y + j(3)], [b.x + b.w + 5, y - 1.5 + j(3)]])); });
   if (m.draw === "strike") return boxes.map(b => { const y = b.y + b.h * 0.56; return add(smooth([[b.x - 3, y + 2 + j(3)], [b.x + b.w * 0.5, y + j(3)], [b.x + b.w + 4, y - 2 + j(3)]]), 3.2); });
+  if (m.draw === "link") {
+    const [[x0, y0], [x1, y1]] = boxes.map((q): P => [q.x + q.w / 2, q.y + q.h / 2]);
+    return [add(smooth([[x0, y0], [x0 + (x1 - x0) * 0.35, y0 + (y1 - y0) * 0.32 + 5], [x0 + (x1 - x0) * 0.7, y0 + (y1 - y0) * 0.72 + 4], [x1, y1]]), 4)];
+  }
   const b = boxes[0], cx = b.x + b.w / 2, cy = b.y + b.h / 2;
   if (m.draw === "ring") {
     const rx = b.w / 2 + 15, ry = b.h / 2 + 9, pts: P[] = [];
@@ -63,7 +67,7 @@ export function RedPen({ paper, marks }: { paper: RefObject<HTMLElement | null>;
   const id = useId(), [drawn, setDrawn] = useState<Stroke[]>([]);
   useEffect(() => {
     const el = paper.current!;
-    const measure = () => { const o = el.getBoundingClientRect(); setDrawn(marks.flatMap(m => { const t = el.querySelector(m.on); return t ? strokes(m, boxesOf(t, o)) : []; })); };
+    const measure = () => { const o = el.getBoundingClientRect(); setDrawn(marks.flatMap(m => { const t = el.querySelector(m.on), to = m.to && el.querySelector(m.to); return t ? strokes(m, [...boxesOf(t, o), ...(to ? boxesOf(to, o) : [])]) : []; })); };
     measure(); document.fonts.ready.then(measure);
     const watch = new ResizeObserver(measure); watch.observe(el);
     return () => watch.disconnect();

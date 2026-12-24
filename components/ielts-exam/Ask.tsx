@@ -4,9 +4,9 @@ import { Bubble } from "./Bubble";
 import type { Mark } from "./RedPen";
 import s from "./Exam.module.css";
 
-export type Given = { text: string; right: boolean };
+export type Given = { text: string; right: boolean; wrong?: number[] };
 type Option = { letter: string; text: string; note: string; right?: boolean };
-type Shared = { n: number; how: string; given?: Given; onGive: (g: Given | undefined) => void };
+export type Shared = { n: number; how: string; given?: Given; onGive: (g: Given | undefined) => void };
 
 /** What the red pen draws once question n is answered. */
 export function marksFor(n: number, g: Given | undefined, evidence: string[] = []): Mark[] {
@@ -18,14 +18,14 @@ export function marksFor(n: number, g: Given | undefined, evidence: string[] = [
   ];
 }
 
-function Result({ given, note, onAgain }: { given?: Given; note?: string; onAgain: () => void }) {
+export function Result({ given, note, onAgain }: { given?: Given; note?: string; onAgain: () => void }) {
   return <div className={s.result}>
     <p className={s.note} role="status">{given && !given.right && <span className={s.sr}>Wrong. </span>}{note?.split(" ").map((w, i) => <span key={given!.text + i} style={{ "--i": i } as React.CSSProperties}>{w} </span>)}</p>
     {given && <button type="button" className={s.again} onClick={e => { onAgain(); e.currentTarget.closest("[data-q]")!.querySelector<HTMLElement>("[role=group] button, input")!.focus({ preventScroll: true }); }}>Rub it out and try again</button>}
   </div>;
 }
 
-const state = (g?: Given) => (g ? (g.right ? "right" : "wrong") : undefined);
+export const state = (g?: Given) => (g ? (g.right ? "right" : "wrong") : undefined);
 
 export function Choice({ n, how, statement, options, given, onGive, children }: Shared & { statement: ReactNode; options: Option[]; children?: ReactNode }) {
   return <div className={s.q} data-q={n} data-marked={state(given)}>
