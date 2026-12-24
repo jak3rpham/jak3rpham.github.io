@@ -65,10 +65,24 @@ door = cut(gate, (.375, .515, .655, .83), [[(.40, .56), (.63, .56), (.64, .80), 
 save("gate", gate, 255 - door)
 save("door", gate, box=(.36, .5, .67, .84))
 
+brim = [(.5141 + .0405 * np.cos(k), .7107 + .0132 * np.sin(k)) for k in np.linspace(0, 2 * np.pi, 40)]
 man = cut(enter, (.39, .625, .62, .955), [
     [(.485, .70), (.55, .70), (.53, .72), (.54, .75), (.55, .80), (.53, .88), (.47, .91), (.42, .89), (.46, .83), (.46, .76)],
-    [(.50, .715), (.535, .715), (.535, .74), (.49, .74)], [(.599, .64), (.603, .64), (.556, .935), (.551, .935)]],
-    [[(.47, .715), (.489, .715), (.478, .733), (.47, .733)], [(.541, .718), (.552, .718), (.552, .73), (.543, .726)], [(.592, .755), (.63, .755), (.63, .955), (.566, .955)]])
+    brim, [(.50, .715), (.535, .715), (.535, .74), (.49, .74)], [(.599, .64), (.603, .64), (.556, .935), (.551, .935)]],
+    [[(.455, .7225), (.47, .7225), (.473, .728), (.455, .731)], [(.548, .7245), (.557, .7245), (.557, .73), (.546, .729)], [(.592, .755), (.63, .755), (.63, .955), (.566, .955)],
+     [(.4755, .7225), (.483, .7248), (.471, .7295)]])
+# The staff is straight: fit its line, then drop the slivers of fog the cut left on either side of it
+grey, ys = cv2.GaussianBlur(cv2.cvtColor(enter, cv2.COLOR_RGB2GRAY), (0, 0), 2), np.r_[1640:1840:4, 1960:2200:4]
+guess = lambda y: np.round(996 - .12 * (y - 1672)).astype(int)
+line = np.polyfit(ys, [guess(y) - 14 + grey[y, guess(y) - 14:guess(y) + 15].argmin() for y in ys], 1)
+yy, xx = np.mgrid[:2496, :1664]
+off = xx - np.polyval(line, yy)
+hand = (yy > 1890) & (yy < 1985)
+coat = np.interp(yy[:, 0], (1975, 2050, 2072, 2122, 2187, 2330), (928, 927, 931, 924, 907, 895))[:, None]
+staff = np.clip(6.5 - abs(off), 0, 1) * 255
+beside = ((off > 0) & ~hand) | ((off <= 0) & (xx > coat) & (yy >= 1975))
+man = np.where(beside & (yy >= 1586) & (yy < 2380), staff, man)
+print("staff", line)
 fade = np.interp(np.arange(2496) / 2496, (.885, .935), (1, 0))[:, None]
 save("wanderer", enter, (man * fade).astype(np.uint8), box=(.38, .62, .63, .95), q=86)
 save("enter", behind(enter, man, 13, rows=True))
