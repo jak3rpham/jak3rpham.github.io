@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { REEL } from "@/components/home/HeroReel";
+import { REEL } from "@/lib/reel";
 import { VideoLightbox } from "@/components/VideoLightbox";
 import { ABOUT, ARU_YT, CHART, CHART_NOTE, CONTACT, FACTS, FILMS, NUMBERS, WORK, ext, type Work } from "@/lib/lab/content";
 import { thumb } from "@/lib/videoData";

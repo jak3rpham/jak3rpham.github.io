@@ -11,7 +11,7 @@ import { VideoNavRail } from './VideoNavRail';
 import { Story, Action } from '../stories/StoryKit';
 import { ScrollArtwork } from '../visual/ScrollArtwork';
 import { SECTIONS, HOME_PRIORITY, thumb } from '@/lib/videoData';
-import { REEL } from '../home/HeroReel';
+import { REEL } from '@/lib/reel';
 import s from './VideoArchive.module.css';
 const railItems=Object.values(SECTIONS);
 

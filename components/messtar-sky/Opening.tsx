@@ -130,7 +130,7 @@ export function Opening() {
     <Stars />
     <div ref={sky} className={s.sky} role="slider" tabIndex={0} aria-label="Turn the sky" aria-valuemin={-180} aria-valuemax={180} aria-valuenow={FIRST} aria-valuetext="Crescent moon at the top">
       <div className={s.axis}>
-        <img ref={disc} className={s.disc} src={`${SKY}/rings.webp`} alt="" width="1200" height="1200" draggable={false} />
+        <img ref={disc} className={s.disc} src={`${SKY}/rings.webp`} fetchPriority="high" alt="" width="1200" height="1200" draggable={false} />
         <svg ref={ring} className={s.ring} viewBox="-1000 -1000 2000 2000" style={{ transform: `rotate(${FIRST}deg)` }} aria-hidden="true">
           <circle r="985" /><circle r="955" />
           <circle r="970" pathLength="360" className={s.degrees} /><circle r="962" pathLength="72" className={s.fives} />

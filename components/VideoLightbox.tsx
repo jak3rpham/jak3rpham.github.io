@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { beginVideoPlayback, endVideoPlayback } from "@/lib/videoPlayback";
-import type { VideoSource } from "./home/HeroReel";
+import type { VideoSource } from "@/lib/reel";
 
 export function VideoLightbox({
   videoId = null,

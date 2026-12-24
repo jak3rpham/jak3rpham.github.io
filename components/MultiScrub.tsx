@@ -104,10 +104,11 @@ export function MultiScrub({
       const ctx = c.getContext("2d");
       if (!ctx) return;
       const i = Math.min(arr.length - 1, Math.round(p * (arr.length - 1)));
-      if (i === lastIdx[li]) return; // frame unchanged since last draw: skip
-      lastIdx[li] = i;
-      const img = arr[i];
-      if (!img) return;
+      let k = i; // the nearest frame that has arrived
+      for (let d = 1; d < arr.length && !arr[k]; d++) k = arr[i - d] ? i - d : i + d;
+      const img = arr[k];
+      if (!img || k === lastIdx[li]) return; // frame unchanged since last draw: skip
+      lastIdx[li] = k;
       ctx.drawImage(img, 0, 0, c.width, c.height);
     }
 
@@ -142,31 +143,51 @@ export function MultiScrub({
       });
       if (!ok || cancelled) return;
 
-      const loaded = await Promise.all(
-        Array.from({ length: l.count }, (_, i) =>
-          new Promise<HTMLImageElement | null>((res) => {
-            const im = new Image();
-            im.onload = () => res(im);
-            im.onerror = () => res(null);
-            im.src = src(l, i);
-          }),
-        ),
-      );
-      if (cancelled) return;
-
       const arr = framesByLayer[li];
-      for (const f of loaded) if (f) arr.push(f);
-      if (arr.length < 2) return;
+      arr.length = l.count;
+      const frame = (i: number) =>
+        new Promise<void>((res) => {
+          const im = new Image();
+          im.onload = () => {
+            arr[i] = im;
+            res();
+          };
+          im.onerror = () => res();
+          im.src = src(l, i);
+        });
+      const load = async (wanted: (i: number) => boolean) => {
+        if (cancelled) return;
+        await Promise.all(Array.from({ length: l.count }, (_, i) => i).filter(wanted).map(frame));
+      };
+      // Every 8th frame first so the walk moves right away, then the ones between.
+      await load((i) => i % 8 === 0);
+      if (cancelled || !arr[0]) return;
 
       activeLayer[li] = true;
       sizeLayer(li);
       drawLayer(li, progress()); // paint the correct starting frame even if the loop is idle
+      await scrolled;
+      await load((i) => i % 2 === 0 && i % 8 !== 0);
+      await load((i) => i % 2 === 1);
+      if (!cancelled) drawLayer(li, progress());
     }
 
     function onResize() {
       for (let i = 0; i < layers.length; i++) if (activeLayer[i]) sizeLayer(i);
       if (!running) drawAll(); // keep the frame correct while parked out of view
     }
+
+    // First the page, then a coarse set of frames, then the rest once the reader starts to scroll.
+    let scroll = () => {};
+    const scrolled = new Promise<void>((res) => {
+      scroll = res;
+    });
+    let begun = false;
+    const begin = () => {
+      if (begun || cancelled) return;
+      begun = true;
+      layers.forEach((l, i) => loadLayer(l, i));
+    };
 
     // Drive the scrub from the stage's live position while it is on screen. The stage is tall,
     // so it counts as intersecting for the whole scrub; the IO pauses the loop once it leaves the
@@ -176,20 +197,28 @@ export function MultiScrub({
     // still. An off-screen loop is nearly free — the per-frame draw is skipped by the lastIdx guard.
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) start();
-        else stop();
+        if (e.isIntersecting) {
+          begin();
+          scroll();
+          start();
+        } else stop();
       },
       { rootMargin: "0px" },
     );
     if (wrap.current) io.observe(wrap.current);
     start();
 
-    layers.forEach((l, i) => loadLayer(l, i));
+    if (document.readyState === "complete") begin();
+    else window.addEventListener("load", begin, { once: true });
+    if (window.scrollY > 0) scroll();
+    else window.addEventListener("scroll", scroll, { once: true, passive: true });
     window.addEventListener("resize", onResize);
     return () => {
       cancelled = true;
       stop();
       io.disconnect();
+      window.removeEventListener("load", begin);
+      window.removeEventListener("scroll", scroll);
       window.removeEventListener("resize", onResize);
     };
   }, [layers]);

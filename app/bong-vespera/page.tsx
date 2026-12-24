@@ -16,6 +16,6 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  preloadFonts(["grenze-gotisch-100-900-vietnamese", "grenze-gotisch-100-900-latin", "grenze-400-vietnamese", "grenze-400-latin", "grenze-600-vietnamese", "grenze-600-latin", "grenze-800-vietnamese", "grenze-800-latin"]);
+  preloadFonts(["grenze-gotisch-100-900-vietnamese", "grenze-gotisch-100-900-latin", "grenze-400-vietnamese", "grenze-400-latin"]);
   return <div className={f.fonts}><Bong /></div>;
 }

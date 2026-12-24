@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useRef, type RefObject } from "react";
 
-/** Plays a muted loop only while it is on screen, never under reduced motion or data saver. */
-export function usePlayInView<T extends HTMLVideoElement>(active = true): RefObject<T | null> {
+/** Plays a muted loop only while it is on screen, never under reduced motion or data saver.
+ *  `afterLoad` holds the download back until the page itself has finished loading. */
+export function usePlayInView<T extends HTMLVideoElement>(active = true, afterLoad = false): RefObject<T | null> {
   const ref = useRef<T>(null);
   useEffect(() => {
     const v = ref.current;
@@ -10,9 +11,11 @@ export function usePlayInView<T extends HTMLVideoElement>(active = true): RefObj
     const save = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     if (!active || save || matchMedia("(prefers-reduced-motion: reduce)").matches) { v.pause(); return; }
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !v.ended) void v.play().catch(() => {}); else v.pause(); }, { threshold: .15 });
-    io.observe(v);
-    return () => io.disconnect();
-  }, [active]);
+    const watch = () => io.observe(v);
+    if (!afterLoad || document.readyState === "complete") watch();
+    else addEventListener("load", watch, { once: true });
+    return () => { removeEventListener("load", watch); io.disconnect(); };
+  }, [active, afterLoad]);
   return ref;
 }
 

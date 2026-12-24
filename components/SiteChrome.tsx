@@ -1,8 +1,10 @@
 "use client";
 
 import { type ReactNode } from "react";
-import { InnerChrome } from "./InnerChrome";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
+
+const InnerChrome = dynamic(() => import("./InnerChrome").then(m => m.InnerChrome));
 
 /** Pages already moved to the one-style-per-page design. The rest keep the old chrome. */
 const FRAMED = ["/", "/keypals", "/aru-otoko", "/bong-vespera", "/video", "/nha-minh", "/vitalite", "/messtar", "/terra", "/ielts-studio"];

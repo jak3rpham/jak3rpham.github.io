@@ -2,7 +2,7 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import { SiteBar, SiteEnd } from "@/components/frame/Frame";
-import { REEL } from "@/components/home/HeroReel";
+import { REEL } from "@/lib/reel";
 import { VIDEO } from "@/lib/lab/content";
 import { GROUPS, REEL_CLIP, type Clip } from "./videoClips";
 import s from "./Video.module.css";
@@ -55,9 +55,9 @@ export function Video() {
           <div className={s.stage}>
             <div className={s.screen}>
               {!playing
-                ? <button type="button" className={s.start} onClick={() => start(clip)}><img src={REEL.fullPoster} alt="Strips of film from the reel, with a card that reads Two-time Top 1 TVC" width="1920" height="1080" fetchPriority="high" /><span>Watch the reel</span></button>
+                ? <button type="button" className={s.start} onClick={() => start(clip)}><img src={REEL.playerPoster} srcSet={`/images/home/reel-full-1080.webp 1080w, ${REEL.playerPoster} 1500w`} sizes="(max-width: 767px) 100vw, 760px" alt="Strips of film from the reel, with a card that reads Two-time Top 1 TVC" width="1500" height="844" fetchPriority="high" /><span>Watch the reel</span></button>
                 : reel
-                  ? <video key={plain ? "h264" : "av1"} ref={film} poster={REEL.fullPoster} title="Reel 2026" controls autoPlay playsInline onError={() => setPlain(true)}>{(plain ? REEL.full.slice(1) : REEL.full).map(v => <source key={v.src} src={v.src} type={v.type} />)}</video>
+                  ? <video key={plain ? "h264" : "av1"} ref={film} poster={REEL.playerPoster} title="Reel 2026" controls autoPlay playsInline onError={() => setPlain(true)}>{(plain ? REEL.full.slice(1) : REEL.full).map(v => <source key={v.src} src={v.src} type={v.type} />)}</video>
                   : <iframe key={clip.id} src={`https://www.youtube.com/embed/${clip.yt ?? clip.id}?autoplay=1&rel=0&playsinline=1`} title={clip.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />}
               {playing && <span key={`blinds-${clip.id}`} className={s.blinds} aria-hidden="true">{SLATS.map(i => <i key={i} />)}</span>}
             </div>
