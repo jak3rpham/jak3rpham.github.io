@@ -9,7 +9,7 @@ export function useKeySound() {
   const buffers = useRef(new Map<string, Promise<AudioBuffer[]>>());
   const count = useRef(0);
   useEffect(() => () => { void audio.current?.close(); audio.current = null; }, []);
-  return useCallback(async (pack: string, step?: number) => {
+  return useCallback(async (pack: string, step?: number, volume = .7) => {
     const n = count.current++;
     try {
       const ctx = (audio.current ??= new AudioContext());
@@ -21,7 +21,7 @@ export function useKeySound() {
       const source = ctx.createBufferSource(), gain = ctx.createGain();
       source.buffer = samples[n % samples.length];
       source.playbackRate.value = STEPS[step ?? (n * 2) % 5];
-      gain.gain.value = .7;
+      gain.gain.value = volume;
       source.connect(gain).connect(ctx.destination);
       source.start();
     } catch {

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import f from "./fonts.module.css";
 import { preloadFonts } from "@/lib/preloadFonts";
-import { Keypals } from "@/components/desk/Keypals";
-
+import { House } from "@/components/keypals-house/House";
 
 const title = "Keypals case study · A 3D desktop cat with a sound for every key · Pham Ngoc Thanh";
 const description =
@@ -18,5 +17,5 @@ export const metadata: Metadata = {
 
 export default function Page() {
   preloadFonts(["national-park-200-800-latin", "bagel-fat-one-400-latin-559d"]);
-  return <div className={f.fonts}><Keypals /></div>;
+  return <div className={f.fonts}><House /></div>;
 }
