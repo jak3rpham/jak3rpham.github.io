@@ -13,9 +13,9 @@ export const WALL = wall.wall, FIRST = wall.first, MONTH = wall.month;
 export const LINE = wall.line as [number, number][];
 export const tall = (m: number) => (wall.tall as Record<string, number>)[m] ?? 0;
 export const MONTHS = Array.from({ length: 22 }, (_, i) => new Date(Date.UTC(2024, 8 + i)).toLocaleString("en-GB", { month: "short", timeZone: "UTC" }).replace("Sept", "Sep") + ` ${2024 + Math.floor((8 + i) / 12)}`);
-/** Pieces of one part of the wall: -1 before the months, 0 to 21 the months, 22 after them. */
+/** Pieces of one part of the wall: -2 videos and -1 tools before the months, 0 to 21 the months, 22 after them. */
 export const at = (m: number) => all.filter(p => p.m === m).sort((a, b) => a.x + a.wide / 2 - b.x - b.wide / 2);
-export const PIECES = Array.from({ length: 24 }, (_, i) => at(i - 1)).flat();
+export const PIECES = Array.from({ length: 25 }, (_, i) => at(i - 2)).flat();
 export { CHART };
 
 export const IMG = "/images/terra-wall";

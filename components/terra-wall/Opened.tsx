@@ -9,9 +9,10 @@ export const Play = () => <svg className={s.play} viewBox="0 0 48 48" aria-hidde
 
 export function Chart({ big }: { big?: boolean }) {
   const label = "Monthly clicks from December 2024 to April 2026: a slow first half of 2025, high points in September 2025, January 2026 and March 2026, then a drop in April";
-  return <svg className={s.chart} viewBox={big ? "-14 -8 640 208" : "-14 -8 640 190"} {...(big ? { role: "img", "aria-label": label } : { "aria-hidden": true })}>
-    <path className={s.area} d={`${CHART}L600,168L0,168Z`} /><path className={s.axis} d="M-8 168H608" /><path className={s.curve} d={CHART} /><circle cx="562.5" cy="12" r="6" />
-    {big && ["Dec", "Mar", "Jun", "Sep", "Dec", "Mar"].map((t, i) => <text key={i} x={i * 112.5} y="188">{t}</text>)}
+  const k = big ? 2.1 : 1, floor = 168 * k;
+  return <svg className={s.chart} viewBox={`-30 -14 660 ${floor + (big ? 58 : 20)}`} {...(big ? { role: "img", "aria-label": label } : { "aria-hidden": true })}>
+    <g transform={`scale(1 ${k})`}><path className={s.area} d={`${CHART}L600,168L0,168Z`} /><path className={s.axis} d="M-8 168H608" /><path className={s.curve} d={CHART} /></g><circle cx="562.5" cy={12 * k} r="7" />
+    {big && ["Dec 2024", "Mar", "Jun", "Sep", "Dec", "Mar 2026"].map((t, i) => <text key={i} x={i * 112.5} y={floor + 34}>{t}</text>)}
   </svg>;
 }
 

@@ -48,7 +48,7 @@ export function Terra() {
     const scroll = () => { raf = raf || requestAnimationFrame(() => {
       raf = 0; if (c.on) return;
       const mid = innerHeight * .45; let x = 0;
-      for (const z of zones) { const r = z.getBoundingClientRect(), m = +z.dataset.m!; if (r.top > mid || !r.height) continue; const k = Math.min(1, (mid - r.top) / r.height); x = m < 0 ? FIRST * k : m > 21 ? FIRST + 22 * MONTH + k * (WALL - FIRST - 22 * MONTH) : FIRST + (m + Math.min(.99, k)) * MONTH; }
+      for (const z of zones) { const r = z.getBoundingClientRect(), m = +z.dataset.m!; if (r.top > mid || !r.height) continue; const k = Math.min(1, (mid - r.top) / r.height); x = m === -2 ? 976 + 720 * k : m < 0 ? 1700 + 960 * k : m > 21 ? FIRST + 22 * MONTH + k * (WALL - FIRST - 22 * MONTH) : FIRST + (m + Math.min(.99, k)) * MONTH; }
       mark(Math.max(0, x - 60), 120); name(x);
     }); };
     const mode = () => { c.enable(media.matches); scroll(); };
@@ -66,8 +66,8 @@ export function Terra() {
   const jump = (e: PointerEvent<HTMLDivElement>, smooth: boolean) => {
     const r = e.currentTarget.getBoundingClientRect(), x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * WALL, c = cam.current;
     if (c?.on) return c.centre(x, smooth);
-    const m = Math.max(-1, Math.min(22, monthAt(x, MONTH))), zones = [...world.current!.querySelectorAll<HTMLElement>("[data-m]")];
-    const z = x < FIRST * .4 ? stage.current! : zones.find(z => +z.dataset.m! >= m)!;
+    const m = x < 1700 ? -2 : Math.max(-1, Math.min(22, monthAt(x, MONTH))), zones = [...world.current!.querySelectorAll<HTMLElement>("[data-m]")];
+    const z = x < 940 ? stage.current! : zones.find(z => +z.dataset.m! >= m)!;
     window.scrollTo({ top: z.getBoundingClientRect().top + scrollY - 70 });
   };
   const pick = (i: number) => {
@@ -85,16 +85,18 @@ export function Terra() {
   }, []);
   const zone = (m: number, title: string) => <section key={m} className={s.zone} data-m={m} data-empty={!tall(m) || undefined} aria-label={title} style={{ "--tall": tall(m) } as CSSProperties}>
     {m >= 0 && m < 22 && <h2 className={s.month} style={box(FIRST + m * MONTH, 1392, MONTH)}>{title}</h2>}
-    {m === -1 && <><h2 className={s.head} style={box(1150, 30, 700)}>Videos I edited</h2><h2 className={`${s.head} ${s.second}`} style={box(1900, 30, 760)}>Tools I built for the team</h2></>}
+    {m === -2 && <h2 className={s.head} style={box(976, 30, 700)}>Videos I edited</h2>}
+    {m === -1 && <h2 className={s.head} style={box(1702, 30, 940)}>Tools and a page I built</h2>}
     {m === 22 && <h2 className={s.head} style={box(FIRST + 22 * MONTH + 20, 30, 640)}>More videos</h2>}
     <div className={s.hang}>{at(m).map(p => <Hung key={p.id} p={p} dim={!match(p)} open={open} />)}</div>
   </section>;
 
   return <><SiteBar project={WORK.terra} />
     <main id="content" tabIndex={-1} className={s.wall}>
+      <link rel="expect" href="#publisher" {...{ blocking: "render" }} />
       <section ref={stage} className={s.stage} style={door("terra")} tabIndex={0} aria-label="Wall of work, Sep 2024 to Jun 2026. Arrow keys move it, plus and minus zoom." onKeyDown={keys} onFocus={focus}>
         <div ref={world} className={s.world} style={{ "--wall": WALL } as CSSProperties}>
-          <div className={s.poster} style={box(36, 36, 1064, 1428)}>
+          <div className={s.poster} style={box(36, 36, 900, 1428)}>
             <div className={s.logo}><WebGLLogo3D className="h-full w-full" /></div>
             <h1>terra</h1>
             <p className={s.lead}>Marketing for an HR and payroll company in Vietnam, in a team of three.</p>
@@ -105,18 +107,19 @@ export function Terra() {
           <svg className={s.string} viewBox={`0 0 ${WALL} ${H}`} aria-hidden="true">
             <path className={s.under} d={`${path}L${LINE[16][0]} 1375L${LINE[0][0]} 1375Z`} />
           </svg>
-          {zone(-1, "Videos and tools")}
+          {zone(-2, "Videos I edited")}
+          {zone(-1, "Tools and a page I built")}
           {MONTHS.map((t, m) => at(m).length || m === 6 ? [
             zone(m, t),
             m === 5 && <div key="search" className={s.search}>
               <button type="button" id="chart" className={s.chartBtn} style={box(FIRST + 5.45 * MONTH, 30, 900, 250)} onClick={e => open("chart", e.currentTarget)}>
                 <b>Search traffic</b><span>Monthly clicks from Google, Dec 2024 to Apr 2026</span><Chart />
               </button>
-              <dl style={box(FIRST + 5.1 * MONTH, 560, 860, 420)}>{NUMBERS.map(x => <div key={x.t}><dd>{x.n.replace("→", "to")}</dd><dt>{x.t}</dt></div>)}</dl>
+              <dl style={box(FIRST + 5.13 * MONTH, 325, 945, 505)}>{NUMBERS.map(x => <div key={x.t}><dd>{x.n.replace("→", "to")}</dd><dt>{x.t}</dt></div>)}</dl>
               <p className={s.peak} style={box(FIRST + 19.06 * MONTH, 40, 460, 310)}>Peak in March 2026: 2,137 clicks a day, up from 175. Traffic dropped in April.</p>
             </div>,
           ] : null)}
-          {zone(22, "More videos and customer stories")}
+          {zone(22, "More videos")}
           <svg className={`${s.string} ${s.over}`} viewBox={`0 0 ${WALL} ${H}`} aria-hidden="true">
             <path className={s.shade} d={path} /><path className={s.thread} d={path} pathLength={1} />
             {LINE.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i === 15 ? 24 : 13} />)}
@@ -132,7 +135,7 @@ export function Terra() {
           onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); jump(e, true); }}
           onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId) && (e.movementX || e.pointerType === "touch")) jump(e, false); }}>
           <svg viewBox={`0 0 ${WALL} ${H}`} preserveAspectRatio="none">
-            <rect className={s.home} x="36" y="36" width="1064" height="1428" />
+            <rect className={s.home} x="36" y="36" width="900" height="1428" />
             {PIECES.map(p => <rect key={p.id} data-dim={!match(p) || undefined} data-kind={p.kind} x={p.x} y={p.y} width={p.wide} height={p.wide / p.ar} />)}
             <path d={path} vectorEffect="non-scaling-stroke" />
           </svg>
