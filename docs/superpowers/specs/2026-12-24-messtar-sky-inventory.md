@@ -16,12 +16,19 @@ Changed:
 
 ## Stage 2
 
-- Six traditions, one scene each, with their real app screens. They replace the phone and its six buttons.
-- Birth date scene (new).
-- Sentence checker, with the same three sentences and facts.
-- NASA JPL result, 130 positions, largest error 16.5 arcseconds, with the line on the Moon to scale.
-- "You can use it without an account." and the daily reading screen.
+Restored:
+- Sentence checker, with the same three sentences, facts and answers.
+- NASA result, 130 positions, largest error 16.5 arcseconds, with the line on the Moon to scale.
+- The real app screens, in a row at the end, with the daily reading in the middle.
+- The link to messtar.app and the way to the next project.
+
+Changed:
+- Six buttons around a phone: one scene per tradition. Tarot is stage 1. Western astrology is a wheel of the seven classical bodies at their real positions, Tử Vi a board of twelve palaces, numerology a name in letters and numbers, I Ching three coins and a hexagram, the lunar calendar a string of moons.
+- "You can use it without an account." is now "The daily reading works without an account."
+
+New:
+- Birth date scene: Sun sign, Moon phase and life path number, worked out in the browser. `scripts/test-messtar-sky.mjs` tests the maths.
 
 ## Cut, waiting for a yes
 
-- Nothing yet. The push-around effect is replaced, and every fact stays.
+- Nothing on the live page is cut. Its eight old card images stay in the repo because the lab and stories pages use them.

@@ -1,8 +1,8 @@
-// node scripts/check-messtar.mjs [desktop|phone|widths|still|clear] [outDir]   Messtar page. No part named: runs all, one after the other.
+// node scripts/check-messtar.mjs [desktop|phone|scenes|touch|widths|still|clear] [outDir]   Messtar page. No part named: runs all, one after the other.
 import { createRequire } from "node:module";
 import { mkdir } from "node:fs/promises";
 const { chromium } = createRequire(import.meta.url)("playwright-core");
-const PARTS = ["desktop", "phone", "widths", "still", "clear"];
+const PARTS = ["desktop", "phone", "scenes", "touch", "widths", "still", "clear"];
 const part = PARTS.includes(process.argv[2]) ? process.argv[2] : null;
 const out = process.argv[part ? 3 : 2] || "artifacts/messtar";
 const base = process.env.PREVIEW_URL || "http://localhost:4351";
@@ -33,6 +33,10 @@ const shapes = p => p.evaluate(() => [...document.querySelectorAll("main img")].
   const c = getComputedStyle(i), w = parseFloat(c.width), h = parseFloat(c.height);
   return { src: i.src.split("/").pop(), off: Math.abs(w / h / (i.naturalWidth / i.naturalHeight) - 1), scale: w / i.naturalWidth };
 }).filter(x => !(x.off < .012 && x.scale < 1.01)).map(x => `${x.src} ${x.off.toFixed(3)} x${x.scale.toFixed(2)}`));
+const go = async (p, id) => { await p.evaluate(i => scrollTo({ top: document.getElementById(i).getBoundingClientRect().top + scrollY - 60, behavior: "instant" }), id); await p.waitForTimeout(500); };
+const text = (p, sel) => p.locator(sel).first().innerText();
+const settle = async (p, sel) => { let was = ""; for (let i = 0; i < 12; i++) { const now = await text(p, sel); if (i > 3 && now === was) return now; was = now; await p.waitForTimeout(700); } return was; };
+const middle = (p, sel) => p.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width]; }, sel);
 /** Every card must have a part that can be hit, at least `min` wide. */
 const reach = (p, min) => p.evaluate(min => [...document.querySelectorAll("[data-card]")].filter(b => {
   if (b.getAttribute("aria-pressed") === "true") return false;
@@ -58,7 +62,7 @@ const parts = {
     await p.getByRole("slider", { name: "Turn the sky" }).focus();
     const a3 = await angle(p); await p.keyboard.press("ArrowLeft"); await p.keyboard.press("ArrowLeft"); await p.waitForTimeout(60);
     ok("arrow keys turn the sky", a3 - (await angle(p)) > 20);
-    ok("Open Messtar points to the app", (await p.getByRole("link", { name: "Open Messtar" }).getAttribute("href")) === "https://messtar.app");
+    ok("Open Messtar points to the app", (await p.getByRole("link", { name: "Open Messtar" }).evaluateAll(a => a.length === 2 && a.every(x => x.href === "https://messtar.app/"))));
     ok("nothing drawn before the deal", (await p.locator("[data-stage]").getAttribute("data-stage")) === "deck");
     await toCards(p);
     ok("78 cards with 78 names", await p.evaluate(() => new Set([...document.querySelectorAll("[data-card]")].map(b => b.getAttribute("aria-label"))).size === 78));
@@ -117,6 +121,113 @@ const parts = {
     const bad = await shapes(p);
     ok(`every image keeps its proportions and is not enlarged ${bad.join(", ")}`, !bad.length);
   },
+  scenes: async () => {
+    const p = await open({ viewport: { width: 1440, height: 900 } });
+    await go(p, "western");
+    const date = "#western [class*=date]", today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    ok("the wheel stops at today", (await settle(p, date)) === today);
+    const wheel = p.getByRole("slider", { name: "Date" }), days = async () => Number(await wheel.getAttribute("aria-valuenow"));
+    const d0 = await days(), [cx, cy, w] = await middle(p, "#western [role=slider]");
+    await p.mouse.move(cx, cy - w * .24); await p.mouse.down();
+    for (let i = 1; i <= 12; i++) await p.mouse.move(cx - Math.sin(i * Math.PI / 24) * w * .24, cy - Math.cos(i * Math.PI / 24) * w * .24);
+    await p.waitForTimeout(80); await p.mouse.up();
+    const d1 = await days();
+    ok(`a quarter turn moves the date a quarter of a year (${d1 - d0} days)`, Math.abs(d1 - d0 - 91.3) < 3);
+    ok("the Sun follows the pointer", await p.evaluate(([x, y]) => { const r = document.querySelector("#western img[src*='/sun.']").getBoundingClientRect(); return Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y) < 24; }, [cx - w * .24, cy]));
+    await wheel.focus(); await p.keyboard.press("ArrowRight"); await p.keyboard.press("PageUp");
+    ok("arrow and Page keys move the date", (await days()) === d1 + 31);
+    await p.keyboard.press("Home"); ok("Home returns to today", (await text(p, date)) === today);
+
+    await go(p, "tuvi");
+    const palace = p.locator("#tuvi button"), craneAt = () => middle(p, "#tuvi [class*=crane] img");
+    ok("twelve palaces", (await palace.count()) === 12);
+    const c0 = await craneAt();
+    await p.getByRole("button", { name: "Tài Bạch, Wealth" }).click(); await p.waitForTimeout(1100);
+    ok("picking a palace shows its name", /Tài Bạch\s+Wealth/.test(await text(p, "#tuvi [aria-live]")));
+    ok("and lights the three it is read with", await p.evaluate(() => [...document.querySelectorAll("#tuvi [data-with]")].map(b => b.ariaLabel.split(", ")[1]).sort().join() === "Ancestry,Career,Destiny"));
+    ok("and the crane flies there", Math.hypot((await craneAt())[0] - c0[0], (await craneAt())[1] - c0[1]) > 300);
+    await p.keyboard.press("ArrowRight"); ok("arrow keys go to the next palace", /Children/.test(await text(p, "#tuvi [aria-live]")) && await p.evaluate(() => /Children/.test(document.activeElement.ariaLabel)));
+
+    await go(p, "numerology");
+    const name = p.getByLabel("Name"), sum = "#numerology [aria-live]";
+    ok("Minh An adds up to 32, then 5", /32\.\s+3 \+ 2 = 5/.test(await text(p, sum)));
+    await name.fill("Đỗ Thị Ánh"); ok("Vietnamese letters count (43, 7)", /43\.\s+4 \+ 3 = 7/.test(await text(p, sum)));
+    await name.fill("Nguyen Thi Phuong Nguyen"); await shot(p, "long-name-1440");
+    ok("a long name stays on screen", await p.evaluate(() => { const r = [...document.querySelectorAll("#numerology b")].map(b => b.getBoundingClientRect()); return r.length === 21 && r.every(q => q.left >= 0 && q.right <= innerWidth); }));
+    await name.fill(""); ok("an empty name asks for a letter", (await text(p, sum)) === "Type at least one letter.");
+
+    await go(p, "iching");
+    const toss = p.locator("#iching button");
+    const [tx, ty] = await middle(p, "#iching button"); for (let i = 0; i < 3; i++) await p.mouse.click(tx, ty); await p.waitForTimeout(1300);
+    ok("quick clicks count as one toss", (await p.locator("#iching [data-line]").count()) === 1);
+    await toss.focus();
+    for (let i = 0; i < 5; i++) { await p.keyboard.press("Enter"); await p.waitForTimeout(1050); }
+    ok("six tosses make a hexagram with its name", (await p.locator("#iching [data-line]").count()) === 6 && /Hexagram \d+, \S/.test(await text(p, "#iching [aria-live]")));
+    await shot(p, "hexagram-1440");
+    await toss.click(); ok("Start again clears the lines", (await p.locator("#iching [data-line]").count()) === 0);
+
+    await go(p, "lunar");
+    const moon = p.getByRole("slider", { name: "Day of the lunar month" }), day = async () => Number(await moon.getAttribute("aria-valuenow"));
+    const [mx, my] = await middle(p, "#lunar [role=slider]");
+    await p.mouse.move(mx, my); await p.mouse.down(); await p.mouse.move(mx - 600, my, { steps: 12 }); await p.waitForTimeout(150); await p.mouse.up(); await p.waitForTimeout(900);
+    const m1 = await day(); ok(`dragging the Moon left goes to later days (day ${m1})`, m1 >= 17 && m1 <= 20);
+    await p.mouse.click(mx + 236, my); await p.waitForTimeout(900); ok("clicking the next moon brings it to the middle", (await day()) === m1 + 1);
+    await moon.focus(); for (let i = m1 + 1; i < 31; i++) await p.keyboard.press("ArrowRight");
+    await p.waitForTimeout(900); ok("after day 30 comes day 1, a new moon", (await day()) === 1 && /New moon/i.test(await text(p, "#lunar [class*=day]")));
+
+    await go(p, "birth");
+    const D = p.getByLabel("Day", { exact: true }), Y = p.getByLabel("Year"), M = p.locator("#birth select"), out = "#birth [aria-live]", err = "#birth [role=alert]";
+    ok("the sample date gives Pisces and 33", /Pisces/.test(await text(p, out)) && /33/.test(await text(p, out)));
+    const sent = []; p.on("request", r => sent.push(r.url()));
+    await D.fill("20"); await M.selectOption("7"); await Y.fill("1969");
+    const r1 = await text(p, out); ok("20 July 1969 gives Cancer, a waxing crescent and 7", /Cancer/.test(r1) && /Waxing crescent/i.test(r1) && /\b7\b/.test(r1));
+    for (const [d, m, y, msg] of [["31", "2", "2000", /does not exist/], ["1", "1", "1890", /1900/], ["1", "1", "2090", /has passed/], ["", "1", "2000", /Enter a day/]]) {
+      await Y.fill(y); await M.selectOption(m); await D.fill(d); ok(`${d || "no day"}/${m}/${y} is refused`, msg.test(await text(p, err)));
+    }
+    await D.fill("9"); ok("a good date clears the message", (await p.locator(err).textContent()) === "" && /Capricorn/.test(await text(p, out)));
+    ok(`the date is not saved or sent ${sent.join(" ")}`, !sent.some(u => !u.startsWith(base) || /1969|2000/.test(u)) && await p.evaluate(() => !document.cookie && !/1969|2000/.test(JSON.stringify(localStorage) + JSON.stringify(sessionStorage) + location.href)));
+
+    await go(p, "checker");
+    for (const [n, word, why] of [["Venus in Aries", "Rejected", "Venus is in Taurus."], ["You will win", "Rejected", "doesn’t allow"], ["With the Moon", "Kept", "The Moon is in Capricorn."]]) {
+      await p.getByRole("button", { name: n }).click(); const v = await text(p, "#checker [aria-live]"); ok(`${n}: ${word}`, v.includes(word) && v.includes(why));
+    }
+    await go(p, "accuracy");
+    ok("the line on the Moon is 16.5 of 1865 arcseconds", await p.evaluate(() => { const i = document.querySelector("#accuracy div img").getBoundingClientRect(), l = document.querySelector("#accuracy i").getBoundingClientRect(); return Math.abs(l.height / i.width - 16.5 / 1865) < .0002; }));
+
+    await go(p, "app");
+    for (const n of ["Western astrology", "Tarot", "I Ching"]) {
+      await p.locator("#app").getByRole("button", { name: n }).click(); await p.waitForTimeout(1100);
+      ok(`${n} brings its screen to the middle`, await p.evaluate(n => { const i = document.querySelector("#app img[data-on]"), r = i.getBoundingClientRect(); return i.alt.startsWith(n) && Math.abs(r.left + r.width / 2 - innerWidth / 2) < 12; }, n));
+    }
+  },
+  touch: async () => {
+    const p = await open(PHONE), c = await p.context().newCDPSession(p);
+    const swipe = async (from, to, steps = 12) => {
+      const pt = i => [{ x: from[0] + (to[0] - from[0]) * i / steps, y: from[1] + (to[1] - from[1]) * i / steps }];
+      await c.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: pt(0) });
+      for (let i = 1; i <= steps; i++) { await c.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: pt(i) }); await p.waitForTimeout(16); }
+      await c.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); await p.waitForTimeout(900);
+    };
+    const val = n => p.getByRole("slider", { name: n }).getAttribute("aria-valuenow").then(Number);
+    await go(p, "western"); await settle(p, "#western [class*=date]");
+    const d0 = await val("Date"), [cx, cy, w] = await middle(p, "#western [role=slider]");
+    await swipe([cx, cy - w * .24], [cx - w * .24, cy - w * .2]);
+    ok(`a finger moves the Sun (${(await val("Date")) - d0} days)`, (await val("Date")) - d0 > 30);
+    const y0 = await p.evaluate(() => scrollY); await swipe([cx, cy], [cx, cy - 250]);
+    ok("the page scrolls from the wheel", (await p.evaluate(() => scrollY)) - y0 > 60);
+    await go(p, "tuvi"); await p.getByRole("button", { name: "Tử Tức, Children" }).tap(); await p.waitForTimeout(1100);
+    ok("a tap picks a palace", /Children/.test(await text(p, "#tuvi [aria-live]"))); await shot(p, "tuvi-390");
+    await go(p, "numerology"); await p.getByLabel("Name").fill("Nguyen Thi Phuong Nguyen"); await p.waitForTimeout(600); await shot(p, "long-name-390");
+    ok("a long name stays on screen and readable", await p.evaluate(() => [...document.querySelectorAll("#numerology b")].every(b => { const q = b.getBoundingClientRect(); return q.left >= 0 && q.right <= innerWidth && parseFloat(getComputedStyle(b).fontSize) >= 32; })));
+    await go(p, "iching"); for (let i = 0; i < 6; i++) { await p.locator("#iching button").tap(); await p.waitForTimeout(1050); }
+    ok("six taps make a hexagram", /Hexagram \d+/.test(await text(p, "#iching [aria-live]"))); await shot(p, "hexagram-390");
+    await go(p, "lunar"); const [mx, my] = await middle(p, "#lunar [role=slider]"), m0 = await val("Day of the lunar month");
+    await swipe([mx + 100, my], [mx - 100, my]); ok(`a swipe changes the Moon (day ${await val("Day of the lunar month")})`, (await val("Day of the lunar month")) > m0);
+    await go(p, "checker"); await p.getByRole("button", { name: "Venus in Aries" }).tap(); ok("a tap checks a sentence", /Rejected/.test(await text(p, "#checker [aria-live]")));
+    await p.locator("#app [role=group]").first().scrollIntoViewIfNeeded(); const [rx] = await middle(p, "#app [role=group]"), was = await p.locator("#app img[data-on]").getAttribute("alt");
+    await swipe([rx + 130, 500], [rx - 130, 500]); await p.waitForTimeout(500);
+    ok("a swipe shows the next app screen", (await p.locator("#app img[data-on]").getAttribute("alt")) !== was);
+  },
   widths: async () => {
     const sizes = [[390, 844], [360, 640], [320, 568], [768, 1024], [844, 390], [1024, 768], [1280, 720], [1920, 1080], [2560, 1080]];
     const one = async ([width, height]) => {
@@ -163,7 +274,7 @@ const parts = {
       await p.addStyleTag({ content: ".bare [class*=land],.bare [class*=body]{opacity:0!important}" });
       const bare = on => p.evaluate(on => document.querySelector("#hero").classList.toggle("bare", on), on);
       const covered = [];
-      await p.getByRole("slider").focus();
+      await p.getByRole("slider", { name: "Turn the sky" }).focus();
       for (let i = 0; i < 24; i++) {
         const now = await see(); await bare(true); const clean = await see(); await bare(false);
         for (const k of now.keys()) { const n = await differ(now[k], clean[k]); if (n > 12) covered.push(`${i * 15} degrees, ${["name", "line", "link"][k]}, ${n}px`); }
